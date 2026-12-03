@@ -1,0 +1,13 @@
+<button
+  [type]="type()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-busy]="loading() || null"
+  [ngClass]="buttonClasses()"
+  class="inline-flex items-center justify-center gap-2 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 disabled:opacity-40 disabled:pointer-events-none rounded-full font-medium transition-transform duration-150 ease-out active:scale-[0.995]"
+>
+  @if (loading()) {
+    <ds-spinner size="sm" />
+  }
+  <ng-content />
+</button>

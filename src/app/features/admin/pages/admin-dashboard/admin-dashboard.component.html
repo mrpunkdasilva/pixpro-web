@@ -1,0 +1,108 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+        <ds-stack gap="tight">
+          <ds-heading level="h1" size="h2">{{ 'app.admin.dashboard.title' | translate }}</ds-heading>
+          <ds-text tone="muted" size="body">{{ 'app.admin.dashboard.subtitle' | translate }}</ds-text>
+        </ds-stack>
+        <ds-inline gap="tight" [wrap]="true">
+          <ds-link to="/admin/dashboard" class="text-small font-medium">{{
+            'app.admin.nav.dashboard' | translate
+          }}</ds-link>
+          <ds-link to="/admin/users" class="text-small font-medium">{{ 'app.admin.nav.users' | translate }}</ds-link>
+          <ds-link to="/admin/metrics" class="text-small font-medium">{{
+            'app.admin.nav.metrics' | translate
+          }}</ds-link>
+          <ds-link to="/admin/audit" class="text-small font-medium">{{ 'app.admin.nav.audit' | translate }}</ds-link>
+        </ds-inline>
+      </ds-inline>
+
+      <ds-card>
+        <ds-select
+          id="admin-dashboard-period"
+          [label]="'app.admin.dashboard.period.label' | translate"
+          [formControl]="periodControl"
+        >
+          @for (days of periods; track days) {
+            <option [value]="days">{{ periodOptionKey(days) | translate }}</option>
+          }
+        </ds-select>
+      </ds-card>
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.admin.dashboard.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text tone="muted">{{ errorMessageKey() | translate }}</ds-text>
+            <ds-button type="button" variant="secondary" (click)="retry()">
+              {{ 'app.admin.dashboard.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <span class="sr-only" role="status" aria-live="polite">{{ 'app.admin.dashboard.loading' | translate }}</span>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (item of [1, 2, 3, 4, 5, 6, 7]; track item) {
+            <ds-card>
+              <ds-stack gap="tight">
+                <ds-skeleton height="0.875rem" width="50%" />
+                <ds-skeleton height="1.75rem" width="40%" />
+                <ds-skeleton height="0.75rem" width="60%" />
+              </ds-stack>
+            </ds-card>
+          }
+        </div>
+      } @else if (empty()) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.admin.dashboard.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.admin.dashboard.empty.message' | translate }}</ds-text>
+            <ds-button type="button" variant="secondary" (click)="retry()">
+              {{ 'app.admin.dashboard.empty.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-card>
+      } @else if (metrics(); as metrics) {
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (card of metrics.cards; track card.key) {
+            <ds-card>
+              <ds-stack gap="micro">
+                <ds-heading level="h2" size="h4">{{ cardLabelKey(card.key) | translate }}</ds-heading>
+                <ds-heading level="h3" size="h3">
+                  <span>{{ displayNumber(card, card.current) | number: numberFormat(card.key) }}</span>
+                  @if (hasUnit(card.key)) {
+                    <span>{{ unitKey(card.key) | translate }}</span>
+                  }
+                </ds-heading>
+                <ds-text size="caption" tone="muted">
+                  <span>{{ 'app.admin.dashboard.previous' | translate }}</span>
+                  <span>{{ displayNumber(card, card.previous) | number: numberFormat(card.key) }}</span>
+                  @if (hasUnit(card.key)) {
+                    <span>{{ unitKey(card.key) | translate }}</span>
+                  }
+                </ds-text>
+                <ds-inline gap="tight" align="center" [wrap]="true">
+                  <ds-badge
+                    [variant]="badgeVariant(card.direction)"
+                    [ariaLabel]="comparisonLabelKey(card.direction) | translate"
+                  >
+                    {{ comparisonLabelKey(card.direction) | translate }}
+                  </ds-badge>
+                  <ds-text size="caption" tone="muted">
+                    {{
+                      comparisonTextKey(card) | translate: { percent: (absoluteDeltaPercent(card) | number: '1.0-1') }
+                    }}
+                    @if (card.deltaPercent !== null) {
+                      <span>{{ absoluteDeltaPercent(card) | number: '1.0-1' }}</span>
+                      <span>{{ 'app.admin.dashboard.units.percent' | translate }}</span>
+                    }
+                  </ds-text>
+                </ds-inline>
+              </ds-stack>
+            </ds-card>
+          }
+        </div>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>

@@ -1,0 +1,14 @@
+<div
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="ariaLabelledby()"
+  class="fixed inset-0 z-[var(--z-modal)] flex"
+>
+  <div class="absolute inset-0 bg-black/50"></div>
+  <div
+    [ngClass]="sheetClasses()"
+    class="relative z-10 border border-[color:var(--color-border)] bg-[color:var(--color-surface)] shadow-lg"
+  >
+    <ng-content />
+  </div>
+</div>

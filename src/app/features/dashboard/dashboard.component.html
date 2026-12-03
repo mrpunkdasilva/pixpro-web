@@ -1,0 +1,42 @@
+<ds-main class="block min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-stack gap="tight">
+        <ds-heading level="h1" size="h2">{{ 'app.dashboard.title' | translate }}</ds-heading>
+        <ds-text tone="muted">{{ 'app.dashboard.hello' | translate: { name: session.user()?.name ?? '' } }}</ds-text>
+        <ds-link to="/images">{{ 'nav.images' | translate }}</ds-link>
+      </ds-stack>
+      <ds-card>
+        <ds-stack gap="base">
+          <ds-heading level="h2">{{ 'app.dashboard.profile' | translate }}</ds-heading>
+          <ds-inline gap="tight" align="center" [wrap]="true">
+            <ds-text>{{ session.user()?.email }}</ds-text>
+            <ds-badge variant="neutral">{{
+              (session.hasRole('admin') ? 'app.dashboard.roleAdmin' : 'app.dashboard.roleUser') | translate
+            }}</ds-badge>
+          </ds-inline>
+          @if (error()) {
+            <ds-alert variant="danger">{{ 'app.dashboard.profileError' | translate }}</ds-alert>
+          }
+          @if (saved()) {
+            <ds-alert variant="success">{{ 'app.users.saved' | translate }}</ds-alert>
+          }
+          <ds-form class="grid gap-4" [formGroup]="form" (ngSubmit)="save()">
+            <ds-input id="profile-name" [label]="'app.users.name' | translate" formControlName="name" />
+            <ds-button type="submit" [loading]="saving()" [disabled]="form.invalid || loading() || leaving()">{{
+              'app.users.save' | translate
+            }}</ds-button>
+          </ds-form>
+          <ds-inline gap="tight" align="center" [wrap]="true">
+            @if (session.hasRole('admin')) {
+              <ds-link to="/admin">{{ 'app.users.title' | translate }}</ds-link>
+            }
+            <ds-button variant="secondary" [loading]="leaving()" (click)="logout()">{{
+              'nav.logout' | translate
+            }}</ds-button>
+          </ds-inline>
+        </ds-stack>
+      </ds-card>
+    </ds-stack>
+  </ds-container>
+</ds-main>

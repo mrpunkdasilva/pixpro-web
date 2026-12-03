@@ -1,0 +1,28 @@
+<div class="flex flex-col gap-1.5">
+  @if (label()) {
+    <label [for]="id()" class="text-sm font-medium text-[color:var(--color-text)]">{{ label() }}</label>
+  }
+  <textarea
+    [id]="id()"
+    [rows]="rows()"
+    [value]="innerValue()"
+    [placeholder]="placeholder()"
+    [disabled]="isDisabled()"
+    [readonly]="readonly()"
+    [attr.aria-invalid]="state() === 'error'"
+    [attr.aria-describedby]="ariaDescribedby()"
+    [ngClass]="textareaClasses()"
+    class="flex min-h-[80px] w-full rounded-md border px-3 py-2 text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  ></textarea>
+  @if (errorText() && state() === 'error') {
+    <p [id]="id() + '-error'" class="text-xs text-[color:var(--danger)]">{{ errorText() }}</p>
+  }
+  @if (successText() && state() === 'success') {
+    <p class="text-xs text-[color:var(--success)]">{{ successText() }}</p>
+  }
+  @if (helperText() && !errorText() && !successText()) {
+    <p class="text-xs text-[color:var(--color-text-muted)]">{{ helperText() }}</p>
+  }
+</div>

@@ -1,0 +1,10 @@
+<ds-main class="flex min-h-screen items-center justify-center bg-background px-4">
+  <ds-card class="mx-auto w-full max-w-md">
+    <ds-stack gap="base" align="center" class="text-center">
+      <ds-text class="[&>p]:text-h1 [&>p]:font-semibold [&>p]:text-[color:var(--brand-indigo)]">403</ds-text>
+      <ds-heading level="h1" size="h3">{{ 'common.accessDenied.title' | translate }}</ds-heading>
+      <ds-text tone="muted" size="body">{{ 'common.accessDenied.message' | translate }}</ds-text>
+      <ds-button (click)="goDashboard()">{{ 'common.accessDenied.cta' | translate }}</ds-button>
+    </ds-stack>
+  </ds-card>
+</ds-main>

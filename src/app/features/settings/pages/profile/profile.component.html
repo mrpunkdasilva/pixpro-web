@@ -1,0 +1,240 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-stack gap="tight">
+        <ds-heading level="h1" size="h2">{{ 'app.settings.profile.title' | translate }}</ds-heading>
+        <ds-text tone="muted" size="body">{{ 'app.settings.profile.subtitle' | translate }}</ds-text>
+      </ds-stack>
+
+      @if (loading()) {
+        <ds-stack gap="base">
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-skeleton height="1.5rem" width="35%" />
+              <ds-skeleton height="0.875rem" width="45%" />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                @for (item of [1, 2, 3, 4]; track item) {
+                  <ds-skeleton shape="rect" height="2.75rem" />
+                }
+              </div>
+              <ds-skeleton shape="rect" height="6rem" />
+              <ds-inline justify="end">
+                <ds-skeleton shape="rect" height="2.5rem" width="8rem" />
+              </ds-inline>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-skeleton height="1.5rem" width="40%" />
+              <ds-skeleton shape="rect" height="2.75rem" />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <ds-skeleton shape="rect" height="2.75rem" />
+                <ds-skeleton shape="rect" height="2.75rem" />
+              </div>
+            </ds-stack>
+          </ds-card>
+        </ds-stack>
+      } @else if (profileLoadError()) {
+        <ds-alert variant="danger" [title]="'app.settings.loadError' | translate">
+          <ds-button type="button" variant="secondary" size="sm" (click)="retry()">
+            {{ 'app.settings.retry' | translate }}
+          </ds-button>
+        </ds-alert>
+      } @else if (profile(); as profile) {
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+              <ds-stack gap="micro">
+                <ds-heading level="h2" size="h4">{{ 'app.settings.profile.accountTitle' | translate }}</ds-heading>
+                <ds-text size="small" tone="muted">{{ profile.email }}</ds-text>
+              </ds-stack>
+              <ds-badge [variant]="profile.role === 'admin' ? 'primary' : 'neutral'">
+                {{ (profile.role === 'admin' ? 'app.dashboard.roleAdmin' : 'app.dashboard.roleUser') | translate }}
+              </ds-badge>
+            </ds-inline>
+
+            <ds-form [formGroup]="form" (ngSubmit)="saveProfile()">
+              <ds-stack gap="base">
+                @if (saveErrorKey()) {
+                  <ds-alert variant="danger">{{ saveErrorKey() | translate }}</ds-alert>
+                }
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <ds-input
+                    id="profile-name"
+                    [label]="'app.settings.profile.nameLabel' | translate"
+                    [state]="fieldError('name') ? 'error' : 'default'"
+                    [errorText]="fieldError('name') | translate"
+                    [ariaDescribedby]="fieldError('name') ? 'profile-name-error' : undefined"
+                    autocomplete="name"
+                    formControlName="name"
+                  />
+                  <ds-input
+                    id="profile-email"
+                    type="email"
+                    [label]="'app.settings.profile.emailLabel' | translate"
+                    [state]="fieldError('email') ? 'error' : 'default'"
+                    [errorText]="fieldError('email') | translate"
+                    [ariaDescribedby]="fieldError('email') ? 'profile-email-error' : undefined"
+                    autocomplete="email"
+                    formControlName="email"
+                  />
+                  <ds-input
+                    id="profile-company"
+                    [label]="'app.settings.profile.companyLabel' | translate"
+                    [state]="fieldError('company') ? 'error' : 'default'"
+                    [errorText]="fieldError('company') | translate"
+                    [ariaDescribedby]="fieldError('company') ? 'profile-company-error' : undefined"
+                    autocomplete="organization"
+                    formControlName="company"
+                  />
+                  <ds-select
+                    id="profile-timezone"
+                    [label]="'app.settings.profile.timezoneLabel' | translate"
+                    formControlName="timezone"
+                  >
+                    @for (timezone of timezones; track timezone) {
+                      <option [value]="timezone">{{ timezone }}</option>
+                    }
+                  </ds-select>
+                </div>
+                <ds-textarea
+                  id="profile-bio"
+                  [label]="'app.settings.profile.bioLabel' | translate"
+                  [state]="fieldError('bio') ? 'error' : 'default'"
+                  [errorText]="fieldError('bio') | translate"
+                  [ariaDescribedby]="fieldError('bio') ? 'profile-bio-error' : undefined"
+                  formControlName="bio"
+                />
+                <ds-inline justify="end">
+                  <ds-button type="submit" [loading]="saving()">
+                    {{ 'app.settings.profile.save' | translate }}
+                  </ds-button>
+                </ds-inline>
+              </ds-stack>
+            </ds-form>
+          </ds-stack>
+        </ds-card>
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-stack gap="micro">
+              <ds-heading level="h2" size="h4">{{ 'app.settings.profile.passwordTitle' | translate }}</ds-heading>
+              <ds-text size="small" tone="muted">{{ 'app.settings.profile.passwordSubtitle' | translate }}</ds-text>
+            </ds-stack>
+
+            <ds-form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+              <ds-stack gap="base">
+                @if (passwordErrorKey()) {
+                  <ds-alert variant="danger">{{ passwordErrorKey() | translate }}</ds-alert>
+                }
+                <ds-input
+                  id="profile-current-password"
+                  type="password"
+                  [label]="'app.settings.profile.currentPassword' | translate"
+                  [state]="passwordError('currentPassword') ? 'error' : 'default'"
+                  [errorText]="passwordError('currentPassword') | translate"
+                  [ariaDescribedby]="passwordError('currentPassword') ? 'profile-current-password-error' : undefined"
+                  autocomplete="current-password"
+                  formControlName="currentPassword"
+                />
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <ds-input
+                    id="profile-new-password"
+                    type="password"
+                    [label]="'app.settings.profile.newPassword' | translate"
+                    [state]="passwordError('newPassword') ? 'error' : 'default'"
+                    [errorText]="passwordError('newPassword') | translate"
+                    [ariaDescribedby]="passwordError('newPassword') ? 'profile-new-password-error' : undefined"
+                    autocomplete="new-password"
+                    formControlName="newPassword"
+                  />
+                  <ds-input
+                    id="profile-confirm-password"
+                    type="password"
+                    [label]="'app.settings.profile.confirmPassword' | translate"
+                    [state]="passwordError('confirmPassword') ? 'error' : 'default'"
+                    [errorText]="passwordError('confirmPassword') | translate"
+                    [ariaDescribedby]="passwordError('confirmPassword') ? 'profile-confirm-password-error' : undefined"
+                    autocomplete="new-password"
+                    formControlName="confirmPassword"
+                  />
+                </div>
+                <ds-inline justify="end">
+                  <ds-button type="submit" variant="secondary" [loading]="passwordSaving()">
+                    {{ 'app.settings.profile.changePassword' | translate }}
+                  </ds-button>
+                </ds-inline>
+              </ds-stack>
+            </ds-form>
+          </ds-stack>
+        </ds-card>
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-stack gap="micro">
+              <ds-heading level="h2" size="h4">{{ 'app.settings.profile.sessionTitle' | translate }}</ds-heading>
+              <ds-text size="small" tone="muted">{{ 'app.settings.profile.sessionSubtitle' | translate }}</ds-text>
+            </ds-stack>
+            <ds-inline [wrap]="true">
+              <ds-button variant="secondary" size="sm" (click)="logout()">
+                {{ 'app.settings.profile.logout' | translate }}
+              </ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-card>
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-stack gap="micro">
+              <ds-heading level="h2" size="h4">{{ 'app.settings.profile.dangerTitle' | translate }}</ds-heading>
+              <ds-text size="small" tone="muted">{{ 'app.settings.profile.dangerSubtitle' | translate }}</ds-text>
+            </ds-stack>
+            <ds-inline>
+              <ds-button variant="secondary" size="sm" (click)="askDelete()">
+                {{ 'app.settings.profile.deleteAccount' | translate }}
+              </ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-card>
+
+        <ds-inline gap="base" [wrap]="true">
+          <ds-link to="/settings/preferences" class="text-small font-medium">
+            {{ 'app.settings.nav.preferences' | translate }}
+          </ds-link>
+        </ds-inline>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (deleteOpen()) {
+  <ds-dialog [ariaLabelledby]="'delete-account-title'">
+    <ds-stack gap="base">
+      <ds-heading id="delete-account-title" level="h2" size="h4">{{
+        'app.settings.profile.deleteTitle' | translate
+      }}</ds-heading>
+      <ds-text>{{ 'app.settings.profile.deleteMessage' | translate }}</ds-text>
+      @if (deleteErrorKey()) {
+        <ds-alert variant="danger">{{ deleteErrorKey() | translate }}</ds-alert>
+      }
+      <ds-input
+        id="delete-password"
+        type="password"
+        [label]="'app.settings.profile.deletePasswordLabel' | translate"
+        [state]="deletePasswordError() ? 'error' : 'default'"
+        [errorText]="deletePasswordError() | translate"
+        [ariaDescribedby]="deletePasswordError() ? 'delete-password-error' : undefined"
+        autocomplete="current-password"
+        [formControl]="deletePassword"
+      />
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" (click)="cancelDelete()">
+          {{ 'app.settings.profile.deleteCancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="deleting()" (click)="confirmDelete()">
+          {{ 'app.settings.profile.deleteConfirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

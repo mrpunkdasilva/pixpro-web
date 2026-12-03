@@ -1,0 +1,10 @@
+<a
+  [attr.href]="linkHref()"
+  [attr.target]="target()"
+  [attr.rel]="rel()"
+  [attr.aria-label]="ariaLabel()"
+  [ngClass]="linkClass()"
+  (click)="onClick($event)"
+>
+  <ng-content />
+</a>

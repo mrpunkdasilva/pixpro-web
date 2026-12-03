@@ -1,0 +1,14 @@
+<div
+  role="progressbar"
+  [attr.aria-valuenow]="value()"
+  [attr.aria-valuemin]="min()"
+  [attr.aria-valuemax]="max()"
+  [attr.aria-label]="ariaLabel()"
+  class="relative h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700"
+>
+  <div
+    [ngClass]="barClasses()"
+    [style.width.%]="percentage()"
+    class="h-full transition-all duration-300 ease-out"
+  ></div>
+</div>

@@ -1,0 +1,158 @@
+:root {
+  /* Brand - PixPro (from DESIGN.md) */
+  --brand-indigo: #26215c;
+  --brand-indigo-light: #a8a2e8;
+  --brand-amber: #fac775;
+  --brand-salmon: #f0997b;
+  --brand-rose: #d4537e;
+
+  /* Neutrals */
+  --neutral-0: #ffffff;
+  --neutral-50: #f1efe8;
+  --neutral-200: #d3d1c7;
+  --neutral-500: #888780;
+  --neutral-700: #444441;
+  --neutral-900: #111111;
+
+  /* States */
+  --success: #1d9e75;
+  --warning: #ef9f27;
+  --danger: #e24b4a;
+  --info: #534ab7;
+
+  /* Metrics */
+  --metric-rose: #c93d6d;
+  --metric-indigo: #534ab7;
+  --metric-success: #12805c;
+  --metric-warning: #9a5b00;
+
+  /* Semantic (light mode) */
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-elevated: var(--neutral-0);
+  --color-text: var(--neutral-900);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-muted: var(--neutral-700);
+  --color-text-inverse: var(--neutral-0);
+  --color-border: var(--neutral-200);
+  --color-border-subtle: var(--neutral-200);
+  --color-focus: var(--brand-indigo);
+  --color-accent: var(--brand-indigo);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Spacing Base (4pt) */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Spacing Semantic (White Spacing) */
+  --space-micro: var(--space-1);
+  --space-tight: var(--space-2);
+  --space-comfort: var(--space-3);
+  --space-base: var(--space-4);
+  --space-flow: var(--space-6);
+  --space-group: var(--space-8);
+  --space-section: var(--space-12);
+
+  /* Inset */
+  --inset-sm: var(--space-2) var(--space-3);
+  --inset-md: var(--space-4);
+  --inset-lg: var(--space-6);
+  --inset-card: var(--space-4);
+
+  /* Container & Layout */
+  --container-max-width: 1280px;
+  --container-padding-x: var(--space-4);
+  --container-padding-x-md: var(--space-6);
+  --section-padding-y: var(--space-8);
+  --section-padding-y-lg: var(--space-12);
+
+  /* Z-index (base) */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+
+  /* Inset extended */
+  --inset-inline-sm: var(--space-2) var(--space-3);
+  --inset-inline-md: var(--space-3) var(--space-4);
+  --inset-inline-lg: var(--space-4) var(--space-6);
+  --inset-block-sm: var(--space-2) 0;
+  --inset-block-md: var(--space-3) 0;
+  --inset-block-lg: var(--space-4) 0;
+  --inset-comfortable: var(--space-6);
+  --color-surface-elevated: var(--neutral-0);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-inverse: var(--neutral-0);
+  --color-border-subtle: var(--neutral-200);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --color-bg: var(--neutral-900);
+    --color-surface: var(--neutral-900);
+    --color-surface-elevated: var(--neutral-900);
+    --color-text: var(--neutral-0);
+    --color-text-secondary: var(--neutral-500);
+    --color-text-muted: var(--neutral-500);
+    --color-text-inverse: var(--neutral-900);
+    --color-border: var(--neutral-700);
+    --color-border-subtle: var(--neutral-700);
+    --color-accent: var(--brand-indigo-light);
+    --metric-rose: #f07a9f;
+    --metric-indigo: #b8b2f0;
+    --metric-success: #34c79a;
+    --metric-warning: #fac775;
+  }
+}
+
+.dark {
+  --color-bg: var(--neutral-900);
+  --color-surface: var(--neutral-900);
+  --color-surface-elevated: var(--neutral-900);
+  --color-text: var(--neutral-0);
+  --color-text-secondary: var(--neutral-500);
+  --color-text-muted: var(--neutral-500);
+  --color-text-inverse: var(--neutral-900);
+  --color-border: var(--neutral-700);
+  --color-border-subtle: var(--neutral-700);
+  --color-accent: var(--brand-indigo-light);
+  --metric-rose: #f07a9f;
+  --metric-indigo: #b8b2f0;
+  --metric-success: #34c79a;
+  --metric-warning: #fac775;
+}
+
+.light {
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--neutral-0);
+  --color-surface-elevated: var(--neutral-0);
+  --color-text: var(--neutral-900);
+  --color-text-secondary: var(--neutral-700);
+  --color-text-muted: var(--neutral-700);
+  --color-text-inverse: var(--neutral-0);
+  --color-border: var(--neutral-200);
+  --color-border-subtle: var(--neutral-200);
+  --color-accent: var(--brand-indigo);
+  --metric-rose: #c93d6d;
+  --metric-indigo: #534ab7;
+  --metric-success: #12805c;
+  --metric-warning: #9a5b00;
+}

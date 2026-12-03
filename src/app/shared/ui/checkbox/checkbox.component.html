@@ -1,0 +1,15 @@
+<div class="flex items-center gap-2">
+  <input
+    [id]="id()"
+    type="checkbox"
+    [checked]="innerValue()"
+    [disabled]="isDisabled()"
+    [attr.aria-describedby]="ariaDescribedby()"
+    class="h-4 w-4 shrink-0 cursor-pointer rounded border-[color:var(--color-border)] text-[color:var(--brand-indigo)] focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    (change)="onCheckboxChange($event)"
+    (blur)="onTouched()"
+  />
+  @if (label()) {
+    <label [for]="id()" class="cursor-pointer text-sm font-medium text-[color:var(--color-text)]">{{ label() }}</label>
+  }
+</div>

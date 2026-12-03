@@ -1,0 +1,403 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-link to="/images" variant="muted" class="text-small">← {{ 'app.images.detail.back' | translate }}</ds-link>
+
+      @if (error()) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h1" size="h3">{{
+              'app.images.detail.' + loadErrorKey() + 'Title' | translate
+            }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.images.detail.' + loadErrorKey() + 'Message' | translate }}</ds-text>
+            <ds-button variant="secondary" (click)="retry()">
+              {{ 'app.images.list.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-card>
+      } @else if (loading()) {
+        <ds-stack gap="base">
+          <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+            <ds-stack gap="tight">
+              <ds-skeleton height="2rem" width="18rem" />
+              <ds-inline gap="tight">
+                <ds-skeleton height="1.75rem" width="5.5rem" />
+                <ds-skeleton height="1.75rem" width="5rem" />
+              </ds-inline>
+            </ds-stack>
+            <ds-inline gap="tight">
+              <ds-skeleton shape="rect" height="2.5rem" width="6rem" />
+              <ds-skeleton shape="rect" height="2.5rem" width="7rem" />
+            </ds-inline>
+          </ds-inline>
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <ds-card class="lg:col-span-2">
+              <ds-stack gap="base">
+                <ds-skeleton shape="rect" height="2rem" width="16rem" />
+                <ds-skeleton shape="rect" height="24rem" />
+              </ds-stack>
+            </ds-card>
+            <ds-card>
+              <ds-stack gap="base">
+                <ds-skeleton height="1.5rem" width="45%" />
+                <ds-skeleton height="0.875rem" width="80%" />
+                <ds-skeleton height="0.875rem" width="70%" />
+                <ds-skeleton height="0.875rem" width="60%" />
+                <ds-skeleton height="0.875rem" width="65%" />
+              </ds-stack>
+            </ds-card>
+          </div>
+        </ds-stack>
+      } @else if (image(); as image) {
+        <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+          <ds-stack gap="tight">
+            <ds-heading level="h1" size="h2">{{ image.name }}</ds-heading>
+            <ds-inline gap="tight" align="center" [wrap]="true">
+              <ds-badge [variant]="statusVariant(image.processingStatus ?? image.status)">{{
+                statusKey(image.processingStatus ?? image.status) | translate
+              }}</ds-badge>
+              <ds-badge variant="neutral">{{ effectKey(image.effect) | translate }}</ds-badge>
+              @if (image.projectId) {
+                <ds-link [to]="'/projects/' + image.projectId" class="text-small font-medium">
+                  {{ projectName() ?? image.projectId }}
+                </ds-link>
+              } @else {
+                <ds-text tag="span" size="caption" tone="muted">{{ 'app.images.list.noProject' | translate }}</ds-text>
+              }
+            </ds-inline>
+          </ds-stack>
+
+          <ds-inline gap="tight" align="center" [wrap]="true">
+            @if (hasResult()) {
+              <ds-button variant="primary" size="sm" (click)="openResult()">
+                {{ 'app.images.detail.viewResult' | translate }}
+              </ds-button>
+            }
+            <ds-button variant="secondary" size="sm" (click)="openEdit()">
+              {{ 'app.images.detail.edit' | translate }}
+            </ds-button>
+            <ds-button
+              variant="secondary"
+              size="sm"
+              [loading]="reprocessing()"
+              [disabled]="reprocessing() || parametersForm.invalid || modelLoading() || compatibleModels().length === 0"
+              (click)="reprocess()"
+            >
+              {{ 'app.images.detail.reprocess' | translate }}
+            </ds-button>
+            <ds-button variant="text" size="sm" (click)="askDelete()">
+              {{ 'app.images.detail.delete' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-inline>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <ds-card class="lg:col-span-2">
+            <ds-stack gap="base">
+              <div
+                role="tablist"
+                class="flex w-fit flex-wrap gap-1 rounded-full border border-[color:var(--color-border)] p-1"
+              >
+                @for (item of tabs; track item) {
+                  <button
+                    type="button"
+                    role="tab"
+                    [attr.aria-selected]="tab() === item"
+                    [ngClass]="
+                      tab() === item
+                        ? 'bg-brand-indigo text-neutral-0'
+                        : 'text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]'
+                    "
+                    class="cursor-pointer rounded-full px-3 py-1 text-small font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)]"
+                    (click)="setTab(item)"
+                  >
+                    {{ 'app.images.detail.tabs.' + item | translate }}
+                  </button>
+                }
+              </div>
+
+              <div class="relative overflow-hidden rounded-md bg-neutral-900">
+                <img
+                  #artifact="imageArtifactPreview"
+                  [appImageArtifactId]="image.id"
+                  [imageArtifactSource]="previewUrl()"
+                  [imageArtifactKind]="previewKind()"
+                  [dsOptimizedImage]="artifact.url()"
+                  [dsWidth]="1600"
+                  [dsPriority]="true"
+                  dsSizes="(min-width: 1280px) 960px, 100vw"
+                  [alt]="image.name"
+                  class="max-h-[32rem] w-full object-contain"
+                />
+                @if (artifact.failed()) {
+                  <ds-text class="p-base text-white">{{ 'app.images.detail.previewError' | translate }}</ds-text>
+                }
+
+                @if (tab() === 'detections') {
+                  @for (detection of image.detections; track $index) {
+                    @if (
+                      typeof detection.x === 'number' &&
+                      typeof detection.y === 'number' &&
+                      typeof detection.width === 'number' &&
+                      typeof detection.height === 'number'
+                    ) {
+                      <span
+                        class="absolute border-2 border-brand-rose"
+                        [style.left.%]="detection.x"
+                        [style.top.%]="detection.y"
+                        [style.width.%]="detection.width"
+                        [style.height.%]="detection.height"
+                      >
+                        <span
+                          class="absolute -top-5 left-0 whitespace-nowrap rounded-sm bg-brand-rose px-1 text-[10px] font-medium text-neutral-0"
+                        >
+                          {{ detection.label | translate }}
+                        </span>
+                      </span>
+                    }
+                  }
+                }
+              </div>
+
+              @if (tab() === 'detections') {
+                @if (image.detections.length === 0) {
+                  <ds-text tone="muted" size="small">{{ 'app.projects.detail.noDetections' | translate }}</ds-text>
+                } @else {
+                  <ds-stack gap="micro">
+                    @for (detection of image.detections; track $index) {
+                      <ds-inline justify="between" align="center" gap="tight">
+                        <ds-text tag="span" size="small">{{ detection.label | translate }}</ds-text>
+                        <ds-text tag="span" size="caption" tone="muted">
+                          {{
+                            'app.projects.detail.confidence'
+                              | translate: { percent: (detection.confidence * 100 | number: '1.0-0') }
+                          }}
+                        </ds-text>
+                      </ds-inline>
+                    }
+                  </ds-stack>
+                }
+              }
+            </ds-stack>
+          </ds-card>
+
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-heading level="h2" size="h4">{{ 'app.images.detail.metadata' | translate }}</ds-heading>
+
+              <ds-stack gap="tight">
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{ 'app.images.detail.fileName' | translate }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">{{ image.name }}</ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{ 'app.images.detail.project' | translate }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">
+                    {{ projectName() ?? image.projectId ?? ('app.images.list.noProject' | translate) }}
+                  </ds-text>
+                </ds-inline>
+                @if (image.width && image.height) {
+                  <ds-inline justify="between" align="center" gap="tight">
+                    <ds-text tag="span" size="small" tone="muted">{{
+                      'app.images.detail.dimensions' | translate
+                    }}</ds-text>
+                    <ds-text tag="span" size="small" class="text-right">
+                      {{ image.width }} × {{ image.height }}
+                    </ds-text>
+                  </ds-inline>
+                }
+                @if (image.mimeType) {
+                  <ds-inline justify="between" align="center" gap="tight">
+                    <ds-text tag="span" size="small" tone="muted">{{
+                      'app.images.detail.fileType' | translate
+                    }}</ds-text>
+                    <ds-text tag="span" size="small" class="text-right">{{ image.mimeType }}</ds-text>
+                  </ds-inline>
+                }
+                @for (stage of image.aiStages | keyvalue; track stage.key) {
+                  <ds-inline justify="between" align="center" gap="tight">
+                    <ds-text tag="span" size="small" tone="muted">
+                      {{
+                        stage.key === 'objectDetection' ? ('app.images.detail.objectDetection' | translate) : stage.key
+                      }}
+                    </ds-text>
+                    <ds-badge [variant]="statusVariant(stage.value)">{{ statusKey(stage.value) | translate }}</ds-badge>
+                  </ds-inline>
+                }
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{ 'app.images.detail.fileSize' | translate }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">
+                    {{ sizeMb(image.size) | number: '1.1-1' }} MB
+                  </ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.images.detail.uploadedAt' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">
+                    {{ image.uploadedAt | date: 'short' }}
+                  </ds-text>
+                </ds-inline>
+              </ds-stack>
+
+              @if (compatibleModels().length > 0) {
+                <ds-stack gap="tight">
+                  <ds-heading level="h3" size="h5">{{ 'app.images.detail.parameters.title' | translate }}</ds-heading>
+                  <ds-select
+                    id="image-processing-model"
+                    [label]="'app.images.upload.modelLabel' | translate"
+                    [state]="modelError() ? 'error' : 'default'"
+                    [errorText]="modelError() | translate"
+                    [formControl]="modelControl"
+                  >
+                    @for (model of compatibleModels(); track model.id) {
+                      <option [value]="model.id">{{ model.name }} — {{ model.provider }}</option>
+                    }
+                  </ds-select>
+
+                  @for (entry of parameterEntries(); track entry.name) {
+                    @if (parameterControl(entry.name); as control) {
+                      @switch (entry.schema.type) {
+                        @case ('boolean') {
+                          <ds-stack gap="micro">
+                            <ds-switch
+                              [id]="'image-parameter-' + entry.name"
+                              [label]="parameterLabel(entry.schema)"
+                              [formControl]="control"
+                            />
+                            @if (parameterError(entry.name)) {
+                              <ds-text role="alert" size="caption" class="text-[color:var(--danger)]">
+                                {{ parameterError(entry.name) | translate }}
+                              </ds-text>
+                            }
+                          </ds-stack>
+                        }
+                        @case ('select') {
+                          <ds-select
+                            [id]="'image-parameter-' + entry.name"
+                            [label]="parameterLabel(entry.schema)"
+                            [formControl]="control"
+                          >
+                            @for (option of entry.schema.enum ?? []; track $index) {
+                              <option [value]="option">{{ option }}</option>
+                            }
+                          </ds-select>
+                        }
+                        @default {
+                          <ds-input
+                            [id]="'image-parameter-' + entry.name"
+                            type="number"
+                            [label]="parameterLabel(entry.schema)"
+                            [helperText]="
+                              parameterRange(entry.schema)
+                                ? ('app.processing.parameters.range'
+                                  | translate: { range: parameterRange(entry.schema) })
+                                : undefined
+                            "
+                            [min]="entry.schema.min"
+                            [max]="entry.schema.max"
+                            [step]="entry.schema.step"
+                            [state]="parameterError(entry.name) ? 'error' : 'default'"
+                            [errorText]="parameterError(entry.name) | translate"
+                            [formControl]="control"
+                          />
+                        }
+                      }
+                    }
+                  }
+                </ds-stack>
+              }
+
+              <ds-inline gap="tight" [wrap]="true">
+                <ds-button variant="secondary" size="sm" [disabled]="downloading()" (click)="download('original')">
+                  {{ 'app.images.detail.downloadOriginal' | translate }}
+                </ds-button>
+                <ds-button
+                  variant="secondary"
+                  size="sm"
+                  [disabled]="!image.processedUrl || downloading()"
+                  (click)="download('processed')"
+                >
+                  {{ 'app.images.detail.downloadProcessed' | translate }}
+                </ds-button>
+              </ds-inline>
+            </ds-stack>
+          </ds-card>
+        </div>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (editOpen()) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.images.form.editTitle' | translate }}</ds-heading>
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <ds-stack gap="base">
+          <ds-input
+            id="image-name"
+            [label]="'app.images.form.nameLabel' | translate"
+            [state]="fieldError() ? 'error' : 'default'"
+            [errorText]="fieldError() | translate"
+            formControlName="name"
+          />
+
+          <ds-select
+            id="image-project"
+            [label]="'app.images.form.projectLabel' | translate"
+            formControlName="projectId"
+          >
+            <option value="">{{ 'app.images.form.noProject' | translate }}</option>
+            @if (image()?.projectId && !projectName()) {
+              <option [value]="image()?.projectId">{{ image()?.projectId }}</option>
+            }
+            @for (project of projects(); track project.id) {
+              <option [value]="project.id">{{ project.name }}</option>
+            }
+          </ds-select>
+          @if (projectsUnavailable()) {
+            <ds-text tone="muted" size="small">{{ 'app.images.detail.projectsUnavailable' | translate }}</ds-text>
+          }
+
+          <ds-select id="image-effect" [label]="'app.images.form.effectLabel' | translate" formControlName="effect">
+            @for (effect of effects; track effect) {
+              <option [value]="effect">{{ effectKey(effect) | translate }}</option>
+            }
+          </ds-select>
+
+          @if (selectedEffect() === 'upscale') {
+            <app-automatic-ai-model [selectedEffect]="selectedEffect()" />
+          }
+
+          <ds-inline justify="end" gap="tight">
+            <ds-button type="button" variant="secondary" (click)="closeEdit()">
+              {{ 'app.images.form.cancel' | translate }}
+            </ds-button>
+            <ds-button type="submit" [loading]="saving()">
+              {{ 'app.images.form.save' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-stack>
+      </form>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (deleteTarget(); as target) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.images.delete.title' | translate }}</ds-heading>
+      <ds-text>{{ 'app.images.delete.message' | translate: { name: target.name } }}</ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" (click)="cancelDelete()">
+          {{ 'app.images.delete.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="deleting()" (click)="confirmDelete()">
+          {{ 'app.images.delete.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

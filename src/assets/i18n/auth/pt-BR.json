@@ -1,0 +1,80 @@
+{
+  "auth": {
+    "errors": {
+      "generic": "Algo deu errado. Tente novamente em instantes.",
+      "genericTitle": "Não foi possível concluir",
+      "rateLimited": "Muitas tentativas. Aguarde e tente novamente."
+    },
+    "validation": {
+      "required": "Este campo é obrigatório.",
+      "email": "Informe um e-mail válido.",
+      "minLength2": "Use pelo menos 2 caracteres.",
+      "minLength8": "Use pelo menos 8 caracteres.",
+      "passwordMismatch": "As senhas não coincidem.",
+      "terms": "Você precisa aceitar os termos para continuar.",
+      "passwordPattern": "Use pelo menos uma letra e um número.",
+      "maxLength": "O texto excede o limite de caracteres."
+    },
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "login": {
+      "title": "Bem-vindo de volta",
+      "subtitle": "Entre para continuar gerenciando seus projetos no PixPro.",
+      "emailLabel": "E-mail",
+      "passwordLabel": "Senha",
+      "remember": "Manter-me conectado",
+      "forgotPassword": "Esqueci minha senha",
+      "submit": "Entrar",
+      "errorTitle": "Não foi possível entrar",
+      "invalidCredentials": "E-mail ou senha incorretos. Verifique os dados e tente novamente.",
+      "noAccount": "Não tem conta?",
+      "createAccount": "Criar conta",
+      "registered": "Conta criada. Entre com seu e-mail e senha.",
+      "logoutFailed": "A sessão foi encerrada neste navegador. A API não confirmou o logout."
+    },
+    "register": {
+      "title": "Crie sua conta",
+      "subtitle": "Comece grátis e transforme suas imagens em segundos.",
+      "nameLabel": "Nome completo",
+      "emailLabel": "E-mail",
+      "passwordLabel": "Senha",
+      "passwordHint": "Use pelo menos 8 caracteres.",
+      "confirmLabel": "Confirmar senha",
+      "terms": "Li e concordo com os Termos de uso e a Política de privacidade.",
+      "submit": "Criar conta",
+      "errorTitle": "Não foi possível criar a conta",
+      "emailTaken": "Este e-mail já está cadastrado. Tente entrar ou use outro e-mail.",
+      "haveAccount": "Já tem conta?",
+      "signIn": "Entrar"
+    },
+    "forgot": {
+      "title": "Recupere sua senha",
+      "subtitle": "Informe o e-mail da conta para solicitar um link de redefinição.",
+      "emailLabel": "E-mail",
+      "submit": "Enviar link de redefinição",
+      "successTitle": "Solicitação recebida",
+      "successBody": "Se houver uma conta com {{email}}, as instruções serão entregues pelo canal configurado.",
+      "backToLogin": "Voltar para o login"
+    },
+    "reset": {
+      "title": "Defina uma nova senha",
+      "subtitle": "Escolha uma senha forte para proteger sua conta.",
+      "passwordLabel": "Nova senha",
+      "confirmLabel": "Confirmar nova senha",
+      "submit": "Redefinir senha",
+      "invalidTokenTitle": "Link inválido ou expirado",
+      "invalidTokenBody": "O link de redefinição não é válido ou já expirou. Solicite um novo para continuar.",
+      "requestNewLink": "Solicitar novo link"
+    },
+    "seo": {
+      "login": "Entrar — PixPro",
+      "loginDescription": "Acesse sua conta PixPro e continue processando imagens com IA.",
+      "register": "Criar conta — PixPro",
+      "registerDescription": "Crie sua conta PixPro grátis e processe imagens com IA em segundos.",
+      "forgot": "Recuperar senha — PixPro",
+      "forgotDescription": "Recupere o acesso à sua conta PixPro.",
+      "reset": "Redefinir senha — PixPro",
+      "resetDescription": "Defina uma nova senha para a sua conta PixPro."
+    }
+  }
+}

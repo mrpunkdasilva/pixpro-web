@@ -1,0 +1,80 @@
+<app-auth-layout>
+  <ds-card>
+    <ds-stack gap="base">
+      <ds-stack gap="tight">
+        <ds-heading level="h1" class="font-semibold">{{ 'auth.register.title' | translate }}</ds-heading>
+        <ds-text tone="muted" size="body">{{ 'auth.register.subtitle' | translate }}</ds-text>
+      </ds-stack>
+
+      @if (errorKey()) {
+        <ds-alert variant="danger" [title]="'auth.register.errorTitle' | translate">
+          <ds-text>{{ errorKey() | translate }}</ds-text>
+        </ds-alert>
+      }
+
+      <ds-form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="submit()">
+        <ds-stack gap="base">
+          <ds-input
+            id="register-name"
+            type="text"
+            autocomplete="name"
+            [label]="'auth.register.nameLabel' | translate"
+            [state]="fieldError('name') ? 'error' : 'default'"
+            [errorText]="fieldError('name') | translate"
+            formControlName="name"
+          />
+          <ds-input
+            id="register-email"
+            type="email"
+            autocomplete="email"
+            [label]="'auth.register.emailLabel' | translate"
+            [state]="fieldError('email') ? 'error' : 'default'"
+            [errorText]="fieldError('email') | translate"
+            formControlName="email"
+          />
+          <ds-input
+            id="register-password"
+            type="password"
+            autocomplete="new-password"
+            [label]="'auth.register.passwordLabel' | translate"
+            [helperText]="'auth.register.passwordHint' | translate"
+            [showPasswordLabel]="'auth.showPassword' | translate"
+            [hidePasswordLabel]="'auth.hidePassword' | translate"
+            [state]="fieldError('password') ? 'error' : 'default'"
+            [errorText]="fieldError('password') | translate"
+            formControlName="password"
+          />
+          <ds-input
+            id="register-confirm"
+            type="password"
+            autocomplete="new-password"
+            [label]="'auth.register.confirmLabel' | translate"
+            [showPasswordLabel]="'auth.showPassword' | translate"
+            [hidePasswordLabel]="'auth.hidePassword' | translate"
+            [state]="fieldError('confirm') ? 'error' : 'default'"
+            [errorText]="fieldError('confirm') | translate"
+            formControlName="confirm"
+          />
+
+          <ds-stack gap="micro">
+            <ds-checkbox id="register-terms" [label]="'auth.register.terms' | translate" formControlName="terms" />
+            @if (fieldError('terms')) {
+              <ds-text size="caption" class="[&>p]:text-danger">{{ fieldError('terms') | translate }}</ds-text>
+            }
+          </ds-stack>
+
+          <ds-button type="submit" [loading]="pending()" [fullWidth]="true">
+            {{ 'auth.register.submit' | translate }}
+          </ds-button>
+        </ds-stack>
+      </ds-form>
+
+      <ds-inline justify="center" align="center" gap="tight" [wrap]="true">
+        <ds-text tag="span" tone="muted" size="small">{{ 'auth.register.haveAccount' | translate }}</ds-text>
+        <ds-link to="/login">
+          {{ 'auth.register.signIn' | translate }}
+        </ds-link>
+      </ds-inline>
+    </ds-stack>
+  </ds-card>
+</app-auth-layout>

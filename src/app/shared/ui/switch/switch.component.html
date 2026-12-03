@@ -1,0 +1,22 @@
+<div class="inline-flex items-center gap-3">
+  <button
+    type="button"
+    role="switch"
+    [id]="id()"
+    [attr.aria-checked]="isChecked()"
+    [attr.aria-label]="label()"
+    [attr.aria-describedby]="ariaDescribedby()"
+    [disabled]="isDisabled()"
+    [ngClass]="switchClasses()"
+    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    (click)="toggle()"
+  >
+    <span
+      [ngClass]="thumbClasses()"
+      class="absolute left-0.5 top-0.5 h-5 w-5 transform rounded-full bg-[color:var(--color-surface)] shadow-sm ring-1 ring-black/5 transition-transform"
+    ></span>
+  </button>
+  @if (label()) {
+    <span class="text-small font-medium text-[color:var(--color-text)]">{{ label() }}</span>
+  }
+</div>

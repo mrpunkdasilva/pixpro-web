@@ -1,0 +1,202 @@
+{
+  "landing": {
+    "logoAlt": "PixPro",
+    "skipToContent": "Pular para o conteúdo",
+    "header": {
+      "navAria": "Navegação principal",
+      "signIn": "Entrar",
+      "startFree": "Começar grátis"
+    },
+    "nav": {
+      "how": "Como funciona",
+      "benefits": "Benefícios",
+      "cases": "Cases",
+      "plans": "Planos",
+      "faq": "Perguntas frequentes"
+    },
+    "hero": {
+      "eyebrow": "Plataforma de imagens com IA",
+      "title": "Milhares de imagens prontas para publicar — em segundos, não em dias",
+      "subtitle": "O PixPro processa, otimiza e formata todo o seu acervo automaticamente: menos ruído, fundos removidos, cores corrigidas e arquivos leves no tamanho exato de cada canal. Qualidade de estúdio, sem curva de aprendizado.",
+      "primaryCta": "Começar grátis",
+      "secondaryCta": "Ver demonstração",
+      "trust": "Sem cartão de crédito · Teste grátis por 14 dias · Cancele quando quiser",
+      "visualAlt": "Símbolo do PixPro, três camadas sobrepostas"
+    },
+    "metrics": {
+      "accuracy": {
+        "label": "Precisão média avaliada em mais de 2 milhões de imagens"
+      },
+      "speed": {
+        "label": "Mais rápido que a edição manual, lote após lote"
+      },
+      "volume": {
+        "label": "Imagens processadas por mês por times como o seu"
+      },
+      "satisfaction": {
+        "label": "Nota média de equipes de marketing e e-commerce"
+      }
+    },
+    "steps": {
+      "overline": "Como funciona",
+      "title": "Do upload ao resultado pronto em três passos",
+      "subtitle": "Sem plugins, sem fila manual e sem depender do designer de plantão.",
+      "upload": {
+        "title": "Envie em lote",
+        "desc": "Arraste pastas inteiras ou conecte seu storage. Aceitamos JPG, PNG, WebP, HEIC e TIFF, com até 10.000 arquivos por lote."
+      },
+      "process": {
+        "title": "A IA processa sozinha",
+        "desc": "Modelos treinados para e-commerce e mídia reduzem ruído, removem fundos, corrigem cores e otimizam o peso de cada arquivo."
+      },
+      "result": {
+        "title": "Receba pronto para publicar",
+        "desc": "Arquivos otimizados, renomeados e nas dimensões de cada canal — direto no seu CMS, drive ou catálogo."
+      }
+    },
+    "benefits": {
+      "overline": "Por que PixPro",
+      "title": "Menos trabalho manual, mais imagens no ar",
+      "subtitle": "Tudo o que uma equipe de conteúdo precisa para escalar a produção sem contratar mais gente.",
+      "speed": {
+        "title": "Velocidade de produção",
+        "desc": "Lotes inteiros processados em minutos, não em dias. Sua campanha vai ao ar no mesmo dia em que as fotos chegam."
+      },
+      "security": {
+        "title": "Seguro por padrão",
+        "desc": "Criptografia em trânsito e em repouso, conformidade com a LGPD e descarte automático dos originais após o processamento."
+      },
+      "formats": {
+        "title": "Todos os formatos e camadas",
+        "desc": "Preserve camadas PSD, exporte para WebP e AVIF e gere variações para cada canal a partir de um único original."
+      },
+      "collaboration": {
+        "title": "Colaboração de verdade",
+        "desc": "Workspaces compartilhados, aprovação em um clique e histórico completo de quem alterou o quê e quando."
+      },
+      "api": {
+        "title": "API e integrações",
+        "desc": "REST API, webhooks e conectores para Shopify, WordPress e S3. Conecte em minutos, sem engarrafar o time de tecnologia."
+      },
+      "scale": {
+        "title": "Escala sem dor de cabeça",
+        "desc": "Da primeira campanha ao catálogo inteiro: processe 100 ou 10 milhões de imagens com exatamente o mesmo fluxo."
+      }
+    },
+    "cases": {
+      "overline": "Cases de sucesso",
+      "title": "Times que ganharam o próprio tempo de volta",
+      "subtitle": "Histórias de quem trocou o processamento manual pelo PixPro — e não olhou para trás.",
+      "t1": {
+        "quote": "Substituímos três ferramentas e uma etapa manual inteira. Hoje um catálogo completo sai atualizado antes do café.",
+        "role": "Head de E-commerce",
+        "result": "3x mais rápido"
+      },
+      "t2": {
+        "quote": "Só a remoção de fundo já devolveu 20 horas por semana para o time. E a qualidade passou na auditoria do cliente de primeira.",
+        "role": "Diretor de Arte",
+        "result": "20h+/semana economizadas"
+      },
+      "t3": {
+        "quote": "Integramos via API em duas tardes. Desde então, nenhuma imagem vai ao ar sem passar pelo PixPro.",
+        "role": "CMO",
+        "result": "API no ar em 2 dias"
+      }
+    },
+    "logos": {
+      "n1": "Vestiré",
+      "n2": "Estúdio Nave",
+      "n3": "Órbita Viagens",
+      "n4": "Lume Casa",
+      "n5": "Farol Digital"
+    },
+    "plans": {
+      "overline": "Planos",
+      "title": "Comece de graça, escale quando fizer sentido",
+      "subtitle": "Sem fidelidade e sem surpresas: você só paga quando o volume crescer.",
+      "popular": "Mais popular",
+      "free": {
+        "name": "Grátis",
+        "price": "R$ 0",
+        "period": "para sempre · 100 imagens por mês",
+        "cta": "Criar conta grátis",
+        "f1": "100 imagens processadas por mês",
+        "f2": "Otimização e compressão inteligente",
+        "f3": "1 workspace com 1 usuário",
+        "f4": "Formatos JPG, PNG e WebP",
+        "f5": "Suporte por e-mail"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "R$ 49/mês",
+        "period": "cobrado mensalmente · cancele quando quiser",
+        "cta": "Testar o Pro por 14 dias",
+        "f1": "10.000 imagens processadas por mês",
+        "f2": "Remoção de fundo e redução de ruído com IA",
+        "f3": "Exportação em lote nas dimensões de cada canal",
+        "f4": "5 usuários e workspaces compartilhados",
+        "f5": "API, webhooks e integrações",
+        "f6": "Suporte prioritário em até 4 horas"
+      },
+      "enterprise": {
+        "name": "Empresarial",
+        "price": "Sob consulta",
+        "period": "contrato anual com suporte dedicado",
+        "cta": "Falar com vendas",
+        "f1": "Volume ilimitado de imagens",
+        "f2": "Modelos de IA treinados com o seu acervo",
+        "f3": "SSO, trilha de auditoria e conformidade sob medida",
+        "f4": "SLA de 99,9% e gerente de conta dedicado",
+        "f5": "Onboarding e migração assistida"
+      }
+    },
+    "faq": {
+      "overline": "Dúvidas frequentes",
+      "title": "Perguntas que todo mundo faz",
+      "subtitle": "Se a sua não estiver aqui, fale com a gente: respondemos em até 1 dia útil.",
+      "q1": "Preciso saber usar Photoshop ou alguma ferramenta de edição?",
+      "a1": "Não. O PixPro foi feito para times de marketing e catálogo: você envia as imagens e a IA faz o trabalho. Ajustes finos existem, mas nada é obrigatório.",
+      "q2": "Quanto tempo leva para processar um lote?",
+      "a2": "Lotes de até 1.000 imagens ficam prontos, em média, em menos de 5 minutos. Nos planos pagos, lotes maiores entram em fila prioritária.",
+      "q3": "Minhas imagens e dados ficam seguros?",
+      "a3": "Sim. Todo o tráfego é criptografado, os arquivos ficam armazenados criptografados e você pode ligar o descarte automático após o processamento, em conformidade com a LGPD.",
+      "q4": "Funciona com a minha loja ou site?",
+      "a4": "Funciona. Use a interface, a API REST ou os conectores para Shopify, WordPress e Amazon S3 — a entrega vai direto para o seu CMS, drive ou catálogo.",
+      "q5": "Posso cancelar quando quiser?",
+      "a5": "Pode. Não há fidelidade: o cancelamento é feito em um clique dentro da conta e você mantém o acesso até o fim do período já pago."
+    },
+    "finalCta": {
+      "title": "Pronto para publicar imagens melhores hoje?",
+      "subtitle": "Crie sua conta grátis e processe as primeiras 100 imagens agora. Sem cartão e sem instalação.",
+      "cta": "Começar grátis"
+    },
+    "footer": {
+      "tagline": "Processamento de imagens com IA para times que publicam rápido.",
+      "rights": "© 2026 PixPro. Todos os direitos reservados.",
+      "navAria": "Links do rodapé",
+      "product": {
+        "title": "Produto",
+        "how": "Como funciona",
+        "benefits": "Benefícios",
+        "plans": "Planos",
+        "faq": "Perguntas frequentes"
+      },
+      "account": {
+        "title": "Conta",
+        "signIn": "Entrar",
+        "signUp": "Criar conta",
+        "help": "Central de ajuda"
+      },
+      "company": {
+        "title": "Empresa",
+        "about": "Sobre nós",
+        "privacy": "Privacidade",
+        "terms": "Termos de uso"
+      }
+    },
+    "seo": {
+      "title": "PixPro — Imagens processadas com IA, em segundos",
+      "description": "Plataforma inteligente de processamento de imagens com IA. Upload automático, resultados em segundos. Teste grátis por 14 dias."
+    }
+  }
+}

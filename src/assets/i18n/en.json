@@ -1,0 +1,56 @@
+{
+  "common": {
+    "appName": "PixPro",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "retry": "Try again",
+    "close": "Close",
+    "search": "Search",
+    "language": "Language",
+    "notFound": {
+      "title": "Page not found",
+      "message": "The page you are looking for does not exist or has been moved.",
+      "cta": "Back to home"
+    },
+    "accessDenied": {
+      "title": "Access denied",
+      "message": "You do not have permission to access this area.",
+      "cta": "Go to dashboard"
+    },
+    "seo": {
+      "defaultTitle": "PixPro — Smart image platform powered by AI",
+      "defaultDescription": "Process, organize, and scale images with AI. Start free, no credit card required."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "images": "Images",
+    "projects": "Projects",
+    "processing": "Processing",
+    "settings": "Settings",
+    "admin": "Administration",
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "users": "Users",
+    "metrics": "Metrics",
+    "audit": "Audit"
+  },
+  "projects": {
+    "detections": {
+      "person": "Person",
+      "car": "Car",
+      "dog": "Dog",
+      "tree": "Tree",
+      "building": "Building"
+    }
+  }
+}

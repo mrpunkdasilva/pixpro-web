@@ -1,0 +1,14 @@
+<div
+  class="flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 rounded-sm"
+>
+  <div
+    class="border-2 rounded-sm p-0.5 transition-all"
+    [ngClass]="{
+      'border-brand-amber': selected(),
+      'border-transparent': !selected(),
+    }"
+  >
+    <img [src]="imageSrc()" [alt]="alt()" class="w-16 h-16 object-cover rounded-sm" />
+  </div>
+  <span class="text-xs text-text-muted caption">{{ label() }}</span>
+</div>

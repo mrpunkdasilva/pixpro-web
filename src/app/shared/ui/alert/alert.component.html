@@ -1,0 +1,15 @@
+<div
+  [attr.role]="variant() === 'danger' ? 'alert' : 'status'"
+  [attr.aria-live]="variant() === 'danger' ? 'assertive' : 'polite'"
+  [ngClass]="alertClasses()"
+  class="flex items-start gap-3 rounded-md border p-4"
+>
+  <div class="flex-1">
+    @if (title()) {
+      <p class="font-medium">{{ title() }}</p>
+    }
+    <div class="text-sm">
+      <ng-content />
+    </div>
+  </div>
+</div>

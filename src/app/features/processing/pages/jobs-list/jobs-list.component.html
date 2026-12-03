@@ -1,0 +1,174 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-stack gap="tight">
+        <ds-heading level="h1" size="h2">{{ 'app.processing.list.title' | translate }}</ds-heading>
+        <ds-text tone="muted" size="body">{{ 'app.processing.list.subtitle' | translate }}</ds-text>
+      </ds-stack>
+
+      <ds-card>
+        <ds-stack gap="base">
+          <ds-input
+            id="jobs-search"
+            type="search"
+            [formControl]="searchControl"
+            [label]="'app.processing.list.searchLabel' | translate"
+            [placeholder]="'app.processing.list.searchPlaceholder' | translate"
+          />
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ds-select
+              id="jobs-status"
+              [label]="'app.processing.filters.status' | translate"
+              [formControl]="statusControl"
+            >
+              @for (status of statuses; track status) {
+                <option [value]="status">
+                  {{ (status === 'all' ? 'app.processing.filters.allStatus' : statusKey(status)) | translate }}
+                </option>
+              }
+            </ds-select>
+            <ds-select
+              id="jobs-effect"
+              [label]="'app.processing.filters.effect' | translate"
+              [formControl]="effectControl"
+            >
+              <option value="all">{{ 'app.processing.filters.allEffects' | translate }}</option>
+              @for (effect of effects; track effect) {
+                <option [value]="effect">{{ effectKey(effect) | translate }}</option>
+              }
+            </ds-select>
+          </div>
+          @if (hasFilters()) {
+            <ds-inline justify="end">
+              <ds-button variant="text" size="sm" (click)="clearFilters()">
+                {{ 'app.processing.filters.clear' | translate }}
+              </ds-button>
+            </ds-inline>
+          }
+        </ds-stack>
+      </ds-card>
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.processing.list.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text>{{ 'app.processing.list.error.message' | translate }}</ds-text>
+            <ds-button variant="secondary" size="sm" (click)="retryLoad()">
+              {{ 'app.processing.list.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <ds-stack gap="base">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <ds-card>
+              <ds-stack gap="tight">
+                <ds-skeleton height="1.25rem" width="40%" />
+                <ds-skeleton height="0.875rem" width="70%" />
+                <ds-skeleton shape="rect" height="0.5rem" />
+              </ds-stack>
+            </ds-card>
+          }
+        </ds-stack>
+      } @else if (jobs().length === 0) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.processing.list.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted" size="body">{{ 'app.processing.list.empty.message' | translate }}</ds-text>
+            @if (hasFilters()) {
+              <ds-button variant="secondary" (click)="clearFilters()">
+                {{ 'app.processing.filters.clear' | translate }}
+              </ds-button>
+            }
+          </ds-stack>
+        </ds-card>
+      } @else {
+        <ds-stack gap="base">
+          @for (job of jobs(); track job.id) {
+            <ds-card>
+              <ds-stack gap="base">
+                <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                  <ds-stack gap="micro">
+                    <ds-inline gap="tight" align="center" [wrap]="true">
+                      <ds-badge [variant]="statusVariant(job.status)">{{ statusKey(job.status) | translate }}</ds-badge>
+                      <ds-badge variant="neutral">{{ effectKey(job.effect) | translate }}</ds-badge>
+                      <ds-text tag="span" size="caption" tone="muted">{{ stageKey(job) | translate }}</ds-text>
+                    </ds-inline>
+                    <ds-link [to]="'/processing/' + job.id" class="text-h5 font-semibold">
+                      {{ job.imageName }}
+                    </ds-link>
+                    <ds-text size="caption" tone="muted">
+                      {{ job.projectName ?? ('app.processing.list.noProject' | translate) }}
+                      · {{ job.createdAt | date: 'short' }}
+                    </ds-text>
+                  </ds-stack>
+
+                  <ds-inline gap="micro" align="center" [wrap]="true">
+                    <ds-link [to]="'/processing/' + job.id" class="text-small font-medium">
+                      {{ 'app.processing.list.details' | translate }}
+                    </ds-link>
+                    @if (canCancel(job)) {
+                      <ds-button variant="text" size="sm" [loading]="busyId() === job.id" (click)="cancel(job)">
+                        {{ 'app.processing.list.cancel' | translate }}
+                      </ds-button>
+                    }
+                    @if (canRetry(job)) {
+                      <ds-button variant="text" size="sm" [loading]="busyId() === job.id" (click)="retryJob(job)">
+                        {{ 'app.processing.list.retry' | translate }}
+                      </ds-button>
+                    }
+                    <ds-button variant="text" size="sm" (click)="askDelete(job)">
+                      {{ 'app.processing.list.delete' | translate }}
+                    </ds-button>
+                  </ds-inline>
+                </ds-inline>
+
+                <ds-stack gap="micro">
+                  <ds-inline justify="between" align="center">
+                    <ds-text size="caption" tone="muted">
+                      {{ 'app.processing.list.progress' | translate: { percent: job.progress } }}
+                    </ds-text>
+                    @if (job.retries > 0) {
+                      <ds-text size="caption" tone="muted">
+                        {{ 'app.processing.list.retries' | translate: { count: job.retries } }}
+                      </ds-text>
+                    }
+                  </ds-inline>
+                  <ds-progress [value]="job.progress" />
+                </ds-stack>
+
+                @if (job.errorMessage) {
+                  <ds-text size="caption" class="text-[color:var(--danger)]">
+                    {{ 'app.processing.list.failureReason' | translate }}: {{ job.errorMessage }}
+                  </ds-text>
+                }
+              </ds-stack>
+            </ds-card>
+          }
+        </ds-stack>
+
+        @if (total() > pageSize) {
+          <ds-inline justify="center" class="pt-base">
+            <ds-pagination [currentPage]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+          </ds-inline>
+        }
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (deleteTarget(); as target) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.processing.delete.title' | translate }}</ds-heading>
+      <ds-text>{{ 'app.processing.delete.message' | translate: { name: target.imageName } }}</ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" (click)="cancelDelete()">
+          {{ 'app.processing.delete.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="deleting()" (click)="confirmDelete()">
+          {{ 'app.processing.delete.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

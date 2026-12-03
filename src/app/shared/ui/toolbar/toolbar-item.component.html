@@ -1,0 +1,12 @@
+<button
+  class="relative flex flex-col items-center justify-center gap-1 min-h-[44px] px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber focus-visible:ring-offset-2 focus-visible:ring-offset-brand-indigo rounded-md"
+  [disabled]="disabled()"
+>
+  @if (active()) {
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 w-6 bg-brand-amber rounded-full"></div>
+  }
+  <ng-content />
+  @if (label()) {
+    <span class="text-[11px] leading-[14px] font-medium text-neutral-0">{{ label() }}</span>
+  }
+</button>

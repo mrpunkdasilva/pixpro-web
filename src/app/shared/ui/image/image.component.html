@@ -1,0 +1,20 @@
+<span class="relative inline-block max-w-full">
+  @if (!loaded()) {
+    <span class="absolute inset-0 animate-pulse bg-[color:var(--color-border)]" aria-hidden="true"></span>
+  }
+  <picture>
+    @if (darkSrc()) {
+      <source [attr.srcset]="darkSrc()" media="(prefers-color-scheme: dark)" />
+    }
+    <img
+      [attr.src]="src()"
+      [attr.alt]="altText()"
+      [attr.aria-hidden]="ariaHidden()"
+      [attr.loading]="loading()"
+      [attr.width]="width()"
+      [attr.height]="height()"
+      [ngClass]="imageClass()"
+      (load)="onLoad()"
+    />
+  </picture>
+</span>

@@ -1,0 +1,382 @@
+<ds-header class="sticky top-0 z-sticky border-b border-[color:var(--color-border-subtle)] bg-background">
+  <ds-container>
+    <ds-inline justify="between" align="center" gap="base" [wrap]="true" class="py-3">
+      <ds-inline gap="flow" align="center">
+        <ds-link to="/projects" [ariaLabel]="'common.appName' | translate" class="inline-flex items-center">
+          <ds-image
+            src="/assets/pixpro-lockup-light.svg"
+            darkSrc="/assets/pixpro-lockup-dark.svg"
+            [alt]="'common.appName' | translate"
+            fit="contain"
+            loading="eager"
+            class="[&_img]:h-10 [&_img]:w-auto"
+            width="136"
+            height="40"
+          />
+        </ds-link>
+
+        <ds-nav [ariaLabel]="'app.projects.navAria' | translate" class="hidden xl:block">
+          <div
+            class="flex items-center gap-1 rounded-full border border-[color:var(--color-border-subtle)] bg-[color-mix(in_srgb,var(--color-text-muted)_6%,transparent)] p-1"
+          >
+            <a
+              routerLink="/images"
+              routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+              [routerLinkActiveOptions]="{ exact: false }"
+              ariaCurrentWhenActive="location"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-4.35-4.35a1.7 1.7 0 0 0-2.4 0L3 21" />
+              </svg>
+              {{ 'nav.images' | translate }}
+            </a>
+            <a
+              routerLink="/projects"
+              routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+              [routerLinkActiveOptions]="{ exact: false }"
+              ariaCurrentWhenActive="location"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              </svg>
+              {{ 'nav.projects' | translate }}
+            </a>
+            <a
+              routerLink="/processing"
+              routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+              [routerLinkActiveOptions]="{ exact: false }"
+              ariaCurrentWhenActive="location"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+              </svg>
+              {{ 'nav.processing' | translate }}
+            </a>
+            <a
+              routerLink="/notifications"
+              routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+              [routerLinkActiveOptions]="{ exact: false }"
+              ariaCurrentWhenActive="location"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              {{ 'nav.notifications' | translate }}
+              @if (notifications.connectionError()) {
+                <span
+                  class="h-1.5 w-1.5 rounded-full bg-[color:var(--color-warning)]"
+                  [attr.aria-label]="'app.notifications.toast.connectionError' | translate"
+                  [attr.title]="'app.notifications.toast.connectionError' | translate"
+                ></span>
+              }
+              @if (notifications.unreadCount() > 0) {
+                <ds-badge variant="primary">{{ notifications.unreadCount() }}</ds-badge>
+              }
+            </a>
+            <a
+              routerLink="/settings"
+              routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+              [routerLinkActiveOptions]="{ exact: false }"
+              ariaCurrentWhenActive="location"
+              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+                <path d="M1 14h6M9 8h6M17 16h6" />
+              </svg>
+              {{ 'nav.settings' | translate }}
+            </a>
+            @if (session.hasRole('admin')) {
+              <a
+                routerLink="/admin/dashboard"
+                routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+                [routerLinkActiveOptions]="{ exact: false }"
+                ariaCurrentWhenActive="location"
+                class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+              >
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                {{ 'nav.admin' | translate }}
+              </a>
+            }
+          </div>
+        </ds-nav>
+      </ds-inline>
+
+      <ds-inline gap="comfort" align="center">
+        @if (session.user(); as user) {
+          <div
+            class="hidden items-center gap-2 rounded-full border border-[color:var(--color-border-subtle)] bg-[color-mix(in_srgb,var(--brand-indigo)_8%,transparent)] py-1 pl-1 pr-3 xl:flex"
+          >
+            <ds-avatar size="sm" [initials]="initials(user.name)" [ariaLabel]="user.name" />
+            <span class="text-small font-medium text-[color:var(--color-text)]">{{ user.name }}</span>
+          </div>
+        }
+        <button
+          type="button"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--color-border-subtle)] text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo focus-visible:ring-offset-2 xl:hidden"
+          [attr.aria-label]="(menuOpen() ? 'nav.closeMenu' : 'nav.openMenu') | translate"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="app-mobile-nav"
+          (click)="toggleMenu()"
+        >
+          @if (menuOpen()) {
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          } @else {
+            <svg
+              class="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          }
+        </button>
+      </ds-inline>
+    </ds-inline>
+
+    @if (menuOpen()) {
+      <ds-nav id="app-mobile-nav" class="block xl:hidden" [ariaLabel]="'app.projects.navAria' | translate">
+        <div class="grid gap-1 border-t border-[color:var(--color-border-subtle)] py-3">
+          <a
+            routerLink="/images"
+            routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+            [routerLinkActiveOptions]="{ exact: false }"
+            ariaCurrentWhenActive="location"
+            (click)="closeMenu()"
+            class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-4.35-4.35a1.7 1.7 0 0 0-2.4 0L3 21" />
+            </svg>
+            {{ 'nav.images' | translate }}
+          </a>
+          <a
+            routerLink="/projects"
+            routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+            [routerLinkActiveOptions]="{ exact: false }"
+            ariaCurrentWhenActive="location"
+            (click)="closeMenu()"
+            class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            </svg>
+            {{ 'nav.projects' | translate }}
+          </a>
+          <a
+            routerLink="/processing"
+            routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+            [routerLinkActiveOptions]="{ exact: false }"
+            ariaCurrentWhenActive="location"
+            (click)="closeMenu()"
+            class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+            </svg>
+            {{ 'nav.processing' | translate }}
+          </a>
+          <a
+            routerLink="/notifications"
+            routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+            [routerLinkActiveOptions]="{ exact: false }"
+            ariaCurrentWhenActive="location"
+            (click)="closeMenu()"
+            class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            {{ 'nav.notifications' | translate }}
+            @if (notifications.unreadCount() > 0) {
+              <ds-badge variant="primary" class="ml-auto">{{ notifications.unreadCount() }}</ds-badge>
+            }
+          </a>
+          <a
+            routerLink="/settings"
+            routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+            [routerLinkActiveOptions]="{ exact: false }"
+            ariaCurrentWhenActive="location"
+            (click)="closeMenu()"
+            class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+              <path d="M1 14h6M9 8h6M17 16h6" />
+            </svg>
+            {{ 'nav.settings' | translate }}
+          </a>
+          @if (session.hasRole('admin')) {
+            <a
+              routerLink="/admin/dashboard"
+              routerLinkActive="bg-[color-mix(in_srgb,var(--brand-indigo)_10%,transparent)] text-accent"
+              [routerLinkActiveOptions]="{ exact: false }"
+              ariaCurrentWhenActive="location"
+              (click)="closeMenu()"
+              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-small font-medium text-[color:var(--color-text-muted)] transition-colors hover:bg-[color-mix(in_srgb,var(--color-text-muted)_8%,transparent)] hover:text-[color:var(--color-text)]"
+            >
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              {{ 'nav.admin' | translate }}
+            </a>
+          }
+          @if (session.user(); as user) {
+            <div class="mt-2 flex items-center gap-3 border-t border-[color:var(--color-border-subtle)] px-3 pt-4">
+              <ds-avatar size="sm" [initials]="initials(user.name)" [ariaLabel]="user.name" />
+              <div class="min-w-0">
+                <p class="truncate text-small font-medium text-[color:var(--color-text)]">{{ user.name }}</p>
+                <p class="truncate text-small text-[color:var(--color-text-muted)]">{{ user.email }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </ds-nav>
+    }
+  </ds-container>
+</ds-header>
+
+<router-outlet />
+<app-toast-host />

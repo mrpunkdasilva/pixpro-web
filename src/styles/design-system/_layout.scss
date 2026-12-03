@@ -1,0 +1,26 @@
+@layer components {
+  .flow > * + * {
+    margin-top: var(--space-flow);
+  }
+
+  .flow-sm > * + * {
+    margin-top: var(--space-base);
+  }
+
+  .flow-tight > * + * {
+    margin-top: var(--space-tight);
+  }
+
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-base);
+    align-items: center;
+  }
+
+  .grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-base);
+  }
+}

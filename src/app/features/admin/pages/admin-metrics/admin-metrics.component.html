@@ -1,0 +1,128 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+        <ds-stack gap="tight">
+          <ds-heading level="h1" size="h2">{{ 'app.admin.metrics.title' | translate }}</ds-heading>
+          <ds-text tone="muted" size="body">{{ 'app.admin.metrics.subtitle' | translate }}</ds-text>
+        </ds-stack>
+        <ds-inline gap="tight" [wrap]="true">
+          <ds-link to="/admin/users" class="text-small font-medium">{{ 'app.admin.nav.users' | translate }}</ds-link>
+          <ds-link to="/admin/audit" class="text-small font-medium">{{ 'app.admin.nav.audit' | translate }}</ds-link>
+        </ds-inline>
+      </ds-inline>
+
+      <ds-card>
+        <ds-inline justify="end" align="end" gap="base" [wrap]="true">
+          <ds-select
+            id="admin-metrics-period"
+            [label]="'app.admin.metrics.period.label' | translate"
+            [formControl]="periodControl"
+          >
+            @for (days of periods; track days) {
+              <option [value]="days">{{ periodOptionKey(days) | translate }}</option>
+            }
+          </ds-select>
+          <ds-button variant="secondary" [loading]="loading()" (click)="retry()">
+            {{ 'app.admin.metrics.reload' | translate }}
+          </ds-button>
+        </ds-inline>
+      </ds-card>
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.admin.metrics.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text tone="muted">{{ errorMessageKey() | translate }}</ds-text>
+            <ds-button variant="secondary" (click)="retry()">
+              {{ 'app.admin.metrics.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <span class="sr-only" role="status" aria-live="polite">{{ 'app.admin.metrics.loading' | translate }}</span>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
+            <ds-card>
+              <ds-stack gap="tight">
+                <ds-skeleton height="0.875rem" width="50%" />
+                <ds-skeleton height="1.75rem" width="40%" />
+              </ds-stack>
+            </ds-card>
+          }
+        </div>
+      } @else if (empty()) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.admin.metrics.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.admin.metrics.empty.message' | translate }}</ds-text>
+            <ds-button variant="secondary" (click)="retry()">
+              {{ 'app.admin.metrics.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-card>
+      } @else if (metrics(); as metrics) {
+        <ds-text size="caption" tone="muted">
+          {{ periodOptionKey(metrics.period.days) | translate }}
+          @if (metrics.period.from && metrics.period.to) {
+            <span> {{ metrics.period.from | date: 'medium' }} — {{ metrics.period.to | date: 'medium' }} </span>
+          }
+        </ds-text>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.totalUsers' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ metrics.totalUsers | number }}</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.activeUsers' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ metrics.activeUsers | number }}</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.projects' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ metrics.projects | number }}</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.images' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ metrics.images | number }}</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.storageBytes' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ storageGb(metrics.storageBytes) | number: '1.1-1' }} GB</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.jobsToday' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ metrics.jobsToday | number }}</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">{{ 'app.admin.metrics.failureRate' | translate }}</ds-text>
+              <ds-heading level="h2" size="h3">{{ metrics.failureRate | number: '1.1-1' }}%</ds-heading>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="micro">
+              <ds-text size="caption" tone="muted">
+                {{ 'app.admin.metrics.averageProcessingTimeSeconds' | translate }}
+              </ds-text>
+              <ds-heading level="h2" size="h3">
+                {{ metrics.averageProcessingTimeSeconds | number: '1.1-1' }}s
+              </ds-heading>
+            </ds-stack>
+          </ds-card>
+        </div>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>

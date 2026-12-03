@@ -1,0 +1,368 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+        <ds-stack gap="tight">
+          <ds-heading level="h1" size="h2">{{ 'app.admin.users.title' | translate }}</ds-heading>
+          <ds-text tone="muted" size="body">{{ 'app.admin.users.subtitle' | translate }}</ds-text>
+        </ds-stack>
+        <ds-inline gap="tight" [wrap]="true">
+          <ds-link to="/admin/metrics" class="text-small font-medium">{{
+            'app.admin.nav.metrics' | translate
+          }}</ds-link>
+          <ds-link to="/admin/audit" class="text-small font-medium">{{ 'app.admin.nav.audit' | translate }}</ds-link>
+        </ds-inline>
+      </ds-inline>
+
+      <ds-card>
+        <ds-stack gap="base">
+          <ds-input
+            id="admin-users-search"
+            type="search"
+            [formControl]="searchControl"
+            [label]="'app.admin.users.searchLabel' | translate"
+            [placeholder]="'app.admin.users.searchPlaceholder' | translate"
+          />
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ds-select
+              id="admin-users-role"
+              [label]="'app.admin.users.filters.role' | translate"
+              [formControl]="roleControl"
+            >
+              @for (role of roles; track role) {
+                <option [value]="role">
+                  {{ (role === 'all' ? 'app.admin.users.filters.allRoles' : roleKey(role)) | translate }}
+                </option>
+              }
+            </ds-select>
+            <ds-select
+              id="admin-users-status"
+              [label]="'app.admin.users.filters.status' | translate"
+              [formControl]="statusControl"
+            >
+              @for (status of statuses; track status) {
+                <option [value]="status">
+                  {{ (status === 'all' ? 'app.admin.users.filters.allStatuses' : statusKey(status)) | translate }}
+                </option>
+              }
+            </ds-select>
+          </div>
+          @if (hasFilters()) {
+            <ds-inline justify="end">
+              <ds-button variant="text" size="sm" (click)="clearFilters()">
+                {{ 'app.admin.users.filters.clear' | translate }}
+              </ds-button>
+            </ds-inline>
+          }
+        </ds-stack>
+      </ds-card>
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.admin.users.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text>{{ errorMessageKey() | translate }}</ds-text>
+            <ds-button variant="secondary" size="sm" (click)="retryLoad()">
+              {{ 'app.admin.users.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <ds-card>
+          <ds-stack gap="base">
+            @for (item of [1, 2, 3, 4, 5]; track item) {
+              <ds-skeleton height="2.5rem" />
+            }
+          </ds-stack>
+        </ds-card>
+      } @else if (users().length === 0) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.admin.users.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted" size="body">{{ 'app.admin.users.empty.message' | translate }}</ds-text>
+            @if (hasFilters()) {
+              <ds-button variant="secondary" (click)="clearFilters()">
+                {{ 'app.admin.users.filters.clear' | translate }}
+              </ds-button>
+            }
+          </ds-stack>
+        </ds-card>
+      } @else {
+        <ds-card>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[54rem] border-collapse text-left">
+              <thead>
+                <tr class="border-b border-[color:var(--color-border)]">
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.users.table.user' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.users.table.role' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.users.table.status' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.users.table.created' | translate }}
+                  </th>
+                  <th
+                    scope="col"
+                    class="px-3 py-2 text-right text-caption font-medium text-[color:var(--color-text-muted)]"
+                  >
+                    {{ 'app.admin.users.table.actions' | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (user of users(); track user.id) {
+                  <tr class="border-b border-[color:var(--color-border)] last:border-0">
+                    <td class="px-3 py-3">
+                      <ds-stack gap="micro">
+                        <ds-text tag="span" size="small" class="font-medium">{{ user.name }}</ds-text>
+                        <ds-text tag="span" size="caption" tone="muted">{{ user.email }}</ds-text>
+                      </ds-stack>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-badge [variant]="roleVariant(user.role)">{{ roleKey(user.role) | translate }}</ds-badge>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-badge [variant]="statusVariant(user.status)">{{
+                        statusKey(user.status) | translate
+                      }}</ds-badge>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-text tag="span" size="caption" tone="muted">{{ user.createdAt }}</ds-text>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-inline justify="end" gap="micro" align="center">
+                        <ds-button
+                          variant="text"
+                          size="sm"
+                          [disabled]="busyId() !== null || !canChangeRole(user)"
+                          [attr.title]="!canChangeRole(user) ? ('app.admin.users.selfBlocked' | translate) : null"
+                          [loading]="busyId() === user.id"
+                          (click)="askRole(user)"
+                        >
+                          {{ 'app.admin.users.changeRole' | translate }}
+                        </ds-button>
+                        <ds-button
+                          variant="text"
+                          size="sm"
+                          [disabled]="busyId() === user.id || !canChangeStatus(user)"
+                          [attr.title]="!canChangeStatus(user) ? ('app.admin.users.selfBlocked' | translate) : null"
+                          [loading]="busyId() === user.id"
+                          (click)="askStatus(user)"
+                        >
+                          {{
+                            (user.status === 'active' ? 'app.admin.users.suspend' : 'app.admin.users.activate')
+                              | translate
+                          }}
+                        </ds-button>
+                        <ds-button
+                          variant="text"
+                          size="sm"
+                          [disabled]="busyId() !== null"
+                          [loading]="busyId() === user.id"
+                          (click)="askReset(user)"
+                        >
+                          {{ 'app.admin.users.resetPassword' | translate }}
+                        </ds-button>
+                        <ds-button
+                          variant="text"
+                          size="sm"
+                          [disabled]="busyId() === user.id || isSelf(user)"
+                          [attr.title]="isSelf(user) ? ('app.admin.users.selfBlocked' | translate) : null"
+                          [loading]="busyId() === user.id"
+                          (click)="askDelete(user)"
+                        >
+                          {{ 'app.admin.users.deleteUser' | translate }}
+                        </ds-button>
+                        <ds-button
+                          variant="text"
+                          size="sm"
+                          [disabled]="busyId() !== null"
+                          [loading]="busyId() === user.id"
+                          (click)="openAudit(user)"
+                        >
+                          {{ 'app.admin.users.viewAudit' | translate }}
+                        </ds-button>
+                      </ds-inline>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </ds-card>
+
+        @if (total() > pageSize) {
+          <ds-inline justify="center" class="pt-base">
+            <ds-pagination [currentPage]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+          </ds-inline>
+        }
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (roleTarget(); as target) {
+  <ds-dialog ariaLabelledby="admin-users-role-title">
+    <ds-stack gap="base">
+      <ds-heading id="admin-users-role-title" level="h2" size="h4">{{
+        'app.admin.users.roleChange.title' | translate
+      }}</ds-heading>
+      <ds-text>
+        {{ 'app.admin.users.roleChange.message' | translate: { name: target.name, role: targetRole(target) } }}
+      </ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" [disabled]="busyId() !== null" (click)="cancelRole()">
+          {{ 'app.admin.users.roleChange.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="busyId() !== null" (click)="confirmRole()">
+          {{ 'app.admin.users.roleChange.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (statusTarget(); as target) {
+  <ds-dialog ariaLabelledby="admin-users-status-title">
+    <ds-stack gap="base">
+      <ds-heading id="admin-users-status-title" level="h2" size="h4">{{
+        'app.admin.users.statusChange.title' | translate
+      }}</ds-heading>
+      <ds-text>
+        {{ 'app.admin.users.statusChange.message' | translate: { name: target.name, status: nextStatus(target) } }}
+      </ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" [disabled]="busyId() !== null" (click)="cancelStatus()">
+          {{ 'app.admin.users.statusChange.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="busyId() !== null" (click)="confirmStatus()">
+          {{ 'app.admin.users.statusChange.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (resetTarget(); as target) {
+  <ds-dialog ariaLabelledby="admin-users-reset-title">
+    <ds-stack gap="base">
+      <ds-heading id="admin-users-reset-title" level="h2" size="h4">{{
+        'app.admin.users.reset.title' | translate
+      }}</ds-heading>
+      <ds-text>{{ 'app.admin.users.reset.message' | translate: { name: target.name } }}</ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" [disabled]="busyId() !== null" (click)="cancelReset()">
+          {{ 'app.admin.users.reset.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="busyId() !== null" (click)="confirmReset()">
+          {{ 'app.admin.users.reset.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (deleteTarget(); as target) {
+  <ds-dialog ariaLabelledby="admin-users-delete-title">
+    <ds-stack gap="base">
+      <ds-heading id="admin-users-delete-title" level="h2" size="h4">{{
+        'app.admin.users.delete.title' | translate
+      }}</ds-heading>
+      <ds-text>{{ 'app.admin.users.delete.message' | translate: { name: target.name } }}</ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" [disabled]="busyId() !== null" (click)="cancelDelete()">
+          {{ 'app.admin.users.delete.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="busyId() !== null" (click)="confirmDelete()">
+          {{ 'app.admin.users.delete.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (auditTarget(); as target) {
+  <ds-dialog ariaLabelledby="admin-users-audit-title">
+    <ds-stack gap="base">
+      <ds-heading id="admin-users-audit-title" level="h2" size="h4">
+        {{ 'app.admin.users.audit.title' | translate: { name: target.name } }}
+      </ds-heading>
+
+      @if (auditError()) {
+        <ds-alert variant="danger" [title]="'app.admin.users.audit.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text>{{ auditErrorMessageKey() | translate }}</ds-text>
+            <ds-button variant="secondary" size="sm" (click)="loadAudit()">
+              {{ 'app.admin.users.audit.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-alert>
+      } @else if (auditLoading()) {
+        <ds-stack gap="tight">
+          @for (item of [1, 2, 3]; track item) {
+            <ds-skeleton height="2.5rem" />
+          }
+        </ds-stack>
+      } @else if (auditItems().length === 0) {
+        <ds-text tone="muted">{{ 'app.admin.users.audit.empty' | translate }}</ds-text>
+      } @else {
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[40rem] border-collapse text-left">
+            <thead>
+              <tr class="border-b border-[color:var(--color-border)]">
+                <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                  {{ 'app.admin.users.audit.when' | translate }}
+                </th>
+                <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                  {{ 'app.admin.users.audit.actor' | translate }}
+                </th>
+                <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                  {{ 'app.admin.users.audit.action' | translate }}
+                </th>
+                <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                  {{ 'app.admin.users.audit.details' | translate }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of auditItems(); track entry.id) {
+                <tr class="border-b border-[color:var(--color-border)] last:border-0">
+                  <td class="px-3 py-3">
+                    <ds-text tag="span" size="caption" tone="muted">{{ entry.createdAt }}</ds-text>
+                  </td>
+                  <td class="px-3 py-3">
+                    <ds-text tag="span" size="caption">{{ entry.actor }}</ds-text>
+                  </td>
+                  <td class="px-3 py-3">
+                    <ds-badge variant="neutral">{{ actionKey(entry.action) | translate }}</ds-badge>
+                  </td>
+                  <td class="px-3 py-3">
+                    <ds-text tag="span" size="caption" tone="muted">{{ entry.details }}</ds-text>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (auditTotal() > auditPageSize) {
+          <ds-inline justify="center">
+            <ds-pagination
+              [currentPage]="auditCurrentPage()"
+              [totalPages]="auditTotalPages()"
+              (pageChange)="changeAuditPage($event)"
+            />
+          </ds-inline>
+        }
+      }
+
+      <ds-inline justify="end">
+        <ds-button variant="secondary" (click)="closeAudit()">
+          {{ 'app.admin.users.audit.close' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

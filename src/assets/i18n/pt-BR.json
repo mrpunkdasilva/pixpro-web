@@ -1,0 +1,56 @@
+{
+  "common": {
+    "appName": "PixPro",
+    "loading": "Carregando...",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "retry": "Tentar novamente",
+    "close": "Fechar",
+    "search": "Buscar",
+    "language": "Idioma",
+    "notFound": {
+      "title": "Página não encontrada",
+      "message": "A página que você procura não existe ou foi movida.",
+      "cta": "Voltar ao início"
+    },
+    "accessDenied": {
+      "title": "Acesso negado",
+      "message": "Você não tem permissão para acessar esta área.",
+      "cta": "Ir para o dashboard"
+    },
+    "seo": {
+      "defaultTitle": "PixPro — Plataforma inteligente de imagens com IA",
+      "defaultDescription": "Processe, organize e escale imagens com inteligência artificial. Comece grátis, sem cartão de crédito."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "images": "Imagens",
+    "projects": "Projetos",
+    "processing": "Processamento",
+    "settings": "Configurações",
+    "admin": "Administração",
+    "login": "Entrar",
+    "register": "Criar conta",
+    "logout": "Sair",
+    "menu": "Menu",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "notifications": "Notificações",
+    "profile": "Perfil",
+    "preferences": "Preferências",
+    "users": "Usuários",
+    "metrics": "Métricas",
+    "audit": "Auditoria"
+  },
+  "projects": {
+    "detections": {
+      "person": "Pessoa",
+      "car": "Carro",
+      "dog": "Cachorro",
+      "tree": "Árvore",
+      "building": "Edifício"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<ds-main
+  class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-4 py-10"
+>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-brand-indigo via-brand-rose to-transparent opacity-10"
+    aria-hidden="true"
+  ></div>
+
+  <ds-stack gap="flow" class="relative mx-auto w-full max-w-md">
+    <ds-inline justify="between" align="center" class="w-full">
+      <ds-link to="/" [ariaLabel]="'common.appName' | translate" class="inline-flex items-center">
+        <ds-image
+          src="/assets/pixpro-lockup-light.svg"
+          darkSrc="/assets/pixpro-lockup-dark.svg"
+          [alt]="'common.appName' | translate"
+          fit="contain"
+          loading="eager"
+          class="[&_img]:h-12 [&_img]:w-auto"
+          width="163"
+          height="48"
+        />
+      </ds-link>
+      <ds-language-switcher />
+    </ds-inline>
+
+    <ng-content />
+  </ds-stack>
+</ds-main>

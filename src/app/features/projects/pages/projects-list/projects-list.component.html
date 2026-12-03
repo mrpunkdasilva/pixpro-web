@@ -1,0 +1,216 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+        <ds-stack gap="tight">
+          <ds-heading level="h1" size="h2">{{ 'app.projects.list.title' | translate }}</ds-heading>
+          <ds-text tone="muted" size="body">{{ 'app.projects.list.subtitle' | translate }}</ds-text>
+        </ds-stack>
+        <ds-button (click)="openCreate()">
+          {{ 'app.projects.list.newProject' | translate }}
+        </ds-button>
+      </ds-inline>
+
+      <ds-input
+        id="projects-search"
+        type="search"
+        [formControl]="searchControl"
+        [label]="'app.projects.list.searchLabel' | translate"
+        [placeholder]="'app.projects.list.searchPlaceholder' | translate"
+      />
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.projects.list.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text>{{ 'app.projects.list.error.message' | translate }}</ds-text>
+            <ds-inline>
+              <ds-button variant="secondary" size="sm" (click)="retry()">
+                {{ 'app.projects.list.error.retry' | translate }}
+              </ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <div class="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+            <ds-card class="h-full [&>div]:h-full">
+              <ds-stack gap="base" class="h-full">
+                <ds-skeleton shape="rect" height="10rem" />
+                <ds-skeleton height="1.25rem" width="70%" />
+                <ds-skeleton height="0.875rem" width="90%" />
+                <ds-skeleton height="0.875rem" width="40%" />
+                <ds-skeleton height="1.75rem" width="45%" class="mt-auto" />
+              </ds-stack>
+            </ds-card>
+          }
+        </div>
+      } @else if (items().length === 0) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.projects.list.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted" size="body">
+              {{
+                (searchControl.value ? 'app.projects.list.empty.searchMessage' : 'app.projects.list.empty.message')
+                  | translate
+              }}
+            </ds-text>
+            @if (searchControl.value) {
+              <ds-button variant="secondary" (click)="clearSearch()">
+                {{ 'app.projects.list.empty.clear' | translate }}
+              </ds-button>
+            } @else {
+              <ds-button (click)="openCreate()">{{ 'app.projects.list.empty.cta' | translate }}</ds-button>
+            }
+          </ds-stack>
+        </ds-card>
+      } @else {
+        <div class="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (project of items(); track project.id) {
+            <ds-card class="h-full [&>div]:h-full">
+              <ds-stack gap="base" class="h-full">
+                <a
+                  [routerLink]="['/projects', project.id]"
+                  class="block overflow-hidden rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2"
+                >
+                  @if (project.coverUrl) {
+                    <img
+                      [dsOptimizedImage]="project.coverUrl"
+                      [dsWidth]="640"
+                      dsSizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      [alt]="project.name"
+                      class="h-40 w-full object-cover"
+                    />
+                  } @else {
+                    <div
+                      class="flex h-40 w-full flex-col items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--color-text-muted)_16%,transparent)] text-[color:var(--color-text-muted)]"
+                    >
+                      <svg
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <circle cx="9" cy="9" r="2" />
+                        <path d="m21 15-5-5L5 21" />
+                      </svg>
+                      <span class="text-caption">{{ 'app.projects.list.emptyCover' | translate }}</span>
+                    </div>
+                  }
+                </a>
+
+                <ds-stack gap="tight">
+                  <ds-inline justify="between" align="start" gap="tight">
+                    <ds-link [to]="'/projects/' + project.id" class="text-h4 font-semibold">
+                      {{ project.name }}
+                    </ds-link>
+                    <ds-badge variant="neutral">
+                      {{ 'app.projects.list.imageCount' | translate: { count: project.imageCount } }}
+                    </ds-badge>
+                  </ds-inline>
+                  @if (project.description) {
+                    <ds-text size="small" tone="muted">{{ project.description }}</ds-text>
+                  }
+                </ds-stack>
+
+                <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                  <ds-text tag="span" size="caption" tone="muted">
+                    {{ 'app.projects.list.updatedAt' | translate: { date: (project.updatedAt | date: 'short') } }}
+                  </ds-text>
+                  <ds-inline gap="micro" align="center">
+                    <ds-button variant="text" size="sm" (click)="openEdit(project)">
+                      {{ 'app.projects.list.edit' | translate }}
+                    </ds-button>
+                    <ds-button variant="text" size="sm" (click)="askDelete(project)">
+                      {{ 'app.projects.list.delete' | translate }}
+                    </ds-button>
+                  </ds-inline>
+                </ds-inline>
+              </ds-stack>
+            </ds-card>
+          }
+        </div>
+
+        @if (total() > pageSize) {
+          <ds-inline justify="center" class="pt-base">
+            <ds-pagination [currentPage]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+          </ds-inline>
+        }
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (dialogOpen()) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">
+        {{ (editing() ? 'app.projects.form.editTitle' : 'app.projects.form.createTitle') | translate }}
+      </ds-heading>
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <ds-stack gap="base">
+          <ds-input
+            id="project-name"
+            [label]="'app.projects.form.nameLabel' | translate"
+            [placeholder]="'app.projects.form.namePlaceholder' | translate"
+            [state]="fieldError('name') ? 'error' : 'default'"
+            [errorText]="fieldError('name') | translate"
+            formControlName="name"
+          />
+          <ds-textarea
+            id="project-description"
+            [label]="'app.projects.form.descriptionLabel' | translate"
+            [placeholder]="'app.projects.form.descriptionPlaceholder' | translate"
+            [state]="fieldError('description') ? 'error' : 'default'"
+            [errorText]="fieldError('description') | translate"
+            formControlName="description"
+          />
+
+          @if (saveError(); as message) {
+            <ds-alert variant="danger">{{ message | translate }}</ds-alert>
+          }
+          <ds-inline justify="end" gap="tight">
+            <ds-button type="button" variant="secondary" (click)="closeDialog()">
+              {{ 'app.projects.form.cancel' | translate }}
+            </ds-button>
+            <ds-button type="submit" [loading]="saving()">
+              {{ (editing() ? 'app.projects.form.save' : 'app.projects.form.create') | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-stack>
+      </form>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (deleteTarget(); as target) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.projects.delete.title' | translate }}</ds-heading>
+      <ds-text>{{ 'app.projects.delete.message' | translate: { name: target.name } }}</ds-text>
+      @if (target.imageCount > 0) {
+        <ds-input
+          id="project-delete-confirmation"
+          [formControl]="deleteConfirmation"
+          [label]="'app.projects.delete.confirmationLabel' | translate"
+          [placeholder]="target.name"
+          [helperText]="'app.projects.delete.confirmationHint' | translate: { name: target.name }"
+        />
+      }
+      <ds-inline justify="end" gap="tight">
+        <ds-button type="button" variant="secondary" [disabled]="deleting()" (click)="cancelDelete()">
+          {{ 'app.projects.delete.cancel' | translate }}
+        </ds-button>
+        <ds-button type="button" [disabled]="!canConfirmDelete()" [loading]="deleting()" (click)="confirmDelete()">
+          {{ 'app.projects.delete.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

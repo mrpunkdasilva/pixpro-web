@@ -1,0 +1,47 @@
+<nav aria-label="Pagination">
+  <ul class="flex items-center gap-1">
+    <li>
+      <button
+        type="button"
+        [disabled]="currentPage() <= 1"
+        (click)="goTo(currentPage() - 1)"
+        aria-label="Página anterior"
+        class="h-10 min-h-[44px] min-w-[44px] rounded-md border border-[color:var(--color-border)] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Anterior
+      </button>
+    </li>
+    @for (page of pages(); track page) {
+      @if (page === -1) {
+        <li aria-hidden="true" class="px-2 text-sm text-[color:var(--color-text-muted)]">…</li>
+      } @else {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="page === currentPage() ? 'page' : null"
+            (click)="goTo(page)"
+            class="h-10 min-h-[44px] min-w-[44px] rounded-md border px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2"
+            [class]="
+              page === currentPage()
+                ? 'border-[color:var(--brand-indigo)] bg-[color:var(--brand-indigo)] text-white'
+                : 'border-[color:var(--color-border)]'
+            "
+          >
+            {{ page }}
+          </button>
+        </li>
+      }
+    }
+    <li>
+      <button
+        type="button"
+        [disabled]="currentPage() >= totalPages()"
+        (click)="goTo(currentPage() + 1)"
+        aria-label="Próxima página"
+        class="h-10 min-h-[44px] min-w-[44px] rounded-md border border-[color:var(--color-border)] px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        Próximo
+      </button>
+    </li>
+  </ul>
+</nav>

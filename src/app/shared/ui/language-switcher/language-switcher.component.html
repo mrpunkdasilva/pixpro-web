@@ -1,0 +1,22 @@
+<div
+  class="inline-flex items-center rounded-full border border-[color:var(--color-border)] p-0.5"
+  role="group"
+  [attr.aria-label]="label() | translate"
+>
+  @for (lang of languageService.languages; track lang) {
+    <button
+      type="button"
+      (click)="languageService.setLanguage(lang)"
+      [attr.aria-pressed]="languageService.current() === lang"
+      [attr.aria-label]="lang === 'pt-BR' ? 'Português (Brasil)' : 'English'"
+      [ngClass]="
+        languageService.current() === lang
+          ? 'bg-[color:var(--brand-indigo)] text-neutral-0'
+          : 'text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]'
+      "
+      class="cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)]"
+    >
+      {{ lang === 'pt-BR' ? 'PT' : 'EN' }}
+    </button>
+  }
+</div>

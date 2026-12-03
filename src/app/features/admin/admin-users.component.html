@@ -1,0 +1,144 @@
+<ds-main class="block min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-link to="/dashboard">{{ 'app.users.back' | translate }}</ds-link>
+      <ds-heading level="h1" size="h2">{{ 'app.users.title' | translate }}</ds-heading>
+      <ds-inline gap="tight" [wrap]="true">
+        <ds-button [disabled]="saving() || loading()" (click)="openCreate()">{{
+          'app.users.create' | translate
+        }}</ds-button>
+        <ds-button variant="secondary" [loading]="loading()" [disabled]="saving()" (click)="load()">{{
+          'app.users.reload' | translate
+        }}</ds-button>
+      </ds-inline>
+      @if (errorKey()) {
+        <ds-alert variant="danger">{{ errorKey() | translate }}</ds-alert>
+      }
+      @if (noticeKey()) {
+        <ds-alert variant="success">{{ noticeKey() | translate }}</ds-alert>
+      }
+      @if (editor(); as current) {
+        <ds-card>
+          <ds-stack gap="base">
+            @if (current === 'create') {
+              <ds-heading level="h2">{{ 'app.users.create' | translate }}</ds-heading>
+              <ds-form class="grid gap-4" [formGroup]="createForm" (ngSubmit)="create()">
+                <ds-input
+                  id="admin-create-name"
+                  [label]="'app.users.name' | translate"
+                  [state]="createFieldError('name') ? 'error' : 'default'"
+                  [errorText]="createFieldError('name') | translate"
+                  formControlName="name"
+                />
+                <ds-input
+                  id="admin-create-email"
+                  [label]="'auth.login.emailLabel' | translate"
+                  type="email"
+                  [state]="createFieldError('email') ? 'error' : 'default'"
+                  [errorText]="createFieldError('email') | translate"
+                  formControlName="email"
+                />
+                <ds-input
+                  id="admin-create-password"
+                  [label]="'auth.login.passwordLabel' | translate"
+                  type="password"
+                  autocomplete="new-password"
+                  [state]="createFieldError('password') ? 'error' : 'default'"
+                  [errorText]="createFieldError('password') | translate"
+                  formControlName="password"
+                />
+                <ds-select id="admin-create-status" [label]="'app.users.status' | translate" formControlName="status">
+                  <option value="ACTIVE">{{ 'app.users.active' | translate }}</option>
+                  <option value="INACTIVE">{{ 'app.users.inactive' | translate }}</option>
+                </ds-select>
+                <ds-button type="submit" [disabled]="loading()" [loading]="saving()">{{
+                  'app.users.save' | translate
+                }}</ds-button>
+              </ds-form>
+            } @else {
+              <ds-heading level="h2">{{ 'app.users.edit' | translate }} · {{ current.email }}</ds-heading>
+              <ds-form class="grid gap-4" [formGroup]="editForm" (ngSubmit)="update(current)">
+                <ds-input id="admin-edit-name" [label]="'app.users.name' | translate" formControlName="name" />
+                <ds-select id="admin-edit-status" [label]="'app.users.status' | translate" formControlName="status">
+                  <option value="ACTIVE">{{ 'app.users.active' | translate }}</option>
+                  <option value="INACTIVE">{{ 'app.users.inactive' | translate }}</option>
+                </ds-select>
+                <ds-button type="submit" [disabled]="editForm.invalid || loading()" [loading]="saving()">{{
+                  'app.users.save' | translate
+                }}</ds-button>
+              </ds-form>
+            }
+            <ds-button variant="text" [disabled]="saving()" (click)="editor.set(null)">{{
+              'app.users.cancel' | translate
+            }}</ds-button>
+          </ds-stack>
+        </ds-card>
+      }
+      @if (removing(); as user) {
+        <ds-alert variant="warning">
+          <ds-stack gap="tight">
+            <ds-text>{{ 'app.users.confirmDelete' | translate: { email: user.email } }}</ds-text>
+            <ds-inline gap="tight" [wrap]="true">
+              <ds-button variant="highlight" [disabled]="loading()" [loading]="saving()" (click)="remove(user)">{{
+                'app.users.delete' | translate
+              }}</ds-button>
+              <ds-button variant="secondary" [disabled]="saving()" (click)="removing.set(null)">{{
+                'app.users.cancel' | translate
+              }}</ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-alert>
+      }
+      <ul class="grid list-none gap-3 p-0">
+        @for (user of items(); track user.id) {
+          <li>
+            <ds-card>
+              <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                <ds-stack gap="tight">
+                  <ds-text>{{ user.name }} · {{ user.email }}</ds-text>
+                  <ds-text tone="muted">{{
+                    (user.status === 'ACTIVE' ? 'app.users.active' : 'app.users.inactive') | translate
+                  }}</ds-text>
+                </ds-stack>
+                <ds-inline gap="tight" [wrap]="true">
+                  <ds-button
+                    variant="secondary"
+                    size="sm"
+                    [disabled]="saving() || loading()"
+                    (click)="openEdit(user)"
+                    >{{ 'app.users.edit' | translate }}</ds-button
+                  >
+                  <ds-button
+                    variant="text"
+                    size="sm"
+                    [disabled]="saving() || loading()"
+                    (click)="requestRemoval(user)"
+                    >{{ 'app.users.delete' | translate }}</ds-button
+                  >
+                </ds-inline>
+              </ds-inline>
+            </ds-card>
+          </li>
+        } @empty {
+          @if (!loading() && !errorKey()) {
+            <li>
+              <ds-text>{{ 'app.users.empty' | translate }}</ds-text>
+            </li>
+          }
+        }
+      </ul>
+      <ds-inline gap="tight" align="center" [wrap]="true">
+        <ds-button variant="secondary" [disabled]="page() <= 1 || loading() || saving()" (click)="load(page() - 1)">{{
+          'app.users.previous' | translate
+        }}</ds-button>
+        <ds-text>{{ 'app.users.page' | translate: { page: page(), total: totalPages() } }}</ds-text>
+        <ds-button
+          variant="secondary"
+          [disabled]="page() >= totalPages() || loading() || saving()"
+          (click)="load(page() + 1)"
+          >{{ 'app.users.next' | translate }}</ds-button
+        >
+      </ds-inline>
+    </ds-stack>
+  </ds-container>
+</ds-main>

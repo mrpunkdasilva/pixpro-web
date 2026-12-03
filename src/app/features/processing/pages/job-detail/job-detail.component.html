@@ -1,0 +1,355 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-link to="/processing" variant="muted" class="text-small">
+        ← {{ 'app.processing.detail.back' | translate }}
+      </ds-link>
+
+      @if (preparing()) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h1" size="h3">{{ 'app.processing.detail.preparingTitle' | translate }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.processing.detail.preparingMessage' | translate }}</ds-text>
+            <ds-button variant="secondary" (click)="retryLoad()">
+              {{ 'app.processing.detail.preparingRetry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-card>
+      } @else if (error()) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h1" size="h3">{{ 'app.processing.detail.notFoundTitle' | translate }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.processing.detail.notFoundMessage' | translate }}</ds-text>
+            <ds-button variant="secondary" (click)="retryLoad()">
+              {{ 'app.processing.list.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-card>
+      } @else if (loading()) {
+        <ds-stack gap="base">
+          <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+            <ds-stack gap="tight">
+              <ds-skeleton height="2rem" width="18rem" />
+              <ds-inline gap="tight">
+                <ds-skeleton height="1.75rem" width="5.5rem" />
+                <ds-skeleton height="1.75rem" width="5rem" />
+                <ds-skeleton height="0.875rem" width="4.5rem" />
+              </ds-inline>
+            </ds-stack>
+            <ds-inline gap="tight">
+              <ds-skeleton shape="rect" height="2.5rem" width="7rem" />
+              <ds-skeleton shape="rect" height="2.5rem" width="6rem" />
+            </ds-inline>
+          </ds-inline>
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <ds-card class="lg:col-span-2">
+              <ds-stack gap="group">
+                <ds-stack gap="tight">
+                  <ds-skeleton height="0.875rem" width="35%" />
+                  <ds-skeleton shape="rect" height="0.5rem" />
+                </ds-stack>
+                <ds-stack gap="tight">
+                  <ds-skeleton height="1.25rem" width="30%" />
+                  @for (item of [1, 2, 3, 4]; track item) {
+                    <ds-skeleton shape="rect" height="2.5rem" />
+                  }
+                </ds-stack>
+              </ds-stack>
+            </ds-card>
+            <ds-card>
+              <ds-stack gap="base">
+                <ds-skeleton height="1.5rem" width="45%" />
+                <ds-skeleton height="0.875rem" width="80%" />
+                <ds-skeleton height="0.875rem" width="65%" />
+                <ds-skeleton height="0.875rem" width="70%" />
+              </ds-stack>
+            </ds-card>
+          </div>
+        </ds-stack>
+      } @else if (job(); as job) {
+        <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+          <ds-stack gap="tight">
+            <ds-heading level="h1" size="h2">{{ job.imageName }}</ds-heading>
+            <ds-inline gap="tight" align="center" [wrap]="true">
+              <ds-badge [variant]="statusVariant(job.status)">{{ statusKey(job.status) | translate }}</ds-badge>
+              <ds-badge variant="neutral">{{ effectKey(job.effect) | translate }}</ds-badge>
+              <ds-text tag="span" size="caption" tone="muted">{{ stageKey(job.stage) | translate }}</ds-text>
+            </ds-inline>
+          </ds-stack>
+
+          <ds-inline gap="tight" align="center" [wrap]="true">
+            <ds-link [to]="'/images/' + job.imageId" class="text-small font-medium">
+              {{ 'app.processing.detail.viewImage' | translate }}
+            </ds-link>
+            @if (canCancel()) {
+              <ds-button variant="secondary" size="sm" [loading]="busy()" (click)="cancel()">
+                {{ 'app.processing.detail.cancel' | translate }}
+              </ds-button>
+            }
+            @if (canRetry()) {
+              <ds-button variant="secondary" size="sm" [loading]="busy()" (click)="retryJob()">
+                {{ 'app.processing.detail.retry' | translate }}
+              </ds-button>
+            }
+            <ds-button variant="text" size="sm" (click)="askDelete()">
+              {{ 'app.processing.detail.delete' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-inline>
+
+        @if (job.errorMessage) {
+          <ds-alert variant="danger" [title]="'app.processing.detail.failureTitle' | translate">
+            <ds-stack gap="tight">
+              <ds-text>{{ 'app.processing.detail.failureMessage' | translate }}</ds-text>
+              <ds-text size="small" class="font-medium">{{ job.errorMessage }}</ds-text>
+            </ds-stack>
+          </ds-alert>
+        }
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <ds-card class="lg:col-span-2">
+            <ds-stack gap="group">
+              <ds-stack gap="tight">
+                <ds-inline justify="between" align="center">
+                  <ds-text size="small" class="font-medium">{{
+                    'app.processing.detail.progressTitle' | translate
+                  }}</ds-text>
+                  <ds-text size="small" tone="muted" tag="span">{{ job.progress }}%</ds-text>
+                </ds-inline>
+                <ds-progress [value]="job.progress" />
+                @if (job.status !== 'completed' && job.status !== 'failed' && job.status !== 'cancelled') {
+                  <ds-inline justify="end">
+                    <ds-button variant="secondary" size="sm" [loading]="busy()" (click)="advance()">
+                      {{ 'app.processing.detail.advance' | translate }}
+                    </ds-button>
+                  </ds-inline>
+                }
+              </ds-stack>
+
+              <ds-stack gap="tight">
+                <ds-heading level="h2" size="h5">{{ 'app.processing.detail.stagesTitle' | translate }}</ds-heading>
+                <ds-stack gap="tight">
+                  @for (stage of stages; track stage) {
+                    <ds-inline
+                      justify="between"
+                      align="center"
+                      gap="tight"
+                      class="rounded-md border border-[color:var(--color-border)] px-3 py-2"
+                      [ngClass]="{
+                        'border-brand-indigo bg-brand-indigo/5': stageState(stage) === 'active',
+                        'opacity-60': stageState(stage) === 'pending',
+                      }"
+                    >
+                      <ds-inline gap="tight" align="center">
+                        <span
+                          class="inline-flex h-6 w-6 items-center justify-center rounded-full text-caption font-semibold"
+                          [ngClass]="
+                            stageState(stage) === 'done'
+                              ? 'bg-[color:var(--success)]/15 text-[color:var(--success)]'
+                              : stageState(stage) === 'active'
+                                ? 'bg-brand-indigo text-neutral-0'
+                                : 'bg-neutral-100 text-[color:var(--color-text-muted)] dark:bg-neutral-800'
+                          "
+                        >
+                          @if (stageState(stage) === 'done') {
+                            ✓
+                          } @else {
+                            {{ $index + 1 }}
+                          }
+                        </span>
+                        <ds-text tag="span" size="small" class="font-medium">{{ stageKey(stage) | translate }}</ds-text>
+                      </ds-inline>
+                      <ds-text tag="span" size="caption" tone="muted">
+                        {{ 'app.processing.stageState.' + stageState(stage) | translate }}
+                      </ds-text>
+                    </ds-inline>
+                  }
+                </ds-stack>
+              </ds-stack>
+            </ds-stack>
+          </ds-card>
+
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-heading level="h2" size="h4">{{ 'app.processing.detail.metadata' | translate }}</ds-heading>
+              <ds-stack gap="tight">
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.jobId' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="caption" class="text-right">{{ job.id }}</ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.project' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">
+                    {{ job.projectName ?? ('app.processing.list.noProject' | translate) }}
+                  </ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.model' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="caption" class="text-right">{{ effectiveModel(job) }}</ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.retries' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">{{ job.retries }}</ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.createdAt' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">{{ job.createdAt | date: 'short' }}</ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.startedAt' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">
+                    {{
+                      job.startedAt ? (job.startedAt | date: 'short') : ('app.processing.detail.notStarted' | translate)
+                    }}
+                  </ds-text>
+                </ds-inline>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.finishedAt' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right">
+                    {{
+                      job.finishedAt
+                        ? (job.finishedAt | date: 'short')
+                        : ('app.processing.detail.inProgress' | translate)
+                    }}
+                  </ds-text>
+                </ds-inline>
+              </ds-stack>
+
+              @if (job.projectId) {
+                <ds-link [to]="'/projects/' + job.projectId" class="text-small font-medium">
+                  {{ 'app.processing.detail.openProject' | translate }}
+                </ds-link>
+              }
+            </ds-stack>
+          </ds-card>
+        </div>
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-heading level="h2" size="h4">{{ 'app.processing.detail.aiConfig.title' | translate }}</ds-heading>
+            @if (job.effectiveAiConfig; as effective) {
+              <ds-stack gap="tight">
+                <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.aiConfig.modelLabel' | translate
+                  }}</ds-text>
+                  <ds-inline gap="micro" align="center">
+                    <ds-text tag="span" size="small" class="font-medium">
+                      {{ effective.name ?? effective.modelId ?? ('app.processing.detail.notStarted' | translate) }}
+                    </ds-text>
+                    <ds-badge [variant]="effective.sources.modelId === 'catalogue' ? 'neutral' : 'info'">
+                      {{ sourceKey(effective.sources.modelId) | translate }}
+                    </ds-badge>
+                  </ds-inline>
+                </ds-inline>
+                @if (effective.modelId) {
+                  <ds-inline justify="between" align="center" gap="tight">
+                    <ds-text tag="span" size="small" tone="muted">{{
+                      'app.processing.detail.aiConfig.modelId' | translate
+                    }}</ds-text>
+                    <ds-text tag="span" size="caption">{{ effective.modelId }}</ds-text>
+                  </ds-inline>
+                }
+                @if (effective.provider) {
+                  <ds-inline justify="between" align="center" gap="tight">
+                    <ds-text tag="span" size="small" tone="muted">{{
+                      'app.processing.detail.aiConfig.provider' | translate
+                    }}</ds-text>
+                    <ds-text tag="span" size="small">{{ effective.provider }}</ds-text>
+                  </ds-inline>
+                }
+              </ds-stack>
+
+              <ds-stack gap="tight">
+                <ds-text size="small" class="font-medium">{{
+                  'app.processing.detail.aiConfig.parameters' | translate
+                }}</ds-text>
+                @for (parameter of effectiveParameters(effective); track parameter.name) {
+                  <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                    <ds-text tag="span" size="small">
+                      {{ parameterLabel(parameter.name, parameter.schema) }}
+                      @if (parameterRange(parameter.schema); as range) {
+                        <span class="text-caption text-[color:var(--color-text-muted)]">({{ range }})</span>
+                      }
+                    </ds-text>
+                    <ds-inline gap="micro" align="center">
+                      <ds-text tag="span" size="small" class="font-medium">{{ parameter.value }}</ds-text>
+                      <ds-badge
+                        [variant]="parameterSource(effective, parameter.name) === 'catalogue' ? 'neutral' : 'info'"
+                      >
+                        {{ sourceKey(parameterSource(effective, parameter.name)) | translate }}
+                      </ds-badge>
+                    </ds-inline>
+                  </ds-inline>
+                } @empty {
+                  <ds-text size="small" tone="muted">{{
+                    'app.processing.detail.aiConfig.noParameters' | translate
+                  }}</ds-text>
+                }
+              </ds-stack>
+
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text tag="span" size="small" tone="muted">{{
+                  'app.processing.detail.aiConfig.resolvedAt' | translate
+                }}</ds-text>
+                <ds-text tag="span" size="small">{{ effective.resolvedAt | date: 'medium' }}</ds-text>
+              </ds-inline>
+            } @else {
+              <ds-stack gap="tight">
+                <ds-text size="small" tone="muted">{{ 'app.processing.detail.aiConfig.empty' | translate }}</ds-text>
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small" tone="muted">{{
+                    'app.processing.detail.aiConfig.fallbackModel' | translate
+                  }}</ds-text>
+                  <ds-text tag="span" size="small">{{ job.modelId ?? '—' }}</ds-text>
+                  @for (parameter of jobParameters(job); track parameter.name) {
+                    <ds-inline justify="between" align="center" gap="tight">
+                      <ds-text tag="span" size="small">
+                        {{ parameterLabel(parameter.name, parameter.schema) }}
+                        @if (parameterRange(parameter.schema); as range) {
+                          <span class="text-caption text-[color:var(--color-text-muted)]">({{ range }})</span>
+                        }
+                      </ds-text>
+                      <ds-text tag="span" size="small" class="text-right">{{ parameter.value }}</ds-text>
+                    </ds-inline>
+                  }
+                </ds-inline>
+              </ds-stack>
+            }
+          </ds-stack>
+        </ds-card>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (deleteTarget(); as target) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.processing.delete.title' | translate }}</ds-heading>
+      <ds-text>{{ 'app.processing.delete.message' | translate: { name: target.imageName } }}</ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button variant="secondary" (click)="cancelDelete()">
+          {{ 'app.processing.delete.cancel' | translate }}
+        </ds-button>
+        <ds-button [loading]="deleting()" (click)="confirmDelete()">
+          {{ 'app.processing.delete.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

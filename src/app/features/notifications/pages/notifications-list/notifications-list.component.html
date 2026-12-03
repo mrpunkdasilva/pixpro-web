@@ -1,0 +1,231 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+        <ds-stack gap="tight">
+          <ds-heading level="h1" size="h2">{{ 'app.notifications.list.title' | translate }}</ds-heading>
+          <ds-text tone="muted" size="body">
+            {{ 'app.notifications.list.subtitle' | translate: { count: unreadCount() } }}
+          </ds-text>
+          @if (retentionDays(); as days) {
+            <ds-text tone="muted" size="caption">
+              {{ 'app.notifications.list.retention' | translate: { days } }}
+            </ds-text>
+          }
+        </ds-stack>
+        <ds-inline gap="tight" [wrap]="true">
+          <ds-button variant="secondary" size="sm" [loading]="clearing()" (click)="markAllRead()">
+            {{ 'app.notifications.list.markAllRead' | translate }}
+          </ds-button>
+          <ds-button variant="text" size="sm" [disabled]="clearing()" (click)="clearRead()">
+            {{ 'app.notifications.list.clearRead' | translate }}
+          </ds-button>
+        </ds-inline>
+      </ds-inline>
+
+      <ds-card>
+        <ds-stack gap="base">
+          <ds-input
+            id="notifications-search"
+            type="search"
+            [formControl]="searchControl"
+            [label]="'app.notifications.list.searchLabel' | translate"
+            [placeholder]="'app.notifications.list.searchPlaceholder' | translate"
+          />
+          <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+            <ds-select
+              id="notifications-kind"
+              [label]="'app.notifications.filters.kind' | translate"
+              [formControl]="kindControl"
+            >
+              @for (kind of kinds; track kind) {
+                <option [value]="kind">
+                  {{ (kind === 'all' ? 'app.notifications.filters.allKinds' : kindKey(kind)) | translate }}
+                </option>
+              }
+            </ds-select>
+            <ds-switch
+              id="notifications-unread"
+              [label]="'app.notifications.filters.unreadOnly' | translate"
+              [formControl]="unreadControl"
+            />
+          </ds-inline>
+          @if (hasFilters()) {
+            <ds-inline justify="end">
+              <ds-button variant="text" size="sm" (click)="clearFilters()">
+                {{ 'app.notifications.filters.clear' | translate }}
+              </ds-button>
+            </ds-inline>
+          }
+        </ds-stack>
+      </ds-card>
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.notifications.list.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text>{{ 'app.notifications.list.error.message' | translate }}</ds-text>
+            <ds-button variant="secondary" size="sm" (click)="retryLoad()">
+              {{ 'app.notifications.list.error.retry' | translate }}
+            </ds-button>
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <ds-stack gap="base">
+          @for (item of [1, 2, 3, 4]; track item) {
+            <ds-card>
+              <div class="flex items-start gap-3 sm:gap-4">
+                <ds-skeleton shape="circle" width="2.5rem" height="2.5rem" />
+                <ds-stack gap="tight" class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <ds-skeleton height="1.75rem" width="5.5rem" />
+                    <ds-skeleton height="1.75rem" width="4.5rem" />
+                    <ds-skeleton height="0.875rem" width="4rem" />
+                  </div>
+                  <ds-skeleton height="1.25rem" width="65%" />
+                  <ds-skeleton height="0.875rem" width="85%" />
+                  <ds-skeleton height="0.875rem" width="40%" />
+                </ds-stack>
+              </div>
+            </ds-card>
+          }
+        </ds-stack>
+      } @else if (items().length === 0) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.notifications.list.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted" size="body">{{ 'app.notifications.list.empty.message' | translate }}</ds-text>
+            @if (hasFilters()) {
+              <ds-button variant="secondary" (click)="clearFilters()">
+                {{ 'app.notifications.filters.clear' | translate }}
+              </ds-button>
+            }
+          </ds-stack>
+        </ds-card>
+      } @else {
+        <div class="flex flex-col gap-3" role="list">
+          @for (item of items(); track item.id) {
+            <article [class]="cardClasses(item)" role="listitem">
+              <span [class]="accentClasses(item)" aria-hidden="true"></span>
+
+              <div class="flex items-start gap-3 sm:gap-4">
+                <span [class]="iconClasses(item)" aria-hidden="true">
+                  @switch (item.kind) {
+                    @case ('processing-completed') {
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    }
+                    @case ('processing-failed') {
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                      </svg>
+                    }
+                    @case ('processing-started') {
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                    }
+                    @default {
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                      </svg>
+                    }
+                  }
+                </span>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <ds-badge [variant]="kindVariant(item.kind)" class="[&>span]:px-3 [&>span]:py-1">
+                      {{ kindKey(item.kind) | translate }}
+                    </ds-badge>
+                    @if (!item.read) {
+                      <ds-badge variant="primary" class="[&>span]:px-3 [&>span]:py-1">
+                        <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                        {{ 'app.notifications.list.unread' | translate }}
+                      </ds-badge>
+                    }
+                    <ds-text tag="span" size="caption" tone="muted">{{ item.createdAt | date: 'short' }}</ds-text>
+                  </div>
+
+                  <ds-heading level="h2" size="h5" class="mt-2">
+                    {{ item.titleKey | translate: item.params }}
+                  </ds-heading>
+                  <ds-text size="small" tone="muted" class="mt-1">
+                    {{ item.messageKey | translate: item.params }}
+                  </ds-text>
+
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <ds-inline gap="micro" align="center" [wrap]="true">
+                      @if (actionLink(item); as link) {
+                        <ds-link [to]="link" class="text-small font-medium">
+                          {{ 'app.notifications.list.open' | translate }}
+                        </ds-link>
+                      }
+                    </ds-inline>
+
+                    <ds-inline gap="micro" align="center" [wrap]="true">
+                      <ds-button variant="text" size="sm" [loading]="busyId() === item.id" (click)="toggleRead(item)">
+                        {{
+                          (item.read ? 'app.notifications.list.markUnread' : 'app.notifications.list.markRead')
+                            | translate
+                        }}
+                      </ds-button>
+                      <ds-button variant="text" size="sm" [disabled]="busyId() === item.id" (click)="remove(item)">
+                        {{ 'app.notifications.list.delete' | translate }}
+                      </ds-button>
+                    </ds-inline>
+                  </div>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        @if (total() > pageSize) {
+          <ds-inline justify="center" class="pt-base">
+            <ds-pagination [currentPage]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
+          </ds-inline>
+        }
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>

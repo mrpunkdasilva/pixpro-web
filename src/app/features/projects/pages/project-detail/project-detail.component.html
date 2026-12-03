@@ -1,0 +1,730 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-link to="/projects" variant="muted" class="text-small">
+        ← {{ 'app.projects.detail.back' | translate }}
+      </ds-link>
+
+      @if (error()) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h1" size="h3">{{ 'app.projects.detail.notFoundTitle' | translate }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.projects.detail.notFoundMessage' | translate }}</ds-text>
+            <ds-inline>
+              <ds-button variant="secondary" (click)="retry()">
+                {{ 'app.projects.list.error.retry' | translate }}
+              </ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-card>
+      } @else if (loading()) {
+        <ds-stack gap="base">
+          <ds-stack gap="tight">
+            <ds-skeleton height="2rem" width="40%" />
+            <ds-skeleton height="1rem" width="60%" />
+          </ds-stack>
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-skeleton height="1.5rem" width="30%" />
+              <ds-skeleton height="0.875rem" width="45%" />
+              <ds-skeleton shape="rect" height="10rem" />
+              <ds-inline justify="end">
+                <ds-skeleton shape="rect" height="2.5rem" width="8rem" />
+              </ds-inline>
+            </ds-stack>
+          </ds-card>
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-inline gap="tight" [wrap]="true">
+                @for (item of [1, 2, 3]; track item) {
+                  <ds-skeleton shape="rect" height="2rem" width="6rem" />
+                }
+              </ds-inline>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+                  <ds-skeleton shape="rect" height="10rem" />
+                }
+              </div>
+            </ds-stack>
+          </ds-card>
+        </ds-stack>
+      } @else if (project(); as project) {
+        <ds-stack gap="tight">
+          <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+            <ds-heading level="h1" size="h2">{{ project.name }}</ds-heading>
+            <ds-badge variant="neutral">
+              {{ 'app.projects.list.imageCount' | translate: { count: projectImageCount() } }}
+            </ds-badge>
+          </ds-inline>
+          @if (project.description) {
+            <ds-text tone="muted" size="body">{{ project.description }}</ds-text>
+          }
+        </ds-stack>
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-stack gap="tight">
+              <ds-heading level="h2" size="h4">{{ 'app.projects.detail.uploadTitle' | translate }}</ds-heading>
+              <ds-text size="small" tone="muted">{{ 'app.projects.detail.uploadSubtitle' | translate }}</ds-text>
+            </ds-stack>
+
+            <div
+              class="rounded-md border-2 border-dashed p-6 text-center transition-colors"
+              [ngClass]="
+                dragActive()
+                  ? 'border-brand-indigo bg-neutral-50 dark:bg-neutral-900'
+                  : 'border-[color:var(--color-border)]'
+              "
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave($event)"
+              (drop)="onDrop($event)"
+            >
+              <ds-stack gap="tight" align="center">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="text-[color:var(--color-text-muted)]"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <ds-text size="small" class="font-medium">
+                  {{ (dragActive() ? 'app.projects.detail.dropActive' : 'app.projects.detail.dropzone') | translate }}
+                </ds-text>
+                <ds-text size="caption" tone="muted">{{ 'app.projects.detail.limits' | translate }}</ds-text>
+
+                <input
+                  #fileInput
+                  type="file"
+                  multiple
+                  hidden
+                  [disabled]="uploading()"
+                  accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.psd,image/jpeg,image/png,image/webp,image/tiff"
+                  (change)="onFileInput($event)"
+                />
+                <ds-button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  [disabled]="uploading()"
+                  (click)="fileInput.click()"
+                >
+                  {{ 'app.projects.detail.browse' | translate }}
+                </ds-button>
+              </ds-stack>
+            </div>
+
+            @if (selection().length > 0) {
+              <ds-stack gap="tight">
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text size="small" tone="muted">
+                    {{ 'app.projects.detail.selected' | translate: { count: selection().length } }}
+                  </ds-text>
+                  <ds-button type="button" variant="text" size="sm" [disabled]="uploading()" (click)="clearSelection()">
+                    {{ 'app.projects.detail.clearSelection' | translate }}
+                  </ds-button>
+                </ds-inline>
+
+                @for (item of selection(); track item.previewUrl; let index = $index) {
+                  <ds-inline
+                    justify="between"
+                    align="center"
+                    gap="tight"
+                    class="rounded-md border border-[color:var(--color-border)] p-2"
+                  >
+                    <ds-inline gap="tight" align="center" class="min-w-0">
+                      <img
+                        [src]="item.previewUrl"
+                        [alt]="item.file.name"
+                        class="h-10 w-10 shrink-0 rounded object-cover"
+                      />
+                      <ds-stack gap="micro" class="min-w-0">
+                        <ds-text tag="span" size="caption" class="truncate">{{ item.file.name }}</ds-text>
+                        @if (uploading()) {
+                          <div class="w-40 max-w-full">
+                            <ds-progress [value]="fileProgress()[index] ?? 0" />
+                          </div>
+                        }
+                      </ds-stack>
+                    </ds-inline>
+                    <ds-button
+                      type="button"
+                      variant="text"
+                      size="sm"
+                      [disabled]="uploading()"
+                      [ariaLabel]="'app.projects.detail.removeFile' | translate"
+                      (click)="removeFile(index)"
+                    >
+                      {{ 'app.projects.detail.removeFile' | translate }}
+                    </ds-button>
+                  </ds-inline>
+                }
+              </ds-stack>
+            }
+
+            <ds-select
+              id="upload-effect"
+              [label]="'app.projects.detail.effectLabel' | translate"
+              [formControl]="effectControl"
+            >
+              @for (effect of effects; track effect) {
+                <option [value]="effect">{{ 'app.projects.detail.effects.' + effect | translate }}</option>
+              }
+            </ds-select>
+            <app-automatic-ai-model [selectedEffect]="selectedEffect()" />
+
+            @if (uploading() && progress(); as current) {
+              <ds-stack gap="tight">
+                <ds-inline justify="between" align="center">
+                  <ds-text size="small">{{ 'app.projects.detail.progress' | translate }}</ds-text>
+                  <ds-text size="caption" tone="muted">{{ current.overallProgress | number: '1.0-0' }}%</ds-text>
+                </ds-inline>
+                <ds-progress [value]="current.overallProgress" />
+                <ds-text size="caption" tone="muted">
+                  {{
+                    'app.projects.detail.fileProgress'
+                      | translate: { name: current.fileName, percent: (current.fileProgress | number: '1.0-0') }
+                  }}
+                </ds-text>
+              </ds-stack>
+            }
+
+            <ds-inline justify="end">
+              <ds-button
+                type="button"
+                [disabled]="selection().length === 0 || uploading()"
+                [loading]="uploading()"
+                (click)="upload()"
+              >
+                {{ 'app.projects.detail.upload' | translate }}
+              </ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-card>
+
+        <app-project-ai-config-panel [projectId]="projectId" [ownerId]="project.ownerId" />
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+              <ds-heading level="h2" size="h4">{{ 'app.projects.detail.batchesTitle' | translate }}</ds-heading>
+              <ds-inline gap="tight" align="center">
+                @if (processing()) {
+                  <ds-badge variant="info">{{ 'app.projects.detail.polling' | translate }}</ds-badge>
+                }
+                <ds-badge variant="neutral">{{ batches().length }}</ds-badge>
+              </ds-inline>
+            </ds-inline>
+
+            @if (batches().length === 0) {
+              <ds-text tone="muted" size="small">{{ 'app.projects.detail.batchesEmpty' | translate }}</ds-text>
+            } @else {
+              <ds-stack gap="base">
+                @for (batch of batches(); track batch.id) {
+                  <div class="rounded-md border border-[color:var(--color-border)] p-4">
+                    <ds-stack gap="tight">
+                      <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                        <ds-inline gap="tight" align="center">
+                          <ds-badge [variant]="statusVariant(batch.status)">
+                            {{ statusKey(batch.status) | translate }}
+                          </ds-badge>
+                          <ds-text tag="span" size="small" class="font-medium">
+                            {{ effectKey(batch.effect) | translate }}
+                          </ds-text>
+                        </ds-inline>
+                        <ds-text tag="span" size="caption" tone="muted">
+                          {{
+                            'app.projects.detail.batch.createdAt'
+                              | translate: { date: (batch.createdAt | date: 'short') }
+                          }}
+                        </ds-text>
+                      </ds-inline>
+
+                      <ds-inline justify="between" align="center">
+                        <ds-text size="caption" tone="muted">
+                          {{
+                            'app.projects.detail.batch.images'
+                              | translate: { processed: batch.processedImages, total: batch.totalImages }
+                          }}
+                        </ds-text>
+                        <ds-text size="caption" tone="muted"> {{ batchProgress(batch) | number: '1.0-0' }}% </ds-text>
+                      </ds-inline>
+                      <ds-progress [value]="batchProgress(batch)" />
+                    </ds-stack>
+                  </div>
+                }
+              </ds-stack>
+            }
+          </ds-stack>
+        </ds-card>
+
+        <ds-card>
+          <ds-stack gap="base">
+            <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+              <ds-heading level="h2" size="h4">{{ 'app.projects.detail.galleryTitle' | translate }}</ds-heading>
+              <ds-inline gap="tight" align="center" [wrap]="true">
+                <ds-button type="button" variant="secondary" size="sm" (click)="openAddImages()">
+                  {{ 'app.projects.detail.addImages.open' | translate }}
+                </ds-button>
+                <ds-button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  [disabled]="galleryImages().length === 0 || zipBusy()"
+                  [loading]="zipBusy()"
+                  (click)="downloadZip()"
+                >
+                  {{ 'app.projects.detail.downloadZip' | translate }}
+                </ds-button>
+              </ds-inline>
+            </ds-inline>
+
+            @if (!reorderAvailable()) {
+              <ds-text size="caption" tone="muted">
+                {{ 'app.projects.detail.folders.reorderDisabled' | translate }}
+              </ds-text>
+            }
+
+            <span class="sr-only" aria-live="polite">
+              @if (reorderAnnouncement(); as announcement) {
+                {{ announcement.key | translate: announcement.params }}
+              }
+            </span>
+
+            <ds-stack gap="tight">
+              <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                <ds-text size="small" class="font-medium">{{
+                  'app.projects.detail.folders.title' | translate
+                }}</ds-text>
+                <ds-button type="button" variant="secondary" size="sm" (click)="openCreateFolder()">
+                  {{ 'app.projects.detail.folders.new' | translate }}
+                </ds-button>
+              </ds-inline>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  class="cursor-pointer rounded-full border px-3 py-1 text-small font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)]"
+                  [ngClass]="
+                    selectedFolder() === 'all'
+                      ? 'border-brand-indigo bg-brand-indigo text-neutral-0'
+                      : 'border-[color:var(--color-border)] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]'
+                  "
+                  (click)="selectFolder('all')"
+                >
+                  {{ 'app.projects.detail.folders.all' | translate }} ({{ allImages().length }})
+                </button>
+                <button
+                  type="button"
+                  class="cursor-pointer rounded-full border px-3 py-1 text-small font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)]"
+                  [ngClass]="
+                    selectedFolder() === 'root'
+                      ? 'border-brand-indigo bg-brand-indigo text-neutral-0'
+                      : 'border-[color:var(--color-border)] text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]'
+                  "
+                  (click)="selectFolder('root')"
+                >
+                  {{ 'app.projects.detail.folders.root' | translate }} ({{ folderCount(null) }})
+                </button>
+                @for (folder of folders(); track folder.id) {
+                  <span
+                    class="inline-flex items-center gap-1 rounded-full border px-2 py-1"
+                    [ngClass]="
+                      selectedFolder() === folder.id
+                        ? 'border-brand-indigo bg-brand-indigo text-neutral-0'
+                        : 'border-[color:var(--color-border)]'
+                    "
+                  >
+                    <button
+                      type="button"
+                      class="cursor-pointer text-small font-medium focus-visible:outline-none"
+                      (click)="selectFolder(folder.id)"
+                    >
+                      {{ folder.name }} ({{ folderCount(folder.id) }})
+                    </button>
+                    <button
+                      type="button"
+                      class="cursor-pointer text-caption underline-offset-2 hover:underline focus-visible:outline-none"
+                      (click)="openRenameFolder(folder)"
+                    >
+                      {{ 'app.projects.detail.folders.rename' | translate }}
+                    </button>
+                    <button
+                      type="button"
+                      class="cursor-pointer text-caption underline-offset-2 hover:underline focus-visible:outline-none"
+                      (click)="askDeleteFolder(folder)"
+                    >
+                      {{ 'app.projects.detail.folders.delete' | translate }}
+                    </button>
+                  </span>
+                }
+              </div>
+            </ds-stack>
+
+            <div
+              role="tablist"
+              class="flex w-fit flex-wrap gap-1 rounded-full border border-[color:var(--color-border)] p-1"
+            >
+              @for (tab of galleryTabs; track tab) {
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="galleryTab() === tab"
+                  [ngClass]="
+                    galleryTab() === tab
+                      ? 'bg-brand-indigo text-neutral-0'
+                      : 'text-[color:var(--color-text-muted)] hover:text-[color:var(--color-text)]'
+                  "
+                  class="cursor-pointer rounded-full px-3 py-1 text-small font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)]"
+                  (click)="setGalleryTab(tab)"
+                >
+                  {{ 'app.projects.detail.tabs.' + tab | translate }}
+                </button>
+              }
+            </div>
+
+            @if (galleryImages().length === 0) {
+              <ds-text tone="muted" size="small">
+                {{
+                  (galleryTab() === 'detections'
+                    ? 'app.projects.detail.noDetections'
+                    : 'app.projects.detail.galleryEmpty'
+                  ) | translate
+                }}
+              </ds-text>
+            } @else {
+              <div
+                class="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                cdkDropList
+                cdkDropListOrientation="mixed"
+                [cdkDropListData]="galleryImages()"
+                [cdkDropListDisabled]="!canReorder()"
+                (cdkDropListDropped)="onImageDrop($event)"
+              >
+                @for (image of galleryImages(); track image.id) {
+                  <div
+                    cdkDrag
+                    [cdkDragData]="image"
+                    class="h-full overflow-hidden rounded-md border border-[color:var(--color-border)] transition-shadow"
+                    [ngClass]="canReorder() ? 'cursor-grab active:cursor-grabbing' : ''"
+                  >
+                    <div class="relative bg-neutral-900">
+                      <img
+                        [dsOptimizedImage]="
+                          galleryTab() === 'original' ? image.originalUrl : (image.processedUrl ?? image.originalUrl)
+                        "
+                        [dsWidth]="640"
+                        dsSizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        [alt]="image.name"
+                        class="h-48 w-full object-cover"
+                      />
+
+                      @if (galleryTab() === 'detections') {
+                        @for (detection of image.detections; track $index) {
+                          <span
+                            class="absolute border-2 border-brand-rose"
+                            [style.left.%]="detection.x"
+                            [style.top.%]="detection.y"
+                            [style.width.%]="detection.width"
+                            [style.height.%]="detection.height"
+                          >
+                            <span
+                              class="absolute -top-5 left-0 whitespace-nowrap rounded-sm bg-brand-rose px-1 text-[10px] font-medium text-neutral-0"
+                            >
+                              {{ detection.label | translate }}
+                            </span>
+                          </span>
+                        }
+                      }
+
+                      @if (image.status !== 'completed') {
+                        <span class="absolute left-2 top-2">
+                          <ds-badge [variant]="statusVariant(image.status)">
+                            {{ statusKey(image.status) | translate }}
+                          </ds-badge>
+                        </span>
+                      }
+
+                      @if (isCover(image)) {
+                        <span class="absolute right-2 top-2">
+                          <ds-badge variant="primary">{{ 'app.projects.detail.folders.cover' | translate }}</ds-badge>
+                        </span>
+                      }
+                    </div>
+
+                    <div class="flex flex-col gap-2 p-3">
+                      <ds-inline justify="between" align="center" gap="tight">
+                        <ds-text tag="span" size="caption" class="truncate">{{ image.name }}</ds-text>
+                        <ds-button
+                          type="button"
+                          variant="text"
+                          size="sm"
+                          [ariaLabel]="'app.projects.detail.download' | translate"
+                          (click)="downloadImage(image.id, galleryTab() === 'original' ? 'original' : 'processed')"
+                        >
+                          {{ 'app.projects.detail.download' | translate }}
+                        </ds-button>
+                      </ds-inline>
+
+                      <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                        <ds-text tag="span" size="caption" tone="muted">
+                          {{
+                            image.folderId
+                              ? ('app.projects.detail.folders.inFolder'
+                                | translate: { name: folderName(image.folderId) })
+                              : ('app.projects.detail.folders.root' | translate)
+                          }}
+                        </ds-text>
+                        <ds-inline gap="micro" align="center">
+                          <ds-button type="button" variant="text" size="sm" (click)="openMoveImage(image)">
+                            {{ 'app.projects.detail.folders.move' | translate }}
+                          </ds-button>
+                          <ds-button
+                            type="button"
+                            variant="text"
+                            size="sm"
+                            [disabled]="!canMoveImage(image.id, -1)"
+                            [ariaLabel]="'app.projects.detail.folders.moveEarlier' | translate: { name: image.name }"
+                            (click)="moveImageByStep(image.id, -1)"
+                          >
+                            ←
+                          </ds-button>
+                          <ds-button
+                            type="button"
+                            variant="text"
+                            size="sm"
+                            [disabled]="!canMoveImage(image.id, 1)"
+                            [ariaLabel]="'app.projects.detail.folders.moveLater' | translate: { name: image.name }"
+                            (click)="moveImageByStep(image.id, 1)"
+                          >
+                            →
+                          </ds-button>
+                          @if (isCover(image)) {
+                            <ds-button
+                              type="button"
+                              variant="text"
+                              size="sm"
+                              [loading]="coverBusy() === 'clear'"
+                              (click)="clearCover()"
+                            >
+                              {{ 'app.projects.detail.folders.clearCover' | translate }}
+                            </ds-button>
+                          } @else {
+                            <ds-button
+                              type="button"
+                              variant="text"
+                              size="sm"
+                              [loading]="coverBusy() === image.id"
+                              (click)="setCover(image)"
+                            >
+                              {{ 'app.projects.detail.folders.setCover' | translate }}
+                            </ds-button>
+                          }
+                        </ds-inline>
+                      </ds-inline>
+
+                      @if (galleryTab() === 'detections' && image.detections.length > 0) {
+                        <ds-stack gap="micro">
+                          @for (detection of image.detections; track $index) {
+                            <ds-inline justify="between" align="center" gap="tight">
+                              <ds-text tag="span" size="caption">{{ detection.label | translate }}</ds-text>
+                              <ds-text tag="span" size="caption" tone="muted">
+                                {{
+                                  'app.projects.detail.confidence'
+                                    | translate: { percent: (detection.confidence * 100 | number: '1.0-0') }
+                                }}
+                              </ds-text>
+                            </ds-inline>
+                          }
+                        </ds-stack>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </ds-stack>
+        </ds-card>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>
+
+@if (folderDialogOpen()) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">
+        {{
+          (editingFolder() ? 'app.projects.detail.folders.editTitle' : 'app.projects.detail.folders.createTitle')
+            | translate
+        }}
+      </ds-heading>
+      <ds-form [formGroup]="folderForm" (ngSubmit)="saveFolder()">
+        <ds-stack gap="base">
+          <ds-input
+            id="folder-name"
+            [label]="'app.projects.detail.folders.nameLabel' | translate"
+            [placeholder]="'app.projects.detail.folders.namePlaceholder' | translate"
+            [state]="folderFieldError() ? 'error' : 'default'"
+            [errorText]="folderFieldError() | translate"
+            formControlName="name"
+          />
+          <ds-inline justify="end" gap="tight">
+            <ds-button type="button" variant="secondary" (click)="closeFolderDialog()">
+              {{ 'app.projects.detail.folders.cancel' | translate }}
+            </ds-button>
+            <ds-button type="submit" [loading]="folderSaving()">
+              {{ 'app.projects.detail.folders.save' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-stack>
+      </ds-form>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (folderDeleteTarget(); as folder) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.projects.detail.folders.deleteTitle' | translate }}</ds-heading>
+      <ds-text>{{ 'app.projects.detail.folders.deleteMessage' | translate: { name: folder.name } }}</ds-text>
+      <ds-inline justify="end" gap="tight">
+        <ds-button type="button" variant="secondary" (click)="cancelDeleteFolder()">
+          {{ 'app.projects.detail.folders.cancel' | translate }}
+        </ds-button>
+        <ds-button type="button" [loading]="folderDeleting()" (click)="confirmDeleteFolder()">
+          {{ 'app.projects.detail.folders.confirmDelete' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (movingImage(); as image) {
+  <ds-dialog>
+    <ds-stack gap="base">
+      <ds-heading level="h2" size="h4">{{ 'app.projects.detail.folders.moveTitle' | translate }}</ds-heading>
+      <ds-text tone="muted" size="small">{{ image.name }}</ds-text>
+      <ds-select
+        id="image-folder"
+        [label]="'app.projects.detail.folders.moveLabel' | translate"
+        [formControl]="moveTarget"
+      >
+        <option value="root">{{ 'app.projects.detail.folders.root' | translate }}</option>
+        @for (folder of folders(); track folder.id) {
+          <option [value]="folder.id">{{ folder.name }}</option>
+        }
+      </ds-select>
+      <ds-inline justify="end" gap="tight">
+        <ds-button type="button" variant="secondary" (click)="closeMoveImage()">
+          {{ 'app.projects.detail.folders.cancel' | translate }}
+        </ds-button>
+        <ds-button type="button" [loading]="moving()" (click)="confirmMoveImage()">
+          {{ 'app.projects.detail.folders.moveConfirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}
+
+@if (addImagesOpen()) {
+  <ds-dialog ariaLabelledby="add-images-title">
+    <ds-stack gap="base">
+      <div id="add-images-title">
+        <ds-heading level="h2" size="h4">{{ 'app.projects.detail.addImages.title' | translate }}</ds-heading>
+      </div>
+      <ds-text size="small" tone="muted">{{ 'app.projects.detail.addImages.subtitle' | translate }}</ds-text>
+
+      @if (addImagesError()) {
+        <ds-alert variant="danger" [title]="'app.projects.detail.addImages.loadError' | translate">
+          <ds-inline justify="end">
+            <ds-button type="button" variant="secondary" size="sm" (click)="loadAddGallery()">
+              {{ 'app.projects.detail.addImages.retry' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-alert>
+      } @else if (addImagesLoading()) {
+        <ds-text size="small" tone="muted">{{ 'app.projects.detail.addImages.loading' | translate }}</ds-text>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+            <ds-skeleton shape="rect" height="7rem" />
+          }
+        </div>
+      } @else if (addableGalleryImages().length === 0) {
+        <ds-text tone="muted" size="small">{{ 'app.projects.detail.addImages.empty' | translate }}</ds-text>
+      } @else {
+        <ds-stack gap="tight">
+          <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+            <ds-text size="small" tone="muted">
+              {{ 'app.projects.detail.addImages.selected' | translate: { count: addImageSelection().length } }}
+            </ds-text>
+            <ds-text size="caption" tone="muted">
+              {{
+                (addImagesRemaining() > 0
+                  ? 'app.projects.detail.addImages.remaining'
+                  : 'app.projects.detail.addImages.limitReached'
+                ) | translate: { count: addImagesRemaining() }
+              }}
+            </ds-text>
+          </ds-inline>
+
+          <div class="grid max-h-[55vh] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3">
+            @for (image of addableGalleryImages(); track image.id) {
+              <button
+                type="button"
+                role="checkbox"
+                [attr.aria-checked]="isGallerySelected(image.id)"
+                [attr.aria-label]="image.name"
+                class="relative overflow-hidden rounded-md border text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)]"
+                [ngClass]="
+                  isGallerySelected(image.id)
+                    ? 'border-brand-indigo ring-2 ring-brand-indigo'
+                    : 'border-[color:var(--color-border)]'
+                "
+                (click)="toggleGalleryImage(image)"
+              >
+                <img
+                  [dsOptimizedImage]="image.processedUrl ?? image.originalUrl"
+                  [dsWidth]="320"
+                  dsSizes="(min-width: 640px) 30vw, 50vw"
+                  [alt]="image.name"
+                  class="h-28 w-full object-cover"
+                />
+                <span class="block truncate px-2 py-1 text-caption">{{ image.name }}</span>
+                @if (isGallerySelected(image.id)) {
+                  <span
+                    class="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-brand-indigo text-[11px] font-semibold text-neutral-0"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+                }
+              </button>
+            }
+          </div>
+        </ds-stack>
+      }
+
+      <ds-inline justify="end" gap="tight">
+        <ds-button type="button" variant="secondary" [disabled]="addImagesSubmitting()" (click)="closeAddImages()">
+          {{ 'app.projects.detail.addImages.cancel' | translate }}
+        </ds-button>
+        <ds-button
+          type="button"
+          [disabled]="addImageSelection().length === 0"
+          [loading]="addImagesSubmitting()"
+          (click)="confirmAddImages()"
+        >
+          {{ 'app.projects.detail.addImages.confirm' | translate }}
+        </ds-button>
+      </ds-inline>
+    </ds-stack>
+  </ds-dialog>
+}

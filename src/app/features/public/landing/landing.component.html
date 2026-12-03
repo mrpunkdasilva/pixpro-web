@@ -1,0 +1,751 @@
+@if (ready()) {
+  <ds-link
+    href="#conteudo"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-sticky focus:rounded-md focus:bg-brand-indigo focus:px-4 focus:py-2 focus:text-neutral-0"
+  >
+    {{ 'landing.skipToContent' | translate }}
+  </ds-link>
+
+  <ds-header class="sticky top-0 z-sticky border-b border-[color:var(--color-border-subtle)] bg-background">
+    <ds-container>
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true" class="py-3">
+        <ds-image
+          src="/assets/pixpro-lockup-light.svg"
+          darkSrc="/assets/pixpro-lockup-dark.svg"
+          [alt]="'landing.logoAlt' | translate"
+          loading="eager"
+          class="h-8 w-auto [&_img]:h-8 [&_img]:w-auto"
+          width="132"
+          height="32"
+        />
+
+        <ds-nav [ariaLabel]="'landing.header.navAria' | translate" class="hidden md:block">
+          <ds-inline gap="flow" align="center">
+            @for (item of content.nav; track item.id) {
+              <ds-link
+                [href]="item.href"
+                variant="muted"
+                class="text-small text-text-muted transition-colors hover:text-text"
+                >{{ item.labelKey | translate }}</ds-link
+              >
+            }
+          </ds-inline>
+        </ds-nav>
+
+        <ds-inline gap="tight" align="center" [wrap]="true">
+          <ds-language-switcher label="common.language"></ds-language-switcher>
+          <ds-button variant="text" size="sm" class="hidden sm:inline-flex" routerLink="/login">
+            {{ 'landing.header.signIn' | translate }}
+          </ds-button>
+          <ds-button variant="primary" size="sm" routerLink="/register">
+            {{ 'landing.header.startFree' | translate }}
+          </ds-button>
+        </ds-inline>
+      </ds-inline>
+    </ds-container>
+  </ds-header>
+
+  <ds-main id="conteudo">
+    <ds-section [pad]="false" class="py-section text-center">
+      <ds-container>
+        <ds-stack gap="base" align="center" class="text-center">
+          <ds-badge
+            variant="primary"
+            shape="pill"
+            class="bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)] [&>*]:ring-transparent"
+          >
+            {{ 'landing.hero.eyebrow' | translate }}
+          </ds-badge>
+
+          <ds-heading level="h1" class="max-w-3xl text-h1 text-text">{{ 'landing.hero.title' | translate }}</ds-heading>
+
+          <ds-text size="body" tone="muted" class="max-w-2xl text-body text-text-muted">{{
+            'landing.hero.subtitle' | translate
+          }}</ds-text>
+
+          <ds-inline gap="base" justify="center" align="center" [wrap]="true">
+            <ds-button variant="primary" size="lg" routerLink="/register">
+              {{ 'landing.hero.primaryCta' | translate }}
+            </ds-button>
+            <ds-button variant="secondary" size="lg" routerLink="/login">
+              {{ 'landing.hero.secondaryCta' | translate }}
+            </ds-button>
+          </ds-inline>
+
+          <ds-text size="small" tone="muted" class="text-small text-text-muted">{{
+            'landing.hero.trust' | translate
+          }}</ds-text>
+
+          <ds-inline
+            justify="center"
+            align="center"
+            class="mt-4 flex w-full max-w-2xl items-center justify-center rounded-lg border border-[color:var(--color-border-subtle)] bg-[color-mix(in_srgb,var(--color-accent)_6%,transparent)] p-8"
+          >
+            <ds-image
+              src="/assets/pixpro-icon.svg"
+              darkSrc="/assets/pixpro-symbol-dark-bg.svg"
+              [alt]="'landing.hero.visualAlt' | translate"
+              class="h-40 w-40 [&_img]:h-40 [&_img]:w-40"
+              width="160"
+              height="160"
+            />
+          </ds-inline>
+        </ds-stack>
+      </ds-container>
+    </ds-section>
+
+    <ds-section [pad]="false" class="border-y border-[color:var(--color-border-subtle)] bg-surface py-flow">
+      <ds-container>
+        <ds-grid [cols]="2" gap="group" class="md:[&>*]:grid-cols-4">
+          @for (metric of content.metrics; track metric.id) {
+            <ds-stack gap="micro" class="text-center">
+              <ds-text
+                [ngClass]="metricColors[$index]"
+                class="text-h2 font-bold [&_p]:text-[clamp(2rem,4vw,2.75rem)] [&_p]:font-bold [&_p]:leading-none"
+                >{{ metric.value }}</ds-text
+              >
+              <ds-text size="small" class="mt-1 text-small text-text [&_p]:font-medium">{{
+                metric.labelKey | translate
+              }}</ds-text>
+            </ds-stack>
+          }
+        </ds-grid>
+      </ds-container>
+    </ds-section>
+
+    <ds-section [pad]="false" id="como-funciona" class="scroll-mt-24 py-section">
+      <ds-container>
+        <ds-stack gap="micro" class="mx-auto max-w-2xl text-center">
+          <ds-text
+            size="small"
+            class="text-small font-semibold uppercase tracking-widest text-[color:var(--brand-amber)] [&_p]:text-[color:var(--brand-amber)]"
+          >
+            {{ 'landing.steps.overline' | translate }}
+          </ds-text>
+          <ds-heading level="h2" class="mt-3 text-h2 text-text [&_h2]:text-h1 [&_h2]:font-semibold">{{
+            'landing.steps.title' | translate
+          }}</ds-heading>
+          <ds-text size="body" tone="muted" class="mt-3 text-body text-text-muted">{{
+            'landing.steps.subtitle' | translate
+          }}</ds-text>
+        </ds-stack>
+
+        <ds-grid
+          [cols]="3"
+          gap="group"
+          class="mt-10 [&>*]:max-md:grid-cols-1 sm:[&>*]:max-md:grid-cols-2 md:[&>*]:grid-cols-3"
+        >
+          @for (step of content.steps; track step.id) {
+            <ds-stack
+              gap="comfort"
+              align="start"
+              class="h-full flex flex-col items-start gap-3 rounded-lg border border-[color:var(--color-border-subtle)] bg-surface p-6 [&>*]:w-full"
+            >
+              <span
+                class="relative flex h-12 w-12 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--color-accent)_12%,transparent)] text-accent ring-1 ring-inset ring-[color-mix(in_srgb,var(--color-accent)_25%,transparent)]"
+                aria-hidden="true"
+              >
+                @switch (step.icon) {
+                  @case ('upload') {
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-6 w-6"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+                      <polyline points="16 16 12 12 8 16" />
+                      <line x1="12" y1="12" x2="12" y2="21" />
+                    </svg>
+                  }
+                  @case ('cpu') {
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-6 w-6"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <rect x="4" y="4" width="16" height="16" rx="2" />
+                      <rect x="9" y="9" width="6" height="6" />
+                      <line x1="9" y1="1" x2="9" y2="3" />
+                      <line x1="15" y1="1" x2="15" y2="3" />
+                      <line x1="9" y1="21" x2="9" y2="23" />
+                      <line x1="15" y1="21" x2="15" y2="23" />
+                      <line x1="20" y1="9" x2="22" y2="9" />
+                      <line x1="20" y1="14" x2="22" y2="14" />
+                      <line x1="1" y1="9" x2="3" y2="9" />
+                      <line x1="1" y1="14" x2="3" y2="14" />
+                    </svg>
+                  }
+                  @case ('sparkles') {
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="h-6 w-6"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M12 3l1.9 5.7L19.6 10.6l-5.7 1.9L12 18.2l-1.9-5.7L4.4 10.6l5.7-1.9L12 3z" />
+                      <path d="M19 15l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9L19 15z" />
+                    </svg>
+                  }
+                }
+                <span
+                  class="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-text-inverse"
+                >
+                  {{ $index + 1 }}
+                </span>
+              </span>
+              <ds-heading level="h3" size="h4" class="text-h4 text-text">{{ step.titleKey | translate }}</ds-heading>
+              <ds-text size="small" tone="muted" class="text-small text-text-muted">{{
+                step.descKey | translate
+              }}</ds-text>
+            </ds-stack>
+          }
+        </ds-grid>
+      </ds-container>
+    </ds-section>
+
+    <ds-section
+      [pad]="false"
+      id="beneficios"
+      class="scroll-mt-24 border-y border-[color:var(--color-border-subtle)] bg-surface py-section"
+    >
+      <ds-container>
+        <ds-stack gap="micro" class="mx-auto max-w-2xl text-center">
+          <ds-text
+            size="small"
+            class="text-small font-semibold uppercase tracking-widest text-[color:var(--brand-amber)] [&_p]:text-[color:var(--brand-amber)]"
+          >
+            {{ 'landing.benefits.overline' | translate }}
+          </ds-text>
+          <ds-heading level="h2" class="mt-3 text-h2 text-text [&_h2]:text-h1 [&_h2]:font-semibold">{{
+            'landing.benefits.title' | translate
+          }}</ds-heading>
+          <ds-text size="body" tone="muted" class="mt-3 text-body text-text-muted">{{
+            'landing.benefits.subtitle' | translate
+          }}</ds-text>
+        </ds-stack>
+
+        <ds-grid
+          [cols]="3"
+          gap="group"
+          class="mt-10 [&>*]:max-md:grid-cols-1 sm:[&>*]:max-md:grid-cols-2 md:[&>*]:grid-cols-3"
+        >
+          @for (benefit of content.benefits; track benefit.id) {
+            <ds-card class="[&>*]:h-full">
+              <ds-stack gap="tight" class="h-full [&>*]:h-full">
+                <ds-text
+                  tag="span"
+                  class="inline-flex w-fit rounded-md bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)] p-3 text-accent [&_span]:text-accent"
+                >
+                  @switch (benefit.icon) {
+                    @case ('zap') {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                      </svg>
+                    }
+                    @case ('shield') {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      </svg>
+                    }
+                    @case ('layers') {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                        <polyline points="2 17 12 22 22 17" />
+                        <polyline points="2 12 12 17 22 12" />
+                      </svg>
+                    }
+                    @case ('users') {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                    }
+                    @case ('code') {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                      </svg>
+                    }
+                    @case ('trending') {
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                        <polyline points="17 6 23 6 23 12" />
+                      </svg>
+                    }
+                  }
+                </ds-text>
+                <ds-heading level="h3" size="h4" class="text-h4 text-text">{{
+                  benefit.titleKey | translate
+                }}</ds-heading>
+                <ds-text size="small" tone="muted" class="text-small text-text-muted">{{
+                  benefit.descKey | translate
+                }}</ds-text>
+              </ds-stack>
+            </ds-card>
+          }
+        </ds-grid>
+      </ds-container>
+    </ds-section>
+
+    <ds-section [pad]="false" id="cases" class="scroll-mt-24 py-section">
+      <ds-container>
+        <ds-stack gap="micro" class="mx-auto max-w-2xl text-center">
+          <ds-text
+            size="small"
+            class="text-small font-semibold uppercase tracking-widest text-[color:var(--brand-amber)] [&_p]:text-[color:var(--brand-amber)]"
+          >
+            {{ 'landing.cases.overline' | translate }}
+          </ds-text>
+          <ds-heading level="h2" class="mt-3 text-h2 text-text [&_h2]:text-h1 [&_h2]:font-semibold">{{
+            'landing.cases.title' | translate
+          }}</ds-heading>
+          <ds-text size="body" tone="muted" class="mt-3 text-body text-text-muted">{{
+            'landing.cases.subtitle' | translate
+          }}</ds-text>
+        </ds-stack>
+
+        <ds-grid
+          [cols]="3"
+          gap="group"
+          class="mt-10 [&>*]:max-md:grid-cols-1 sm:[&>*]:max-md:grid-cols-2 md:[&>*]:grid-cols-3"
+        >
+          @for (testimonial of content.testimonials; track testimonial.id) {
+            <ds-card class="[&>*]:h-full">
+              <ds-stack gap="base" class="h-full [&>*]:h-full">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="h-8 w-8 text-[color:var(--brand-amber)]"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+                  />
+                </svg>
+                <ds-text size="body" class="text-body text-text">{{ testimonial.quoteKey | translate }}</ds-text>
+                <ds-badge
+                  variant="success"
+                  shape="pill"
+                  class="w-fit bg-[color-mix(in_srgb,var(--success)_10%,transparent)] [&>*]:ring-transparent"
+                >
+                  {{ testimonial.resultKey | translate }}
+                </ds-badge>
+                <ds-inline gap="tight" align="center" class="mt-auto">
+                  <ds-avatar [initials]="testimonial.initials" size="sm"></ds-avatar>
+                  <ds-stack gap="micro">
+                    <ds-text size="small" class="text-small font-medium text-text">{{ testimonial.name }}</ds-text>
+                    <ds-text size="small" tone="muted" class="text-small text-text-muted">
+                      {{ testimonial.roleKey | translate }} · {{ testimonial.company }}
+                    </ds-text>
+                  </ds-stack>
+                </ds-inline>
+              </ds-stack>
+            </ds-card>
+          }
+        </ds-grid>
+
+        <ds-inline justify="center" gap="flow" [wrap]="true" class="mt-12">
+          <ds-text
+            tag="span"
+            size="small"
+            tone="muted"
+            class="text-small font-semibold text-[color:var(--color-text-muted)] opacity-70"
+            >{{ 'landing.logos.n1' | translate }}</ds-text
+          >
+          <ds-text
+            tag="span"
+            size="small"
+            tone="muted"
+            class="text-small font-semibold text-[color:var(--color-text-muted)] opacity-70"
+            >{{ 'landing.logos.n2' | translate }}</ds-text
+          >
+          <ds-text
+            tag="span"
+            size="small"
+            tone="muted"
+            class="text-small font-semibold text-[color:var(--color-text-muted)] opacity-70"
+            >{{ 'landing.logos.n3' | translate }}</ds-text
+          >
+          <ds-text
+            tag="span"
+            size="small"
+            tone="muted"
+            class="text-small font-semibold text-[color:var(--color-text-muted)] opacity-70"
+            >{{ 'landing.logos.n4' | translate }}</ds-text
+          >
+          <ds-text
+            tag="span"
+            size="small"
+            tone="muted"
+            class="text-small font-semibold text-[color:var(--color-text-muted)] opacity-70"
+            >{{ 'landing.logos.n5' | translate }}</ds-text
+          >
+        </ds-inline>
+      </ds-container>
+    </ds-section>
+
+    <ds-section
+      [pad]="false"
+      id="planos"
+      class="scroll-mt-24 border-y border-[color:var(--color-border-subtle)] bg-surface py-section"
+    >
+      <ds-container>
+        <ds-stack gap="micro" class="mx-auto max-w-2xl text-center">
+          <ds-text
+            size="small"
+            class="text-small font-semibold uppercase tracking-widest text-[color:var(--brand-amber)] [&_p]:text-[color:var(--brand-amber)]"
+          >
+            {{ 'landing.plans.overline' | translate }}
+          </ds-text>
+          <ds-heading level="h2" class="mt-3 text-h2 text-text [&_h2]:text-h1 [&_h2]:font-semibold">{{
+            'landing.plans.title' | translate
+          }}</ds-heading>
+          <ds-text size="body" tone="muted" class="mt-3 text-body text-text-muted">{{
+            'landing.plans.subtitle' | translate
+          }}</ds-text>
+        </ds-stack>
+
+        <ds-grid [cols]="1" gap="group" class="mt-12 md:[&>*]:grid-cols-3">
+          @for (plan of content.plans; track plan.id) {
+            <ds-stack
+              gap="micro"
+              class="relative flex h-full flex-col rounded-lg bg-background p-6 pt-8 [&>*]:h-full"
+              [ngClass]="
+                plan.featured
+                  ? 'border-2 border-[color:var(--brand-rose)]'
+                  : 'border border-[color:var(--color-border-subtle)]'
+              "
+            >
+              @if (plan.featured) {
+                <ds-badge
+                  variant="primary"
+                  shape="pill"
+                  class="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent [&>*]:text-text-inverse [&>*]:ring-transparent"
+                >
+                  {{ 'landing.plans.popular' | translate }}
+                </ds-badge>
+              }
+
+              <ds-heading level="h3" size="h4" class="text-h4 text-text">{{ plan.nameKey | translate }}</ds-heading>
+              <ds-text class="mt-2 text-h2 font-semibold text-text">{{ plan.priceKey | translate }}</ds-text>
+              <ds-text size="small" tone="muted" class="mt-1 text-small text-text-muted">{{
+                plan.periodKey | translate
+              }}</ds-text>
+
+              <ds-list class="mt-6 flex flex-col gap-3 [&>ul]:flex [&>ul]:flex-col [&>ul]:gap-3">
+                @for (featureKey of plan.featuresKeys; track featureKey) {
+                  <ds-list-item class="flex items-start gap-2 [&>li]:flex [&>li]:items-start [&>li]:gap-2">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--success)]"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <ds-text size="small" class="text-small text-text">{{ featureKey | translate }}</ds-text>
+                  </ds-list-item>
+                }
+              </ds-list>
+
+              <ds-stack gap="micro" class="mt-auto pt-8">
+                @if (isRouteLink(plan.ctaLink)) {
+                  <ds-button
+                    [variant]="plan.featured ? 'highlight' : 'secondary'"
+                    size="md"
+                    [fullWidth]="true"
+                    [routerLink]="plan.ctaLink"
+                  >
+                    {{ plan.ctaKey | translate }}
+                  </ds-button>
+                } @else {
+                  <ds-link
+                    [href]="plan.ctaLink"
+                    class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-neutral-200 px-6 text-base font-medium text-accent transition-colors hover:bg-neutral-50"
+                  >
+                    {{ plan.ctaKey | translate }}
+                  </ds-link>
+                }
+              </ds-stack>
+            </ds-stack>
+          }
+        </ds-grid>
+      </ds-container>
+    </ds-section>
+
+    <ds-section [pad]="false" id="faq" class="scroll-mt-24 py-section">
+      <ds-container>
+        <ds-stack gap="micro" class="mx-auto max-w-3xl">
+          <ds-stack gap="micro" class="text-center">
+            <ds-text
+              size="small"
+              class="text-small font-semibold uppercase tracking-widest text-[color:var(--brand-amber)] [&_p]:text-[color:var(--brand-amber)]"
+            >
+              {{ 'landing.faq.overline' | translate }}
+            </ds-text>
+            <ds-heading
+              level="h2"
+              class="mt-3 text-h2 text-text [&_h2]:text-h1 [&_h2]:font-semibold [&_h2]:text-accent"
+              >{{ 'landing.faq.title' | translate }}</ds-heading
+            >
+            <ds-text size="body" tone="muted" class="mt-3 text-body text-text-muted">{{
+              'landing.faq.subtitle' | translate
+            }}</ds-text>
+          </ds-stack>
+
+          <ds-stack gap="micro" class="mt-8">
+            @for (faq of content.faqs; track faq.id) {
+              <ds-stack gap="micro" class="border-b border-[color:var(--color-border-subtle)]">
+                <ds-button
+                  variant="text"
+                  class="flex w-full items-center justify-between gap-4 text-left [&>button]:h-auto [&>button]:w-full [&>button]:justify-between [&>button]:gap-4 [&>button]:rounded-none [&>button]:py-4 [&>button]:text-left"
+                  [attr.aria-expanded]="openFaq() === $index"
+                  [attr.aria-controls]="'faq-panel-' + $index"
+                  (click)="toggleFaq($index)"
+                >
+                  <ds-text tag="span" size="body" class="text-body font-medium text-text [&_span]:text-accent">{{
+                    faq.questionKey | translate
+                  }}</ds-text>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="h-5 w-5 shrink-0 text-accent transition-transform duration-200"
+                    [class.rotate-180]="openFaq() === $index"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </ds-button>
+                @if (openFaq() === $index) {
+                  <ds-text
+                    [attr.id]="'faq-panel-' + $index"
+                    size="small"
+                    tone="muted"
+                    class="pb-4 text-small text-text-muted"
+                  >
+                    {{ faq.answerKey | translate }}
+                  </ds-text>
+                }
+              </ds-stack>
+            }
+          </ds-stack>
+        </ds-stack>
+      </ds-container>
+    </ds-section>
+
+    <ds-section [pad]="false" class="pb-section">
+      <ds-container>
+        <ds-stack
+          gap="base"
+          align="center"
+          class="rounded-lg bg-brand-indigo px-6 py-section text-center text-neutral-0"
+        >
+          <ds-heading
+            level="h2"
+            class="text-h2 text-neutral-0 [&_h2]:text-h1 [&_h2]:font-semibold [&_h2]:text-neutral-0"
+            >{{ 'landing.finalCta.title' | translate }}</ds-heading
+          >
+          <ds-text size="body" class="max-w-2xl text-body text-neutral-200 [&_p]:text-neutral-200">{{
+            'landing.finalCta.subtitle' | translate
+          }}</ds-text>
+          <ds-button variant="highlight" size="lg" routerLink="/register">
+            {{ 'landing.finalCta.cta' | translate }}
+          </ds-button>
+        </ds-stack>
+      </ds-container>
+    </ds-section>
+  </ds-main>
+
+  <ds-footer class="block border-t border-[color:var(--color-border-subtle)] py-group">
+    <ds-container>
+      <ds-cluster
+        justify="between"
+        align="start"
+        gap="group"
+        class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between"
+      >
+        <ds-stack gap="micro" class="max-w-xs">
+          <ds-image
+            src="/assets/pixpro-lockup-light.svg"
+            darkSrc="/assets/pixpro-lockup-dark.svg"
+            [alt]="'landing.logoAlt' | translate"
+            loading="eager"
+            class="h-8 w-auto [&_img]:h-8 [&_img]:w-auto"
+            width="132"
+            height="32"
+          />
+          <ds-text size="small" tone="muted" class="mt-3 text-small text-text-muted">{{
+            'landing.footer.tagline' | translate
+          }}</ds-text>
+        </ds-stack>
+
+        <ds-nav [ariaLabel]="'landing.footer.navAria' | translate">
+          <ds-grid [cols]="2" gap="group" class="sm:[&>*]:grid-cols-3">
+            @for (column of content.footer; track column.titleKey) {
+              <ds-stack gap="micro">
+                <ds-text size="small" class="text-small font-semibold uppercase tracking-wide text-text">
+                  {{ column.titleKey | translate }}
+                </ds-text>
+                <ds-list class="mt-3 flex flex-col gap-2 [&>ul]:flex [&>ul]:flex-col [&>ul]:gap-2">
+                  @for (link of column.links; track link.labelKey) {
+                    <ds-list-item>
+                      @if (isRouteLink(link.href)) {
+                        <ds-link
+                          [to]="link.href"
+                          variant="muted"
+                          class="text-small text-text-muted transition-colors hover:text-text"
+                          >{{ link.labelKey | translate }}</ds-link
+                        >
+                      } @else {
+                        <ds-link
+                          [href]="link.href"
+                          variant="muted"
+                          class="text-small text-text-muted transition-colors hover:text-text"
+                          >{{ link.labelKey | translate }}</ds-link
+                        >
+                      }
+                    </ds-list-item>
+                  }
+                </ds-list>
+              </ds-stack>
+            }
+          </ds-grid>
+        </ds-nav>
+      </ds-cluster>
+
+      <ds-divider></ds-divider>
+
+      <ds-cluster
+        justify="between"
+        align="center"
+        gap="comfort"
+        class="flex flex-col items-center justify-between gap-3 sm:flex-row"
+      >
+        <ds-text size="small" tone="muted" class="text-small text-text-muted">{{
+          'landing.footer.rights' | translate
+        }}</ds-text>
+        <ds-language-switcher label="common.language"></ds-language-switcher>
+      </ds-cluster>
+    </ds-container>
+  </ds-footer>
+} @else {
+  <ds-main class="min-h-screen py-section" aria-busy="true">
+    <ds-container>
+      <ds-stack gap="section">
+        <ds-stack gap="base" align="center" class="text-center">
+          <ds-skeleton width="9rem" height="1.5rem" />
+          <ds-skeleton shape="rect" width="80%" height="4rem" />
+          <ds-skeleton width="70%" height="1.25rem" />
+          <ds-skeleton width="60%" height="1.25rem" />
+          <ds-inline gap="base" justify="center" class="mt-4">
+            <ds-skeleton shape="rect" width="10rem" height="3.5rem" />
+            <ds-skeleton shape="rect" width="10rem" height="3.5rem" />
+          </ds-inline>
+        </ds-stack>
+
+        <ds-grid [cols]="1" gap="group" class="md:[&>*]:grid-cols-3">
+          @for (item of [1, 2, 3]; track item) {
+            <ds-card>
+              <ds-stack gap="tight">
+                <ds-skeleton shape="rect" height="6rem" />
+                <ds-skeleton width="70%" height="1.5rem" />
+                <ds-skeleton width="90%" />
+                <ds-skeleton width="80%" />
+              </ds-stack>
+            </ds-card>
+          }
+        </ds-grid>
+      </ds-stack>
+    </ds-container>
+  </ds-main>
+}

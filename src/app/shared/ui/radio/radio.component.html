@@ -1,0 +1,16 @@
+<div class="flex items-center gap-2">
+  <input
+    [id]="id()"
+    type="radio"
+    [name]="name()"
+    [checked]="isChecked()"
+    [disabled]="isDisabled()"
+    [attr.aria-describedby]="ariaDescribedby()"
+    class="h-4 w-4 min-h-[44px] min-w-[44px] cursor-pointer border-[color:var(--color-border)] text-[color:var(--brand-indigo)] focus-visible:ring-2 focus-visible:ring-[color:var(--color-focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    (change)="onRadioChange()"
+    (blur)="onTouched()"
+  />
+  @if (label()) {
+    <label [for]="id()" class="cursor-pointer text-sm font-medium text-[color:var(--color-text)]">{{ label() }}</label>
+  }
+</div>

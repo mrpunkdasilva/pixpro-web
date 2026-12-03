@@ -1,0 +1,184 @@
+<ds-card>
+  <ds-stack gap="base">
+    <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+      <ds-stack gap="micro">
+        <ds-heading level="h2" size="h4">{{ 'app.projects.detail.aiConfig.title' | translate }}</ds-heading>
+        <ds-text size="small" tone="muted">{{ 'app.projects.detail.aiConfig.subtitle' | translate }}</ds-text>
+      </ds-stack>
+      <ds-badge [variant]="canEdit() ? 'primary' : 'neutral'">
+        {{
+          (canEdit() ? 'app.projects.detail.aiConfig.editable' : 'app.projects.detail.aiConfig.readOnly') | translate
+        }}
+      </ds-badge>
+    </ds-inline>
+
+    @if (loading()) {
+      <ds-stack gap="tight">
+        <ds-skeleton height="0.875rem" width="35%" />
+        <ds-skeleton shape="rect" height="2.5rem" />
+        <ds-skeleton shape="rect" height="2.5rem" />
+      </ds-stack>
+    } @else if (loadErrorKey()) {
+      <ds-alert variant="danger" [title]="loadErrorKey() | translate">
+        <ds-inline justify="end">
+          <ds-button type="button" variant="secondary" size="sm" (click)="retry()">
+            {{ 'app.projects.detail.aiConfig.retry' | translate }}
+          </ds-button>
+        </ds-inline>
+      </ds-alert>
+    } @else if (config()) {
+      <ds-stack gap="base">
+        <ds-stack gap="tight">
+          <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+            <ds-text tag="span" size="small" tone="muted">{{
+              'app.projects.detail.aiConfig.currentModel' | translate
+            }}</ds-text>
+            <ds-inline gap="micro" align="center">
+              <ds-text tag="span" size="small" class="font-medium">{{ modelValue() }}</ds-text>
+              <ds-badge [variant]="modelSource() === 'catalogue' ? 'neutral' : 'info'">
+                {{ sourceKey(modelSource()) | translate }}
+              </ds-badge>
+            </ds-inline>
+          </ds-inline>
+          @if (effective()?.provider) {
+            <ds-inline justify="between" align="center" gap="tight">
+              <ds-text tag="span" size="small" tone="muted">{{
+                'app.projects.detail.aiConfig.provider' | translate
+              }}</ds-text>
+              <ds-text tag="span" size="small">{{ effective()?.provider }}</ds-text>
+            </ds-inline>
+          }
+          @if (effective()?.operation) {
+            <ds-inline justify="between" align="center" gap="tight">
+              <ds-text tag="span" size="small" tone="muted">{{
+                'app.projects.detail.aiConfig.operation' | translate
+              }}</ds-text>
+              <ds-text tag="span" size="small">{{ effective()?.operation }}</ds-text>
+            </ds-inline>
+          }
+        </ds-stack>
+
+        <ds-stack gap="tight">
+          <ds-text size="small" class="font-medium">{{
+            'app.projects.detail.aiConfig.effectiveParameters' | translate
+          }}</ds-text>
+          @if (effectiveParameters().length === 0) {
+            <ds-text size="small" tone="muted">{{
+              'app.projects.detail.aiConfig.noEffectiveParameters' | translate
+            }}</ds-text>
+          } @else {
+            @for (parameter of effectiveParameters(); track parameter.name) {
+              <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                <ds-text tag="span" size="small">{{ parameter.name }}</ds-text>
+                <ds-inline gap="micro" align="center">
+                  <ds-text tag="span" size="small" class="font-medium">{{ parameter.value }}</ds-text>
+                  <ds-badge [variant]="parameter.source === 'catalogue' ? 'neutral' : 'info'">
+                    {{ sourceKey(parameter.source) | translate }}
+                  </ds-badge>
+                </ds-inline>
+              </ds-inline>
+            }
+          }
+        </ds-stack>
+
+        @if (canEdit()) {
+          <ds-form [formGroup]="form" (ngSubmit)="save()">
+            <ds-stack gap="base">
+              <ds-text size="small" tone="muted">{{ 'app.projects.detail.aiConfig.formHint' | translate }}</ds-text>
+              <ds-select
+                id="project-ai-model"
+                [label]="'app.projects.detail.aiConfig.modelLabel' | translate"
+                [state]="fieldError('modelId') ? 'error' : 'default'"
+                [errorText]="fieldError('modelId')"
+                [ariaDescribedby]="fieldError('modelId') ? 'project-ai-model-error' : undefined"
+                [formControl]="form.controls.modelId"
+              >
+                <option value="">{{ 'app.projects.detail.aiConfig.automatic' | translate }}</option>
+                @for (model of models(); track model.id) {
+                  <option [value]="model.id">{{ model.name }} — {{ model.provider }}</option>
+                }
+              </ds-select>
+
+              @for (entry of parameterEntries(); track entry.name) {
+                @if (parameterControl(entry.name); as control) {
+                  @switch (entry.schema.type) {
+                    @case ('boolean') {
+                      <ds-stack gap="micro">
+                        <ds-switch
+                          [id]="'project-ai-param-' + entry.name"
+                          [label]="parameterLabel(entry.schema)"
+                          [ariaDescribedby]="
+                            fieldError('parameters.' + entry.name)
+                              ? 'project-ai-param-' + entry.name + '-error'
+                              : undefined
+                          "
+                          [formControl]="control"
+                        />
+                        @if (fieldError('parameters.' + entry.name)) {
+                          <ds-text
+                            size="caption"
+                            class="text-[color:var(--danger)]"
+                            [id]="'project-ai-param-' + entry.name + '-error'"
+                            role="alert"
+                            >{{ fieldError('parameters.' + entry.name) }}</ds-text
+                          >
+                        }
+                      </ds-stack>
+                    }
+                    @case ('select') {
+                      <ds-select
+                        [id]="'project-ai-param-' + entry.name"
+                        [label]="parameterLabel(entry.schema)"
+                        [state]="fieldError('parameters.' + entry.name) ? 'error' : 'default'"
+                        [errorText]="fieldError('parameters.' + entry.name)"
+                        [ariaDescribedby]="
+                          fieldError('parameters.' + entry.name)
+                            ? 'project-ai-param-' + entry.name + '-error'
+                            : undefined
+                        "
+                        [formControl]="control"
+                      >
+                        @for (option of parameterOptions(entry.schema); track $index) {
+                          <option [value]="option">{{ option }}</option>
+                        }
+                      </ds-select>
+                    }
+                    @default {
+                      <ds-input
+                        [id]="'project-ai-param-' + entry.name"
+                        [label]="parameterLabel(entry.schema)"
+                        type="number"
+                        [state]="fieldError('parameters.' + entry.name) ? 'error' : 'default'"
+                        [errorText]="fieldError('parameters.' + entry.name)"
+                        [ariaDescribedby]="
+                          fieldError('parameters.' + entry.name)
+                            ? 'project-ai-param-' + entry.name + '-error'
+                            : undefined
+                        "
+                        [formControl]="control"
+                      />
+                    }
+                  }
+                }
+              }
+
+              @if (models().length === 0) {
+                <ds-text size="small" tone="muted">{{ 'app.projects.detail.aiConfig.noModels' | translate }}</ds-text>
+              }
+              @if (saveErrorKey()) {
+                <ds-alert variant="danger" [title]="saveErrorKey() | translate" />
+              }
+              <ds-inline justify="end">
+                <ds-button type="submit" [disabled]="form.invalid || saving()" [loading]="saving()">
+                  {{ 'app.projects.detail.aiConfig.save' | translate }}
+                </ds-button>
+              </ds-inline>
+            </ds-stack>
+          </ds-form>
+        } @else {
+          <ds-text size="small" tone="muted">{{ 'app.projects.detail.aiConfig.readOnlyNotice' | translate }}</ds-text>
+        }
+      </ds-stack>
+    }
+  </ds-stack>
+</ds-card>

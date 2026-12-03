@@ -1,0 +1,13 @@
+<div
+  role="dialog"
+  aria-modal="true"
+  [attr.aria-labelledby]="ariaLabelledby()"
+  class="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center p-4"
+>
+  <div class="absolute inset-0 bg-black/50"></div>
+  <div
+    class="relative z-10 w-full max-w-lg rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-surface)] p-6 shadow-lg"
+  >
+    <ng-content />
+  </div>
+</div>

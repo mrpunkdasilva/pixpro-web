@@ -1,0 +1,1054 @@
+{
+  "app": {
+    "dashboard": {
+      "seoTitle": "Dashboard — PixPro",
+      "seoDescription": "Visão geral da sua conta PixPro.",
+      "title": "Dashboard",
+      "hello": "Olá, {{name}}!",
+      "placeholder": "Suas imagens, projetos e processamentos aparecerão aqui. Esta é uma prévia com dados simulados.",
+      "roleUser": "Usuário",
+      "roleAdmin": "Administrador",
+      "profile": "Meu perfil",
+      "profileError": "Não foi possível carregar ou salvar o perfil."
+    },
+    "projects": {
+      "seoTitle": "Projetos — PixPro",
+      "seoDescription": "Gerencie seus projetos de imagens no PixPro.",
+      "navAria": "Navegação principal",
+      "list": {
+        "title": "Projetos",
+        "subtitle": "Organize seus lotes de imagens e acompanhe o processamento.",
+        "newProject": "Novo projeto",
+        "searchLabel": "Buscar projetos",
+        "searchPlaceholder": "Buscar por nome ou descrição",
+        "imageCount": "{{count}} imagens",
+        "updatedAt": "Atualizado em {{date}}",
+        "edit": "Editar",
+        "delete": "Excluir",
+        "emptyCover": "Sem capa",
+        "error": {
+          "title": "Não foi possível carregar",
+          "message": "Tente novamente em instantes.",
+          "retry": "Tentar novamente"
+        },
+        "empty": {
+          "title": "Nenhum projeto ainda",
+          "message": "Crie seu primeiro projeto para começar a processar imagens.",
+          "searchMessage": "Nenhum projeto corresponde à sua busca.",
+          "clear": "Limpar busca",
+          "cta": "Criar projeto"
+        }
+      },
+      "form": {
+        "createTitle": "Novo projeto",
+        "editTitle": "Editar projeto",
+        "nameLabel": "Nome",
+        "namePlaceholder": "Ex.: Campanha de outono",
+        "descriptionLabel": "Descrição",
+        "descriptionPlaceholder": "Descreva o objetivo do projeto",
+        "cancel": "Cancelar",
+        "save": "Salvar alterações",
+        "create": "Criar projeto",
+        "validation": {
+          "nameRequired": "Informe o nome do projeto.",
+          "nameMax": "Use no máximo 120 caracteres.",
+          "descriptionMax": "Use no máximo 500 caracteres."
+        }
+      },
+      "delete": {
+        "title": "Excluir projeto",
+        "message": "Tem certeza que deseja excluir \"{{name}}\"? Esta ação não pode ser desfeita.",
+        "confirmationLabel": "Digite o nome do projeto para confirmar",
+        "confirmationHint": "Digite \"{{name}}\" exatamente para habilitar a exclusão.",
+        "cancel": "Cancelar",
+        "confirm": "Excluir"
+      },
+      "toast": {
+        "created": "Projeto criado.",
+        "updated": "Projeto atualizado.",
+        "deleted": "Projeto excluído.",
+        "saveError": "Não foi possível salvar o projeto.",
+        "apiUnavailable": "A API está indisponível. Confirme que ela está rodando e tente novamente.",
+        "validationError": "Verifique o nome do projeto e tente novamente.",
+        "unauthorizedError": "Sua sessão expirou. Entre novamente.",
+        "forbiddenError": "Você não tem permissão para alterar este projeto.",
+        "notFoundError": "Projeto não encontrado.",
+        "deleteError": "Não foi possível excluir o projeto.",
+        "uploaded": "Upload concluído. Processamento iniciado.",
+        "uploadError": "Não foi possível enviar as imagens.",
+        "downloadStarted": "Download do ZIP iniciado.",
+        "downloadError": "Não foi possível baixar as imagens."
+      },
+      "detail": {
+        "back": "Voltar para projetos",
+        "notFoundTitle": "Projeto não encontrado",
+        "notFoundMessage": "Este projeto pode ter sido removido.",
+        "uploadTitle": "Enviar imagens",
+        "uploadSubtitle": "Arraste arquivos ou selecione do seu computador.",
+        "dropActive": "Solte os arquivos aqui",
+        "dropzone": "Arraste e solte imagens aqui",
+        "limits": "JPG, PNG, WebP, TIFF ou PSD · até 20 arquivos · 50 MB por arquivo",
+        "browse": "Selecionar arquivos",
+        "selected": "{{count}} arquivo(s) selecionado(s)",
+        "clearSelection": "Limpar",
+        "removeFile": "Remover",
+        "effectLabel": "Efeito de processamento",
+        "effects": {
+          "enhance": "Melhorar qualidade",
+          "remove-background": "Remover fundo",
+          "upscale": "Aumentar resolução",
+          "object-detection": "Detectar objetos"
+        },
+        "errors": {
+          "limit": "Limite de 20 arquivos por lote.",
+          "type": "Formato não suportado: {{name}}",
+          "size": "Arquivo acima de 50 MB: {{name}}"
+        },
+        "progress": "Enviando imagens",
+        "fileProgress": "{{name}} — {{percent}}%",
+        "upload": "Enviar e processar",
+        "batchesTitle": "Lotes",
+        "polling": "Atualizando…",
+        "batchesEmpty": "Nenhum lote enviado ainda.",
+        "batch": {
+          "createdAt": "Criado em {{date}}",
+          "images": "{{processed}} de {{total}} imagens processadas"
+        },
+        "status": {
+          "pending": "Aguardando",
+          "processing": "Processando",
+          "completed": "Concluído",
+          "failed": "Falhou"
+        },
+        "galleryTitle": "Galeria",
+        "downloadZip": "Baixar ZIP",
+        "tabs": {
+          "original": "Originais",
+          "processed": "Processadas",
+          "detections": "Detecções"
+        },
+        "noDetections": "Nenhuma detecção encontrada.",
+        "galleryEmpty": "Nenhuma imagem nesta visualização.",
+        "download": "Baixar",
+        "confidence": "Confiança: {{percent}}%",
+        "folders": {
+          "title": "Pastas",
+          "new": "Nova pasta",
+          "all": "Todas",
+          "root": "Sem pasta",
+          "rename": "Renomear",
+          "delete": "Excluir",
+          "cover": "Capa",
+          "inFolder": "Pasta: {{name}}",
+          "move": "Mover",
+          "setCover": "Definir capa",
+          "clearCover": "Remover capa",
+          "moveEarlier": "Mover {{name}} para antes",
+          "moveLater": "Mover {{name}} para depois",
+          "reorderDisabled": "Selecione todas as imagens na pasta Todas para reordenar.",
+          "reorderAnnouncement": "{{name}} movida para a posição {{position}}.",
+          "createTitle": "Nova pasta",
+          "editTitle": "Renomear pasta",
+          "nameLabel": "Nome da pasta",
+          "namePlaceholder": "Ex.: Selecionadas",
+          "save": "Salvar",
+          "cancel": "Cancelar",
+          "deleteTitle": "Excluir pasta",
+          "deleteMessage": "Excluir a pasta \"{{name}}\"? As imagens voltam para a raiz do projeto.",
+          "confirmDelete": "Excluir pasta",
+          "moveTitle": "Mover imagem",
+          "moveLabel": "Pasta de destino",
+          "moveConfirm": "Mover",
+          "validation": {
+            "nameRequired": "Informe o nome da pasta.",
+            "nameMax": "Use no máximo 60 caracteres."
+          },
+          "toast": {
+            "created": "Pasta criada.",
+            "renamed": "Pasta renomeada.",
+            "deleted": "Pasta excluída. As imagens voltaram para a raiz.",
+            "nameTaken": "Já existe uma pasta com esse nome.",
+            "saveError": "Não foi possível salvar a pasta.",
+            "forbidden": "Você não tem permissão para gerenciar pastas neste projeto.",
+            "notFound": "Projeto ou pasta não encontrado.",
+            "imageNotFound": "Imagem não encontrada.",
+            "projectNotFound": "Projeto não encontrado.",
+            "deleteError": "Não foi possível excluir a pasta.",
+            "moved": "Imagem movida.",
+            "moveError": "Não foi possível mover a imagem.",
+            "folderMoveInvalid": "Não é possível mover esta imagem para essa pasta.",
+            "coverSet": "Capa do projeto atualizada.",
+            "coverImageInvalid": "Esta imagem não pode ser usada como capa do projeto.",
+            "coverError": "Não foi possível definir a capa.",
+            "coverRemoved": "Capa do projeto removida.",
+            "coverRemoveError": "Não foi possível remover a capa.",
+            "reordered": "Ordem das imagens atualizada.",
+            "reorderError": "Não foi possível salvar a ordem das imagens."
+          }
+        },
+        "aiConfig": {
+          "title": "Modelo e parâmetros de IA",
+          "subtitle": "Herde os padrões do catálogo e sobrescreva apenas o necessário para este projeto.",
+          "editable": "Editável",
+          "readOnly": "Somente leitura",
+          "readOnlyNotice": "Somente o dono do projeto pode alterar esta configuração.",
+          "currentModel": "Modelo",
+          "provider": "Provedor",
+          "operation": "Operação",
+          "effectiveParameters": "Parâmetros efetivos",
+          "noEffectiveParameters": "Nenhum parâmetro configurado para este modelo.",
+          "formHint": "Mantenha o valor padrão herdado para não criar uma sobrescrita.",
+          "modelLabel": "Modelo de IA",
+          "automatic": "Automático (padrão do catálogo)",
+          "noModels": "Nenhum modelo de IA disponível no catálogo.",
+          "save": "Salvar configuração",
+          "retry": "Tentar novamente",
+          "sources": {
+            "catalogue": "Catálogo",
+            "project": "Projeto",
+            "request": "Requisição"
+          },
+          "errors": {
+            "invalid": "Verifique o modelo e cada parâmetro antes de salvar.",
+            "forbidden": "Somente o dono do projeto pode alterar esta configuração.",
+            "notFound": "Projeto não encontrado.",
+            "unavailable": "Não foi possível carregar a configuração de IA. Tente novamente mais tarde."
+          },
+          "toast": {
+            "saved": "Configuração de IA salva."
+          }
+        },
+        "addImages": {
+          "open": "Adicionar imagens",
+          "title": "Adicionar imagens ao projeto",
+          "subtitle": "Selecione imagens da sua galeria. Imagens que já estão neste projeto ficam ocultas.",
+          "loading": "Carregando sua galeria…",
+          "loadError": "Não foi possível carregar sua galeria.",
+          "retry": "Tentar novamente",
+          "empty": "Nenhuma imagem da galeria está disponível para adicionar.",
+          "selected": "{{count}} imagem(ns) selecionada(s)",
+          "limitReached": "Este projeto pode ter no máximo 200 imagens.",
+          "remaining": "Você pode adicionar até {{count}} imagem(ns).",
+          "cancel": "Cancelar",
+          "confirm": "Adicionar selecionadas",
+          "adding": "Adicionando…",
+          "toast": {
+            "added": "{{count}} imagem(ns) adicionada(s) ao projeto.",
+            "duplicate": "Algumas imagens selecionadas já estão no projeto.",
+            "limit": "Este projeto pode ter no máximo 200 imagens.",
+            "forbidden": "Você não tem permissão para adicionar estas imagens.",
+            "notFound": "Uma ou mais imagens ou o projeto não foi encontrado.",
+            "invalid": "Não foi possível adicionar as imagens selecionadas.",
+            "loadError": "Não foi possível carregar sua galeria."
+          }
+        }
+      }
+    },
+    "images": {
+      "list": {
+        "title": "Imagens",
+        "subtitle": "Gerencie suas imagens, efeitos e resultados de processamento.",
+        "upload": "Enviar imagens",
+        "searchLabel": "Buscar imagens",
+        "searchPlaceholder": "Buscar por nome",
+        "view": "Ver",
+        "delete": "Excluir",
+        "noProject": "Sem projeto",
+        "empty": {
+          "title": "Nenhuma imagem ainda",
+          "message": "Envie imagens para começar a processar.",
+          "filtered": "Nenhuma imagem corresponde aos filtros.",
+          "searchMessage": "Nenhuma imagem corresponde ao termo buscado."
+        },
+        "error": {
+          "title": "Não foi possível carregar",
+          "message": "Tente novamente em instantes.",
+          "emptyQuery": "Informe um nome antes de buscar.",
+          "retry": "Tentar novamente"
+        },
+        "projectLoadError": "Não foi possível carregar os projetos para filtrar."
+      },
+      "upload": {
+        "title": "Enviar imagens",
+        "subtitle": "Selecione um projeto e envie seus arquivos.",
+        "back": "Voltar para imagens",
+        "projectLabel": "Projeto",
+        "projectPlaceholder": "Selecione um projeto",
+        "modelLabel": "Modelo de IA",
+        "modelHint": "O PixPro escolhe um modelo compatível com a operação.",
+        "modelDefault": "Automático ({{model}})",
+        "modelsLoading": "Carregando modelos de IA…",
+        "modelsEmpty": "Nenhum modelo de IA está disponível. Você ainda pode enviar imagens.",
+        "modelsError": "Não foi possível carregar o catálogo de modelos de IA.",
+        "projectRequired": "Selecione um projeto.",
+        "effectLabel": "Efeito de processamento",
+        "progress": "Enviando imagens",
+        "upload": "Enviar e processar"
+      },
+      "filters": {
+        "status": "Status",
+        "project": "Projeto",
+        "effect": "Efeito",
+        "aiStage": "Etapa de IA",
+        "dateFrom": "Enviadas de",
+        "dateTo": "Enviadas até",
+        "sort": "Ordenar por",
+        "order": "Direção",
+        "allStatus": "Todos os status",
+        "allProjects": "Todos os projetos",
+        "allEffects": "Todos os efeitos",
+        "allAiStages": "Todas as etapas de IA",
+        "orderAsc": "Crescente",
+        "orderDesc": "Decrescente",
+        "clearSearch": "Limpar busca",
+        "clear": "Limpar filtros"
+      },
+      "sort": {
+        "name": "Nome (A–Z)",
+        "createdAt": "Data de envio",
+        "size": "Tamanho"
+      },
+      "aiStage": {
+        "not_requested": "Não solicitada",
+        "pending": "Pendente",
+        "done": "Concluída",
+        "failed": "Falhou"
+      },
+      "form": {
+        "editTitle": "Editar imagem",
+        "nameLabel": "Nome",
+        "nameRequired": "Informe o nome da imagem.",
+        "nameMax": "Use no máximo 120 caracteres.",
+        "projectLabel": "Projeto",
+        "noProject": "Sem projeto",
+        "effectLabel": "Efeito",
+        "cancel": "Cancelar",
+        "save": "Salvar alterações"
+      },
+      "detail": {
+        "back": "Voltar para imagens",
+        "notFoundTitle": "Imagem não encontrada",
+        "notFoundMessage": "Esta imagem pode ter sido removida.",
+        "forbiddenTitle": "Acesso negado",
+        "forbiddenMessage": "Você não tem permissão para ver esta imagem.",
+        "sessionExpiredTitle": "Sessão expirada",
+        "sessionExpiredMessage": "Entre novamente para ver esta imagem.",
+        "loadErrorTitle": "Não foi possível carregar a imagem",
+        "loadErrorMessage": "Tente carregar a imagem novamente.",
+        "projectsUnavailable": "Não foi possível carregar a lista de projetos.",
+        "fileType": "Tipo de arquivo",
+        "previewError": "Não foi possível carregar a prévia da imagem.",
+        "objectDetection": "Detecção de objetos",
+        "metadata": "Metadados",
+        "fileName": "Arquivo",
+        "dimensions": "Dimensões",
+        "fileSize": "Tamanho",
+        "project": "Projeto",
+        "uploadedAt": "Enviado em",
+        "edit": "Editar",
+        "delete": "Excluir",
+        "downloadOriginal": "Baixar original",
+        "downloadProcessed": "Baixar processada",
+        "reprocess": "Reprocessar",
+        "parameters": {
+          "title": "Parâmetros de processamento"
+        },
+        "tabs": {
+          "original": "Original",
+          "processed": "Processada",
+          "detections": "Detecções"
+        },
+        "title": "Detalhe da imagem",
+        "subtitle": "Veja metadados, prévias e opções de processamento.",
+        "viewResult": "Ver resultado"
+      },
+      "delete": {
+        "title": "Excluir imagem",
+        "message": "Tem certeza que deseja excluir \"{{name}}\"? Esta ação não pode ser desfeita.",
+        "cancel": "Cancelar",
+        "confirm": "Excluir"
+      },
+      "status": {
+        "pending": "Pendente",
+        "processing": "Processando",
+        "completed": "Concluída",
+        "failed": "Falhou",
+        "expired": "Expirada"
+      },
+      "toast": {
+        "uploaded": "Upload concluído. Processamento iniciado.",
+        "uploadError": "Não foi possível enviar as imagens.",
+        "updated": "Imagem atualizada.",
+        "saveError": "Não foi possível salvar a imagem.",
+        "downloadError": "Não foi possível baixar a imagem.",
+        "deleted": "Imagem excluída.",
+        "deleteError": "Não foi possível excluir a imagem.",
+        "imageNotFound": "Esta imagem não existe mais.",
+        "deleteForbidden": "Você não tem permissão para excluir esta imagem.",
+        "reprocessed": "Reprocessamento iniciado.",
+        "processingStarted": "Processamento iniciado.",
+        "alreadyQueued": "Esta imagem já está na fila de processamento.",
+        "startError": "Não foi possível iniciar o processamento.",
+        "startValidationError": "O modelo ou os parâmetros são inválidos. Revise as opções escolhidas.",
+        "startValidationErrorWithRequestId": "O modelo ou os parâmetros são inválidos. Revise as opções escolhidas. (ID da solicitação: {{requestId}})",
+        "sessionExpired": "Sua sessão expirou. Entre novamente para continuar.",
+        "sessionExpiredWithRequestId": "Sua sessão expirou. Entre novamente para continuar. (ID da solicitação: {{requestId}})",
+        "startConflict": "Esta imagem já está na fila de processamento.",
+        "startConflictWithRequestId": "Esta imagem já está na fila de processamento. (ID da solicitação: {{requestId}})",
+        "imageNotFoundWithRequestId": "Esta imagem não existe mais. (ID da solicitação: {{requestId}})",
+        "startErrorWithRequestId": "Não foi possível iniciar o processamento. (ID da solicitação: {{requestId}})"
+      }
+    },
+    "processing": {
+      "parameters": {
+        "labels": {
+          "confidence": "Confiança",
+          "alphaMatting": "Refinamento de transparência",
+          "scale": "Escala"
+        },
+        "range": "Faixa permitida: {{range}}",
+        "legacy": "Parâmetro legado",
+        "errors": {
+          "number": "Informe um número válido.",
+          "boolean": "Escolha verdadeiro ou falso.",
+          "required": "Este parâmetro é obrigatório.",
+          "min": "O valor está abaixo do mínimo permitido.",
+          "max": "O valor excede o máximo permitido.",
+          "select": "Escolha uma opção permitida.",
+          "model": "Selecione um modelo de IA."
+        }
+      },
+      "list": {
+        "title": "Processamento",
+        "subtitle": "Acompanhe jobs, reprocessamentos e falhas.",
+        "searchLabel": "Buscar jobs",
+        "searchPlaceholder": "Buscar por imagem ou projeto",
+        "details": "Detalhes",
+        "progress": "Progresso",
+        "cancel": "Cancelar",
+        "retry": "Tentar novamente",
+        "delete": "Excluir",
+        "retries": "Tentativas",
+        "failureReason": "Motivo da falha",
+        "noProject": "Sem projeto",
+        "empty": {
+          "title": "Nenhum job encontrado",
+          "message": "Os processamentos aparecerão aqui."
+        },
+        "error": {
+          "title": "Não foi possível carregar",
+          "message": "Tente novamente em instantes.",
+          "retry": "Tentar novamente"
+        }
+      },
+      "filters": {
+        "status": "Status",
+        "effect": "Efeito",
+        "allStatus": "Todos os status",
+        "allEffects": "Todos os efeitos",
+        "clear": "Limpar filtros"
+      },
+      "detail": {
+        "back": "Voltar para processamento",
+        "notFoundTitle": "Job não encontrado",
+        "notFoundMessage": "Este job pode ter sido removido.",
+        "preparingTitle": "Job em preparação",
+        "preparingMessage": "Este job ainda não está disponível. Tente novamente em instantes.",
+        "preparingRetry": "Tentar novamente",
+        "jobId": "ID do job",
+        "project": "Projeto",
+        "openProject": "Abrir projeto",
+        "viewImage": "Ver imagem",
+        "createdAt": "Criado em",
+        "startedAt": "Iniciado em",
+        "finishedAt": "Finalizado em",
+        "notStarted": "Ainda não iniciado",
+        "inProgress": "Em andamento",
+        "metadata": "Metadados",
+        "model": "Modelo",
+        "strength": "Intensidade",
+        "quality": "Qualidade",
+        "retries": "Tentativas",
+        "failureTitle": "Falha no processamento",
+        "failureMessage": "Não foi possível concluir este job.",
+        "progressTitle": "Progresso",
+        "stagesTitle": "Etapas",
+        "cancel": "Cancelar job",
+        "retry": "Tentar novamente",
+        "advance": "Avançar etapa",
+        "delete": "Excluir job",
+        "title": "Detalhe do job",
+        "subtitle": "Acompanhe etapas, parâmetros e resultados.",
+        "aiConfig": {
+          "title": "Configuração efetiva de IA",
+          "modelLabel": "Modelo",
+          "modelId": "ID do modelo",
+          "provider": "Provedor",
+          "parameters": "Parâmetros",
+          "resolvedAt": "Resolvido em",
+          "empty": "Nenhuma configuração efetiva de IA disponível para este job.",
+          "fallbackModel": "Modelo solicitado",
+          "noParameters": "Nenhum parâmetro foi resolvido.",
+          "sources": {
+            "catalogue": "Catálogo",
+            "project": "Projeto",
+            "request": "Requisição"
+          }
+        }
+      },
+      "status": {
+        "queued": "Na fila",
+        "processing": "Processando",
+        "completed": "Concluído",
+        "partial": "Concluído parcialmente",
+        "failed": "Falhou",
+        "cancelled": "Cancelado"
+      },
+      "stage": {
+        "queued": "Na fila",
+        "preprocessing": "Pré-processamento",
+        "inference": "Inferência",
+        "postprocessing": "Pós-processamento",
+        "completed": "Concluído",
+        "failed": "Falhou"
+      },
+      "stageState": {
+        "done": "Concluída",
+        "active": "Em andamento",
+        "pending": "Pendente"
+      },
+      "delete": {
+        "title": "Excluir job",
+        "message": "Tem certeza que deseja excluir este job? Esta ação não pode ser desfeita.",
+        "cancel": "Cancelar",
+        "confirm": "Excluir"
+      },
+      "toast": {
+        "cancelled": "Job cancelado.",
+        "cancelError": "Não foi possível cancelar o job.",
+        "retried": "Job reenfileirado.",
+        "retryError": "Não foi possível tentar novamente.",
+        "deleted": "Job excluído.",
+        "deleteError": "Não foi possível excluir o job.",
+        "advanceError": "Não foi possível avançar a etapa."
+      }
+    },
+    "notifications": {
+      "list": {
+        "title": "Notificações",
+        "subtitle": "Acompanhe o histórico de processamento dos últimos 30 dias.",
+        "searchLabel": "Buscar notificações",
+        "searchPlaceholder": "Buscar por título ou mensagem",
+        "markAllRead": "Marcar todas como lidas",
+        "markRead": "Marcar como lida",
+        "markUnread": "Marcar como não lida",
+        "clearRead": "Limpar lidas",
+        "open": "Abrir",
+        "delete": "Excluir",
+        "unread": "Não lida",
+        "empty": {
+          "title": "Nenhuma notificação",
+          "message": "Quando houver novidades, elas aparecerão aqui."
+        },
+        "error": {
+          "title": "Não foi possível carregar",
+          "message": "Tente novamente em instantes.",
+          "retry": "Tentar novamente"
+        },
+        "retention": "As notificações são mantidas por {{days}} dias."
+      },
+      "filters": {
+        "kind": "Tipo",
+        "allKinds": "Todos os tipos",
+        "unreadOnly": "Somente não lidas",
+        "clear": "Limpar filtros"
+      },
+      "kind": {
+        "processing-started": "Processamento iniciado",
+        "processing-completed": "Processamento concluído",
+        "processing-failed": "Falha no processamento",
+        "system": "Sistema"
+      },
+      "items": {
+        "completedTitle": "Processamento concluído",
+        "completedMessage": "{{name}} foi processada com sucesso.",
+        "startedTitle": "Processamento iniciado",
+        "startedMessage": "{{name}} entrou na fila de processamento.",
+        "failedTitle": "Falha no processamento",
+        "failedMessage": "Não foi possível processar {{name}}.",
+        "storageTitle": "Espaço de armazenamento",
+        "storageMessage": "Você está usando {{percent}}% do seu espaço.",
+        "welcomeTitle": "Bem-vindo ao PixPro",
+        "welcomeMessage": "Comece enviando suas primeiras imagens."
+      },
+      "toast": {
+        "allRead": "Notificações marcadas como lidas.",
+        "cleared": "Notificações lidas removidas.",
+        "deleted": "Notificação excluída.",
+        "deleteError": "Não foi possível excluir a notificação.",
+        "updateError": "Não foi possível atualizar a notificação.",
+        "started": "Processamento iniciado para {{name}}.",
+        "completed": "{{name}} terminou o processamento.",
+        "failed": "Falha no processamento de {{name}}.",
+        "viewJob": "Ver job",
+        "connectionError": "Atualizações em tempo real offline. Tentando novamente…"
+      }
+    },
+    "settings": {
+      "loadError": "Não foi possível carregar suas configurações.",
+      "retry": "Tentar novamente",
+      "nav": {
+        "profile": "Perfil",
+        "preferences": "Preferências"
+      },
+      "profile": {
+        "title": "Perfil",
+        "subtitle": "Gerencie seus dados pessoais e a segurança da conta.",
+        "accountTitle": "Dados da conta",
+        "nameLabel": "Nome",
+        "emailLabel": "E-mail",
+        "companyLabel": "Empresa",
+        "bioLabel": "Bio",
+        "timezoneLabel": "Fuso horário",
+        "save": "Salvar perfil",
+        "passwordTitle": "Alterar senha",
+        "passwordSubtitle": "Use pelo menos 8 caracteres.",
+        "currentPassword": "Senha atual",
+        "newPassword": "Nova senha",
+        "confirmPassword": "Confirmar nova senha",
+        "changePassword": "Alterar senha",
+        "sessionTitle": "Sessão",
+        "sessionSubtitle": "Encerre sua sessão neste dispositivo.",
+        "logout": "Sair da conta",
+        "dangerTitle": "Excluir conta",
+        "dangerSubtitle": "Esta ação é permanente e não pode ser desfeita.",
+        "deleteAccount": "Excluir minha conta",
+        "deleteTitle": "Excluir conta",
+        "deleteMessage": "Digite sua senha para confirmar a exclusão da conta.",
+        "deletePasswordLabel": "Senha",
+        "deleteCancel": "Cancelar",
+        "deleteConfirm": "Excluir conta",
+        "validation": {
+          "nameRequired": "Informe seu nome.",
+          "nameMax": "Use no máximo 120 caracteres.",
+          "nameInvalid": "Informe um nome válido.",
+          "emailRequired": "Informe seu e-mail.",
+          "emailInvalid": "Informe um e-mail válido.",
+          "companyMax": "Use no máximo 120 caracteres.",
+          "companyInvalid": "Informe uma empresa válida.",
+          "bioMax": "Use no máximo 280 caracteres.",
+          "bioInvalid": "Informe uma bio válida.",
+          "timezoneInvalid": "Escolha um fuso horário compatível.",
+          "passwordRequired": "Informe sua senha atual.",
+          "passwordMin": "A senha deve ter pelo menos 8 caracteres.",
+          "passwordPattern": "Use pelo menos 8 caracteres com uma letra e um número.",
+          "passwordReuse": "Escolha uma senha diferente da atual.",
+          "passwordMismatch": "As senhas não coincidem.",
+          "newPasswordInvalid": "Escolha uma nova senha válida.",
+          "invalidCurrentPassword": "A senha atual está incorreta.",
+          "invalidDeletePassword": "A senha está incorreta.",
+          "emailTaken": "Este e-mail já está em uso."
+        },
+        "toast": {
+          "saved": "Perfil atualizado.",
+          "saveError": "Não foi possível salvar o perfil.",
+          "passwordChanged": "Senha alterada.",
+          "passwordError": "Não foi possível alterar a senha.",
+          "deleted": "Conta excluída.",
+          "deleteError": "Não foi possível excluir a conta."
+        }
+      },
+      "preferences": {
+        "title": "Preferências",
+        "subtitle": "Personalize aparência, idioma e notificações.",
+        "displayTitle": "Aparência",
+        "theme": "Tema",
+        "language": "Idioma",
+        "notificationsTitle": "Notificações",
+        "emailNotifications": "Notificações por e-mail",
+        "processingNotifications": "Atualizações de processamento",
+        "productUpdates": "Novidades do produto",
+        "save": "Salvar preferências",
+        "reset": "Descartar alterações",
+        "themes": {
+          "system": "Sistema",
+          "light": "Claro",
+          "dark": "Escuro"
+        },
+        "validation": {
+          "language": "Escolha um idioma compatível.",
+          "theme": "Escolha um tema compatível.",
+          "emailNotifications": "Escolha uma opção válida para notificações por e-mail.",
+          "processingNotifications": "Escolha uma opção válida para notificações de processamento.",
+          "productUpdates": "Escolha uma opção válida para novidades do produto."
+        },
+        "toast": {
+          "saved": "Preferências atualizadas.",
+          "saveError": "Não foi possível salvar as preferências."
+        }
+      }
+    },
+    "admin": {
+      "nav": {
+        "dashboard": "Painel",
+        "users": "Usuários",
+        "metrics": "Métricas",
+        "audit": "Auditoria"
+      },
+      "dashboard": {
+        "seoTitle": "Painel — PixPro",
+        "seoDescription": "Uso agregado da plataforma no período selecionado.",
+        "title": "Painel",
+        "subtitle": "Uso agregado e tendências da plataforma no período selecionado.",
+        "loading": "Carregando métricas de uso...",
+        "period": {
+          "label": "Período",
+          "options": {
+            "7": "Últimos 7 dias",
+            "30": "Últimos 30 dias",
+            "90": "Últimos 90 dias"
+          }
+        },
+        "previous": "Anterior",
+        "cards": {
+          "users": { "label": "Usuários" },
+          "projects": { "label": "Projetos" },
+          "images": { "label": "Imagens" },
+          "jobs": { "label": "Jobs" },
+          "storageBytes": { "label": "Armazenamento" },
+          "errorRate": { "label": "Taxa de erro" },
+          "jobFailureRate": { "label": "Taxa de falha de jobs" }
+        },
+        "units": {
+          "percent": "%",
+          "gigabytes": "GB"
+        },
+        "comparison": {
+          "up": "Aumento",
+          "down": "Queda",
+          "flat": "Sem alteração",
+          "upDetail": "Acima do período anterior",
+          "downDetail": "Abaixo do período anterior",
+          "flatDetail": "Igual ao período anterior",
+          "noBaseline": "Sem base de comparação anterior"
+        },
+        "empty": {
+          "title": "Sem dados de uso",
+          "message": "Nenhum uso agregado foi registrado neste período.",
+          "retry": "Tentar novamente"
+        },
+        "error": {
+          "title": "Não foi possível carregar o painel",
+          "message": "Tente novamente em instantes.",
+          "admin_dashboard_access_denied": "Seu perfil não pode visualizar o uso da plataforma.",
+          "admin_dashboard_unavailable": "O endpoint de uso está indisponível.",
+          "retry": "Tentar novamente"
+        }
+      },
+      "users": {
+        "title": "Usuários",
+        "subtitle": "Gerencie contas, permissões e acessos da plataforma.",
+        "newUser": "Novo usuário",
+        "searchLabel": "Buscar usuários",
+        "searchPlaceholder": "Buscar por nome ou e-mail",
+        "never": "Nunca acessou",
+        "edit": "Editar",
+        "changeRole": "Alterar perfil",
+        "resetPassword": "Redefinir senha",
+        "viewAudit": "Histórico de auditoria",
+        "deleteUser": "Excluir",
+        "selfBlocked": "Você não pode alterar ou excluir a própria conta.",
+        "delete": {
+          "title": "Excluir usuário",
+          "message": "Tem certeza que deseja excluir \"{{name}}\"? Esta ação não pode ser desfeita.",
+          "cancel": "Cancelar",
+          "confirm": "Excluir"
+        },
+        "suspend": "Suspender",
+        "activate": "Ativar",
+        "filters": {
+          "role": "Perfil",
+          "status": "Status",
+          "allRoles": "Todos os perfis",
+          "allStatuses": "Todos os status",
+          "clear": "Limpar filtros"
+        },
+        "table": {
+          "user": "Usuário",
+          "role": "Perfil",
+          "status": "Status",
+          "usage": "Uso",
+          "usageValue": "{{images}} imagens · {{projects}} projetos",
+          "lastLogin": "Último acesso",
+          "created": "Criado em",
+          "actions": "Ações"
+        },
+        "form": {
+          "createTitle": "Novo usuário",
+          "editTitle": "Editar usuário",
+          "nameLabel": "Nome",
+          "emailLabel": "E-mail",
+          "roleLabel": "Perfil",
+          "statusLabel": "Status",
+          "cancel": "Cancelar",
+          "save": "Salvar alterações",
+          "create": "Criar usuário",
+          "nameRequired": "Informe o nome.",
+          "nameMax": "Use no máximo 120 caracteres.",
+          "emailRequired": "Informe o e-mail.",
+          "emailInvalid": "Informe um e-mail válido."
+        },
+        "empty": {
+          "title": "Nenhum usuário encontrado",
+          "message": "Nenhuma conta corresponde aos filtros."
+        },
+        "error": {
+          "title": "Não foi possível carregar",
+          "message": "Tente novamente em instantes.",
+          "admin_users_access_denied": "Seu perfil não pode gerenciar usuários.",
+          "admin_users_unavailable": "O endpoint de gerenciamento de usuários está indisponível.",
+          "admin_users_not_found": "O usuário selecionado não existe mais.",
+          "admin_users_self_action": "Você não pode alterar ou excluir a própria conta.",
+          "admin_users_self_deactivation": "Você não pode desativar a própria conta.",
+          "retry": "Tentar novamente"
+        },
+        "roles": {
+          "user": "Usuário",
+          "admin": "Administrador"
+        },
+        "statuses": {
+          "active": "Ativo",
+          "suspended": "Suspenso"
+        },
+        "toast": {
+          "created": "Usuário criado.",
+          "updated": "Usuário atualizado.",
+          "deleted": "Usuário excluído.",
+          "suspended": "Usuário suspenso.",
+          "activated": "Usuário ativado.",
+          "saveError": "Não foi possível salvar o usuário.",
+          "deleteError": "Não foi possível excluir o usuário.",
+          "promoted": "Usuário promovido a administrador.",
+          "demoted": "Usuário alterado para usuário comum.",
+          "statusError": "Não foi possível alterar o status do usuário.",
+          "selfDeactivation": "Você não pode desativar a própria conta.",
+          "selfAction": "Você não pode alterar ou excluir a própria conta.",
+          "resetSent": "E-mail de redefinição de senha solicitado.",
+          "resetError": "Não foi possível solicitar a redefinição de senha.",
+          "roleError": "Não foi possível alterar o perfil do usuário."
+        },
+        "roleChange": {
+          "title": "Alterar perfil do usuário",
+          "message": "Alterar {{name}} para {{role}}?",
+          "cancel": "Cancelar",
+          "confirm": "Alterar perfil"
+        },
+        "statusChange": {
+          "title": "Alterar status do usuário",
+          "message": "Alterar {{name}} para {{status}}?",
+          "cancel": "Cancelar",
+          "confirm": "Alterar status"
+        },
+        "reset": {
+          "title": "Redefinir senha",
+          "message": "Enviar um e-mail de redefinição de senha para {{name}}?",
+          "cancel": "Cancelar",
+          "confirm": "Enviar e-mail"
+        },
+        "audit": {
+          "title": "Histórico de auditoria — {{name}}",
+          "empty": "Nenhuma ação administrativa foi registrada para este usuário.",
+          "when": "Quando",
+          "actor": "Operador",
+          "action": "Ação",
+          "details": "Detalhes",
+          "close": "Fechar",
+          "error": {
+            "title": "Não foi possível carregar o histórico",
+            "message": "Tente novamente em instantes.",
+            "admin_users_access_denied": "Seu perfil não pode visualizar este histórico.",
+            "admin_users_unavailable": "O endpoint de histórico está indisponível.",
+            "admin_users_not_found": "O usuário selecionado não existe mais.",
+            "admin_users_self_action": "Você não pode alterar ou excluir a própria conta.",
+            "admin_users_self_deactivation": "Você não pode desativar a própria conta.",
+            "retry": "Tentar novamente"
+          },
+          "actions": {
+            "admin.user.role_changed": "Perfil alterado",
+            "admin.user.deactivated": "Usuário desativado",
+            "admin.user.deleted": "Usuário excluído",
+            "admin.user.reactivated": "Usuário reativado",
+            "admin.user.password_reset_requested": "Redefinição de senha solicitada",
+            "auth.login_succeeded": "Login realizado",
+            "auth.login_failed": "Falha de login",
+            "auth.logout": "Logout realizado",
+            "user.created": "Usuário criado",
+            "user.updated": "Usuário atualizado",
+            "user.deleted": "Usuário excluído",
+            "project.deleted": "Projeto excluído",
+            "image.deleted": "Imagem excluída",
+            "image.downloaded": "Imagem baixada",
+            "job.cancelled": "Job cancelado"
+          }
+        }
+      },
+      "metrics": {
+        "title": "Métricas",
+        "subtitle": "Visão geral de uso e saúde da plataforma.",
+        "reload": "Recarregar",
+        "loading": "Carregando métricas…",
+        "period": {
+          "label": "Período",
+          "options": {
+            "7": "Últimos 7 dias",
+            "30": "Últimos 30 dias",
+            "90": "Últimos 90 dias"
+          }
+        },
+        "totalUsers": "Total de usuários",
+        "activeUsers": "Usuários ativos",
+        "projects": "Projetos",
+        "images": "Imagens",
+        "storageBytes": "Armazenamento (GB)",
+        "jobsToday": "Jobs de hoje",
+        "failureRate": "Taxa de falha",
+        "averageProcessingTimeSeconds": "Tempo médio de processamento (s)",
+        "empty": {
+          "title": "Ainda não há métricas",
+          "message": "Nenhuma métrica está disponível para este período."
+        },
+        "error": {
+          "title": "Não foi possível carregar",
+          "message": "Tente novamente em instantes.",
+          "admin_metrics_access_denied": "Seu perfil não pode visualizar métricas operacionais.",
+          "admin_metrics_unavailable": "O endpoint de métricas está indisponível.",
+          "retry": "Tentar novamente"
+        }
+      },
+      "audit": {
+        "title": "Auditoria",
+        "subtitle": "Histórico de ações sensíveis da plataforma.",
+        "actorLabel": "Ator",
+        "actorPlaceholder": "Buscar por id ou e-mail do operador",
+        "targetLabel": "Alvo",
+        "targetPlaceholder": "Buscar por id, e-mail ou descrição",
+        "fromLabel": "De",
+        "toLabel": "Até",
+        "filterAction": "Ação",
+        "allActions": "Todas as ações",
+        "clear": "Limpar filtros",
+        "export": "Exportar CSV",
+        "table": {
+          "when": "Quando",
+          "actor": "Ator",
+          "action": "Ação",
+          "target": "Alvo",
+          "details": "Detalhes",
+          "metadata": "Metadados"
+        },
+        "empty": {
+          "title": "Nenhum registro encontrado",
+          "message": "Nenhum evento corresponde aos filtros."
+        },
+        "error": {
+          "title": "Não foi possível carregar",
+          "admin_audit_access_denied": "Seu perfil não pode visualizar a auditoria.",
+          "admin_audit_invalid_range": "A data inicial não pode ser posterior à final.",
+          "admin_audit_unavailable": "O endpoint de auditoria está indisponível.",
+          "retry": "Tentar novamente"
+        },
+        "actions": {
+          "admin-user-deactivated": "Usuário desativado",
+          "admin-user-deleted": "Usuário excluído",
+          "admin-user-password-reset-requested": "Redefinição de senha solicitada",
+          "admin-user-reactivated": "Usuário reativado",
+          "admin-user-role-changed": "Perfil alterado",
+          "auth-login-failed": "Falha de login",
+          "auth-login-succeeded": "Login realizado",
+          "auth-logout": "Logout realizado",
+          "image-deleted": "Imagem excluída",
+          "image-downloaded": "Imagem baixada",
+          "project-deleted": "Projeto excluído",
+          "user-deleted": "Usuário excluído"
+        }
+      }
+    },
+    "users": {
+      "title": "Gerenciar usuários",
+      "back": "Voltar ao dashboard",
+      "name": "Nome",
+      "status": "Status",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "create": "Criar usuário",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "reload": "Atualizar lista",
+      "saved": "Alteração concluída.",
+      "empty": "Nenhum usuário nesta página.",
+      "loadError": "Não foi possível carregar a lista.",
+      "saveError": "Não foi possível concluir a alteração.",
+      "confirmDelete": "Excluir a conta de {{email}}?",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "page": "Página {{page}} de {{total}}"
+    },
+    "results": {
+      "title": "Resultado processado",
+      "subtitle": "Compare a imagem original com o resultado e inspecione os parâmetros usados.",
+      "back": "Voltar para a imagem",
+      "retry": "Tentar novamente",
+      "openImage": "Abrir imagem",
+      "openJob": "Abrir job",
+      "zoom": "Zoom",
+      "zoomIn": "Aumentar zoom",
+      "zoomOut": "Diminuir zoom",
+      "downloadOriginal": "Baixar original",
+      "downloadResult": "Baixar resultado",
+      "original": "Original",
+      "originalAlt": "Imagem original",
+      "originalUnavailable": "Prévia do original indisponível.",
+      "result": "Resultado",
+      "resultAlt": "Imagem processada",
+      "resultUnavailable": "Prévia do resultado indisponível.",
+      "status": {
+        "completed": "Concluído",
+        "processing": "Processando"
+      },
+      "processing": {
+        "title": "Resultado em andamento",
+        "message": "O job está atualmente em {{stage}}.",
+        "preview": "O resultado aparecerá aqui quando o processamento terminar."
+      },
+      "notFound": {
+        "title": "Nenhum resultado ainda",
+        "message": "Esta imagem não tem resultado processado nem job ativo."
+      },
+      "loadError": {
+        "title": "Não foi possível carregar o resultado",
+        "message": "Tente novamente em instantes."
+      },
+      "sessionExpired": {
+        "title": "Sessão expirada",
+        "message": "Entre novamente para visualizar este resultado."
+      },
+      "metadata": {
+        "title": "Metadados do resultado",
+        "model": "Modelo",
+        "effect": "Efeito",
+        "attempt": "Tentativa",
+        "startedAt": "Iniciado em",
+        "completedAt": "Concluído em",
+        "parameters": "Parâmetros",
+        "noParameters": "Nenhum parâmetro foi registrado.",
+        "timings": "Tempos por etapa",
+        "noTimings": "Nenhum tempo de etapa foi registrado."
+      },
+      "timings": {
+        "unknown": "Etapa"
+      }
+    }
+  }
+}

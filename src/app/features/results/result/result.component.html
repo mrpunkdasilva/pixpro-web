@@ -1,0 +1,252 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-link [to]="'/images/' + imageId" variant="muted" class="text-small">
+        ← {{ 'app.results.back' | translate }}
+      </ds-link>
+
+      @if (error(); as errorKey) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h1" size="h3">{{ 'app.results.' + errorKey + '.title' | translate }}</ds-heading>
+            <ds-text tone="muted">{{ 'app.results.' + errorKey + '.message' | translate }}</ds-text>
+            <ds-inline gap="tight" [wrap]="true" justify="center">
+              <ds-button variant="secondary" (click)="retry()">
+                {{ 'app.results.retry' | translate }}
+              </ds-button>
+              <ds-button variant="text" (click)="openImage()">
+                {{ 'app.results.openImage' | translate }}
+              </ds-button>
+            </ds-inline>
+          </ds-stack>
+        </ds-card>
+      } @else if (loading()) {
+        <ds-stack gap="base">
+          <ds-stack gap="tight">
+            <ds-skeleton height="2rem" width="18rem" />
+            <ds-inline gap="tight">
+              <ds-skeleton height="1.75rem" width="6rem" />
+              <ds-skeleton height="1.75rem" width="5rem" />
+            </ds-inline>
+          </ds-stack>
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <ds-card><ds-skeleton shape="rect" height="24rem" /></ds-card>
+            <ds-card><ds-skeleton shape="rect" height="24rem" /></ds-card>
+          </div>
+          <ds-card><ds-skeleton shape="rect" height="9rem" /></ds-card>
+        </ds-stack>
+      } @else if (result(); as view) {
+        <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+          <ds-stack gap="tight">
+            <ds-heading level="h1" size="h2">{{ 'app.results.title' | translate }}</ds-heading>
+            <ds-inline gap="tight" align="center" [wrap]="true">
+              <ds-badge [variant]="statusVariant()">
+                {{ (completed() ? 'app.results.status.completed' : 'app.results.status.processing') | translate }}
+              </ds-badge>
+              @if (view.effect) {
+                <ds-badge variant="neutral">{{ 'app.projects.detail.effects.' + view.effect | translate }}</ds-badge>
+              }
+              @if (view.jobId) {
+                <ds-link [to]="'/processing/' + view.jobId" class="text-small font-medium">
+                  {{ 'app.results.openJob' | translate }}
+                </ds-link>
+              }
+            </ds-inline>
+          </ds-stack>
+
+          <ds-inline gap="tight" align="center" [wrap]="true">
+            <ds-inline
+              gap="micro"
+              align="center"
+              class="rounded-full border border-[color:var(--color-border)] px-2 py-1"
+            >
+              <ds-button
+                variant="text"
+                size="sm"
+                [disabled]="!canZoomOut()"
+                [attr.aria-label]="'app.results.zoomOut' | translate"
+                (click)="zoomBy(-10)"
+              >
+                −
+              </ds-button>
+              <label class="sr-only" for="result-zoom">{{ 'app.results.zoom' | translate }}</label>
+              <input
+                id="result-zoom"
+                type="range"
+                min="50"
+                max="200"
+                step="10"
+                [value]="zoom()"
+                [attr.aria-valuetext]="zoom() + '%'"
+                class="w-28 cursor-pointer accent-[color:var(--brand-indigo)]"
+                (input)="onZoomInput($event)"
+              />
+              <ds-text tag="span" size="caption" tone="muted">{{ zoom() }}%</ds-text>
+              <ds-button
+                variant="text"
+                size="sm"
+                [disabled]="!canZoomIn()"
+                [attr.aria-label]="'app.results.zoomIn' | translate"
+                (click)="zoomBy(10)"
+              >
+                +
+              </ds-button>
+            </ds-inline>
+            <ds-button variant="secondary" size="sm" (click)="download(view.original, 'original')">
+              {{ 'app.results.downloadOriginal' | translate }}
+            </ds-button>
+            @if (completed(); as done) {
+              <ds-button variant="secondary" size="sm" (click)="download(done.result, 'result')">
+                {{ 'app.results.downloadResult' | translate }}
+              </ds-button>
+            }
+          </ds-inline>
+        </ds-inline>
+
+        @if (processing(); as running) {
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+                <ds-stack gap="tight">
+                  <ds-heading level="h2" size="h4">{{ 'app.results.processing.title' | translate }}</ds-heading>
+                  <ds-text tone="muted" size="small">
+                    {{ 'app.results.processing.message' | translate: { stage: (stageKey(running.stage) | translate) } }}
+                  </ds-text>
+                </ds-stack>
+                <ds-text tag="span" size="small" tone="muted">{{ running.progress }}%</ds-text>
+              </ds-inline>
+              <ds-progress [value]="running.progress" />
+            </ds-stack>
+          </ds-card>
+        }
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-heading level="h2" size="h4">{{ 'app.results.original' | translate }}</ds-heading>
+              <div class="flex min-h-72 items-center justify-center overflow-hidden rounded-md bg-neutral-900">
+                @if (view.original.url) {
+                  <img
+                    [src]="view.original.url"
+                    [alt]="'app.results.originalAlt' | translate"
+                    class="max-h-[32rem] w-full origin-center object-contain transition-transform"
+                    [style.transform]="'scale(' + zoomScale() + ')'"
+                  />
+                } @else {
+                  <ds-text class="p-base text-white">{{ 'app.results.originalUnavailable' | translate }}</ds-text>
+                }
+              </div>
+            </ds-stack>
+          </ds-card>
+
+          <ds-card>
+            <ds-stack gap="base">
+              <ds-heading level="h2" size="h4">{{ 'app.results.result' | translate }}</ds-heading>
+              <div class="flex min-h-72 items-center justify-center overflow-hidden rounded-md bg-neutral-900">
+                @if (completed(); as done) {
+                  @if (done.result.url) {
+                    <img
+                      [src]="done.result.url"
+                      [alt]="'app.results.resultAlt' | translate"
+                      class="max-h-[32rem] w-full origin-center object-contain transition-transform"
+                      [style.transform]="'scale(' + zoomScale() + ')'"
+                    />
+                  } @else {
+                    <ds-text class="p-base text-white">{{ 'app.results.resultUnavailable' | translate }}</ds-text>
+                  }
+                } @else {
+                  <ds-stack gap="tight" align="center" class="p-base text-center text-white">
+                    <ds-text>{{ 'app.results.processing.preview' | translate }}</ds-text>
+                    @if (processing(); as running) {
+                      <ds-text size="caption">{{ stageKey(running.stage) | translate }}</ds-text>
+                    }
+                  </ds-stack>
+                }
+              </div>
+            </ds-stack>
+          </ds-card>
+        </div>
+
+        <ds-card>
+          <ds-stack gap="group">
+            <ds-heading level="h2" size="h4">{{ 'app.results.metadata.title' | translate }}</ds-heading>
+            <ds-stack gap="tight">
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text tag="span" size="small" tone="muted">{{ 'app.results.metadata.model' | translate }}</ds-text>
+                <ds-text tag="span" size="small" class="text-right">{{ modelName() ?? '—' }}</ds-text>
+              </ds-inline>
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text tag="span" size="small" tone="muted">{{ 'app.results.metadata.effect' | translate }}</ds-text>
+                <ds-text tag="span" size="small" class="text-right">{{ view.effect ?? '—' }}</ds-text>
+              </ds-inline>
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text tag="span" size="small" tone="muted">{{ 'app.results.metadata.attempt' | translate }}</ds-text>
+                <ds-text tag="span" size="small" class="text-right">{{ view.attempt ?? '—' }}</ds-text>
+              </ds-inline>
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text tag="span" size="small" tone="muted">{{
+                  'app.results.metadata.startedAt' | translate
+                }}</ds-text>
+                <ds-text tag="span" size="small" class="text-right">{{
+                  view.startedAt ? (view.startedAt | date: 'medium') : '—'
+                }}</ds-text>
+              </ds-inline>
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text tag="span" size="small" tone="muted">{{
+                  'app.results.metadata.completedAt' | translate
+                }}</ds-text>
+                <ds-text tag="span" size="small" class="text-right">{{
+                  view.completedAt ? (view.completedAt | date: 'medium') : '—'
+                }}</ds-text>
+              </ds-inline>
+            </ds-stack>
+
+            <ds-stack gap="tight">
+              <ds-heading level="h3" size="h5">{{ 'app.results.metadata.parameters' | translate }}</ds-heading>
+              @for (parameter of parameters(); track parameter[0]) {
+                <ds-inline justify="between" align="center" gap="tight">
+                  <ds-text tag="span" size="small">{{ parameterLabel(parameter[0]) | translate }}</ds-text>
+                  <ds-text tag="span" size="small" class="text-right font-medium">{{
+                    formatParameter(parameter[1])
+                  }}</ds-text>
+                </ds-inline>
+              } @empty {
+                <ds-text tone="muted" size="small">{{ 'app.results.metadata.noParameters' | translate }}</ds-text>
+              }
+            </ds-stack>
+
+            <ds-stack gap="tight">
+              <ds-heading level="h3" size="h5">{{ 'app.results.metadata.timings' | translate }}</ds-heading>
+              @for (timing of stageTimings(); track $index) {
+                <ds-inline
+                  justify="between"
+                  align="center"
+                  gap="tight"
+                  class="rounded-md border border-[color:var(--color-border)] px-3 py-2"
+                >
+                  <ds-text tag="span" size="small" class="font-medium">{{
+                    timingStageKey(timing) | translate
+                  }}</ds-text>
+                  <ds-inline gap="tight" align="center" [wrap]="true">
+                    @if (timing.durationMs !== undefined) {
+                      <ds-text tag="span" size="caption" tone="muted">
+                        {{ timing.durationMs | number: '1.0-0' }} ms
+                      </ds-text>
+                    }
+                    @if (timing.completedAt) {
+                      <ds-text tag="span" size="caption" tone="muted">{{
+                        timing.completedAt | date: 'mediumTime'
+                      }}</ds-text>
+                    }
+                  </ds-inline>
+                </ds-inline>
+              } @empty {
+                <ds-text tone="muted" size="small">{{ 'app.results.metadata.noTimings' | translate }}</ds-text>
+              }
+            </ds-stack>
+          </ds-stack>
+        </ds-card>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>

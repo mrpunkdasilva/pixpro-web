@@ -1,0 +1,11 @@
+<span
+  [attr.aria-label]="ariaLabel()"
+  [ngClass]="avatarClasses()"
+  class="inline-flex items-center justify-center overflow-hidden bg-[color:var(--brand-indigo)] text-neutral-0 ring-1 ring-inset ring-[color:var(--brand-indigo)]/30"
+>
+  @if (src()) {
+    <img [src]="src()" [alt]="alt()" class="h-full w-full object-cover" />
+  } @else {
+    <span class="font-medium">{{ initials() }}</span>
+  }
+</span>

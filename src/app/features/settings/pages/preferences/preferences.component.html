@@ -1,0 +1,149 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-stack gap="tight">
+        <ds-heading level="h1" size="h2">{{ 'app.settings.preferences.title' | translate }}</ds-heading>
+        <ds-text tone="muted" size="body">{{ 'app.settings.preferences.subtitle' | translate }}</ds-text>
+      </ds-stack>
+
+      @if (loading()) {
+        <ds-card>
+          <ds-stack gap="group">
+            <ds-stack gap="base">
+              <ds-skeleton height="1.5rem" width="35%" />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <ds-skeleton shape="rect" height="2.75rem" />
+                <ds-skeleton shape="rect" height="2.75rem" />
+              </div>
+            </ds-stack>
+            <ds-stack gap="base">
+              <ds-skeleton height="1.5rem" width="45%" />
+              <ds-stack gap="tight">
+                @for (item of [1, 2, 3]; track item) {
+                  <ds-skeleton shape="rect" height="3.5rem" />
+                }
+              </ds-stack>
+            </ds-stack>
+            <ds-inline justify="end">
+              <ds-skeleton shape="rect" height="2.5rem" width="8rem" />
+            </ds-inline>
+          </ds-stack>
+        </ds-card>
+      } @else if (preferencesLoadError()) {
+        <ds-alert variant="danger" [title]="'app.settings.loadError' | translate">
+          <ds-button type="button" variant="secondary" size="sm" (click)="retry()">
+            {{ 'app.settings.retry' | translate }}
+          </ds-button>
+        </ds-alert>
+      } @else {
+        <ds-card>
+          <ds-form [formGroup]="form" (ngSubmit)="save()">
+            <ds-stack gap="group">
+              @if (saveErrorKey()) {
+                <ds-alert variant="danger">{{ saveErrorKey() | translate }}</ds-alert>
+              }
+              <ds-stack gap="base">
+                <ds-heading level="h2" size="h5">{{ 'app.settings.preferences.displayTitle' | translate }}</ds-heading>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <ds-select
+                    id="preferences-language"
+                    [label]="'app.settings.preferences.language' | translate"
+                    [state]="fieldError('language') ? 'error' : 'default'"
+                    [errorText]="fieldError('language') | translate"
+                    [ariaDescribedby]="fieldError('language') ? 'preferences-language-error' : undefined"
+                    formControlName="language"
+                  >
+                    @for (language of languages; track language) {
+                      <option [value]="language">{{ language }}</option>
+                    }
+                  </ds-select>
+                  <ds-select
+                    id="preferences-theme"
+                    [label]="'app.settings.preferences.theme' | translate"
+                    [state]="fieldError('theme') ? 'error' : 'default'"
+                    [errorText]="fieldError('theme') | translate"
+                    [ariaDescribedby]="fieldError('theme') ? 'preferences-theme-error' : undefined"
+                    formControlName="theme"
+                  >
+                    @for (theme of themes; track theme) {
+                      <option [value]="theme">{{ 'app.settings.preferences.themes.' + theme | translate }}</option>
+                    }
+                  </ds-select>
+                </div>
+              </ds-stack>
+
+              <ds-stack gap="base">
+                <ds-heading level="h2" size="h5">{{
+                  'app.settings.preferences.notificationsTitle' | translate
+                }}</ds-heading>
+                <ds-stack gap="tight">
+                  <div
+                    class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3"
+                  >
+                    <ds-switch
+                      id="preferences-email"
+                      [label]="'app.settings.preferences.emailNotifications' | translate"
+                      [ariaDescribedby]="fieldError('emailNotifications') ? 'preferences-email-error' : undefined"
+                      formControlName="emailNotifications"
+                    />
+                    @if (fieldError('emailNotifications')) {
+                      <p id="preferences-email-error" class="text-xs text-[color:var(--danger)]">
+                        {{ fieldError('emailNotifications') | translate }}
+                      </p>
+                    }
+                  </div>
+                  <div
+                    class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3"
+                  >
+                    <ds-switch
+                      id="preferences-processing"
+                      [label]="'app.settings.preferences.processingNotifications' | translate"
+                      [ariaDescribedby]="
+                        fieldError('processingNotifications') ? 'preferences-processing-error' : undefined
+                      "
+                      formControlName="processingNotifications"
+                    />
+                    @if (fieldError('processingNotifications')) {
+                      <p id="preferences-processing-error" class="text-xs text-[color:var(--danger)]">
+                        {{ fieldError('processingNotifications') | translate }}
+                      </p>
+                    }
+                  </div>
+                  <div
+                    class="rounded-lg border border-[color:var(--color-border)] bg-[color:var(--color-bg)] px-4 py-3"
+                  >
+                    <ds-switch
+                      id="preferences-product"
+                      [label]="'app.settings.preferences.productUpdates' | translate"
+                      [ariaDescribedby]="fieldError('productUpdates') ? 'preferences-product-error' : undefined"
+                      formControlName="productUpdates"
+                    />
+                    @if (fieldError('productUpdates')) {
+                      <p id="preferences-product-error" class="text-xs text-[color:var(--danger)]">
+                        {{ fieldError('productUpdates') | translate }}
+                      </p>
+                    }
+                  </div>
+                </ds-stack>
+              </ds-stack>
+
+              <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+                <ds-link to="/settings/profile" class="text-small font-medium">
+                  {{ 'app.settings.nav.profile' | translate }}
+                </ds-link>
+                <ds-inline gap="tight">
+                  <ds-button type="button" variant="secondary" [disabled]="saving()" (click)="reset()">
+                    {{ 'app.settings.preferences.reset' | translate }}
+                  </ds-button>
+                  <ds-button type="submit" [loading]="saving()">
+                    {{ 'app.settings.preferences.save' | translate }}
+                  </ds-button>
+                </ds-inline>
+              </ds-inline>
+            </ds-stack>
+          </ds-form>
+        </ds-card>
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>

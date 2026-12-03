@@ -1,0 +1,1054 @@
+{
+  "app": {
+    "dashboard": {
+      "seoTitle": "Dashboard — PixPro",
+      "seoDescription": "Overview of your PixPro account.",
+      "title": "Dashboard",
+      "hello": "Hello, {{name}}!",
+      "placeholder": "Your images, projects, and processing jobs will show up here. This is a preview with mock data.",
+      "roleUser": "User",
+      "roleAdmin": "Administrator",
+      "profile": "My profile",
+      "profileError": "Unable to load or save the profile."
+    },
+    "projects": {
+      "seoTitle": "Projects — PixPro",
+      "seoDescription": "Manage your image projects in PixPro.",
+      "navAria": "Main navigation",
+      "list": {
+        "title": "Projects",
+        "subtitle": "Organize your image batches and follow processing progress.",
+        "newProject": "New project",
+        "searchLabel": "Search projects",
+        "searchPlaceholder": "Search by name or description",
+        "imageCount": "{{count}} images",
+        "updatedAt": "Updated {{date}}",
+        "edit": "Edit",
+        "delete": "Delete",
+        "emptyCover": "No cover",
+        "error": {
+          "title": "Could not load projects",
+          "message": "Please try again in a moment.",
+          "retry": "Try again"
+        },
+        "empty": {
+          "title": "No projects yet",
+          "message": "Create your first project to start processing images.",
+          "searchMessage": "No projects match your search.",
+          "clear": "Clear search",
+          "cta": "Create project"
+        }
+      },
+      "form": {
+        "createTitle": "New project",
+        "editTitle": "Edit project",
+        "nameLabel": "Name",
+        "namePlaceholder": "e.g. Fall campaign",
+        "descriptionLabel": "Description",
+        "descriptionPlaceholder": "Describe the goal of this project",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "create": "Create project",
+        "validation": {
+          "nameRequired": "Enter the project name.",
+          "nameMax": "Use at most 120 characters.",
+          "descriptionMax": "Use at most 500 characters."
+        }
+      },
+      "delete": {
+        "title": "Delete project",
+        "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+        "confirmationLabel": "Type the project name to confirm",
+        "confirmationHint": "Type \"{{name}}\" exactly to enable deletion.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "toast": {
+        "created": "Project created.",
+        "updated": "Project updated.",
+        "deleted": "Project deleted.",
+        "saveError": "Could not save the project.",
+        "apiUnavailable": "The API is unavailable. Check that it is running and try again.",
+        "validationError": "Check the project name and try again.",
+        "unauthorizedError": "Your session expired. Sign in again.",
+        "forbiddenError": "You do not have permission to change this project.",
+        "notFoundError": "Project not found.",
+        "deleteError": "Could not delete the project.",
+        "uploaded": "Upload complete. Processing started.",
+        "uploadError": "Could not upload the images.",
+        "downloadStarted": "ZIP download started.",
+        "downloadError": "Could not download the images."
+      },
+      "detail": {
+        "back": "Back to projects",
+        "notFoundTitle": "Project not found",
+        "notFoundMessage": "This project may have been removed.",
+        "uploadTitle": "Upload images",
+        "uploadSubtitle": "Drag files here or pick them from your computer.",
+        "dropActive": "Drop the files here",
+        "dropzone": "Drag and drop images here",
+        "limits": "JPG, PNG, WebP, TIFF or PSD · up to 20 files · 50 MB per file",
+        "browse": "Select files",
+        "selected": "{{count}} file(s) selected",
+        "clearSelection": "Clear",
+        "removeFile": "Remove",
+        "effectLabel": "Processing effect",
+        "effects": {
+          "enhance": "Enhance quality",
+          "remove-background": "Remove background",
+          "upscale": "Upscale",
+          "object-detection": "Detect objects"
+        },
+        "errors": {
+          "limit": "Limit of 20 files per batch.",
+          "type": "Unsupported format: {{name}}",
+          "size": "File exceeds 50 MB: {{name}}"
+        },
+        "progress": "Uploading images",
+        "fileProgress": "{{name}} — {{percent}}%",
+        "upload": "Upload and process",
+        "batchesTitle": "Batches",
+        "polling": "Refreshing…",
+        "batchesEmpty": "No batches uploaded yet.",
+        "batch": {
+          "createdAt": "Created {{date}}",
+          "images": "{{processed}} of {{total}} images processed"
+        },
+        "status": {
+          "pending": "Pending",
+          "processing": "Processing",
+          "completed": "Completed",
+          "failed": "Failed"
+        },
+        "galleryTitle": "Gallery",
+        "downloadZip": "Download ZIP",
+        "tabs": {
+          "original": "Originals",
+          "processed": "Processed",
+          "detections": "Detections"
+        },
+        "noDetections": "No detections found.",
+        "galleryEmpty": "No images in this view.",
+        "download": "Download",
+        "confidence": "Confidence: {{percent}}%",
+        "folders": {
+          "title": "Folders",
+          "new": "New folder",
+          "all": "All",
+          "root": "No folder",
+          "rename": "Rename",
+          "delete": "Delete",
+          "cover": "Cover",
+          "inFolder": "Folder: {{name}}",
+          "move": "Move",
+          "setCover": "Set cover",
+          "clearCover": "Remove cover",
+          "moveEarlier": "Move {{name}} earlier",
+          "moveLater": "Move {{name}} later",
+          "reorderDisabled": "Select all images in the All folder to reorder them.",
+          "reorderAnnouncement": "{{name}} moved to position {{position}}.",
+          "createTitle": "New folder",
+          "editTitle": "Rename folder",
+          "nameLabel": "Folder name",
+          "namePlaceholder": "e.g. Selected",
+          "save": "Save",
+          "cancel": "Cancel",
+          "deleteTitle": "Delete folder",
+          "deleteMessage": "Delete the folder \"{{name}}\"? Images move back to the project root.",
+          "confirmDelete": "Delete folder",
+          "moveTitle": "Move image",
+          "moveLabel": "Destination folder",
+          "moveConfirm": "Move",
+          "validation": {
+            "nameRequired": "Enter the folder name.",
+            "nameMax": "Use at most 60 characters."
+          },
+          "toast": {
+            "created": "Folder created.",
+            "renamed": "Folder renamed.",
+            "deleted": "Folder deleted. Images moved back to the root.",
+            "nameTaken": "A folder with that name already exists.",
+            "saveError": "Could not save the folder.",
+            "forbidden": "You do not have permission to manage folders in this project.",
+            "notFound": "Project or folder not found.",
+            "imageNotFound": "Image not found.",
+            "projectNotFound": "Project not found.",
+            "deleteError": "Could not delete the folder.",
+            "moved": "Image moved.",
+            "moveError": "Could not move the image.",
+            "folderMoveInvalid": "This image cannot be moved to that folder.",
+            "coverSet": "Project cover updated.",
+            "coverImageInvalid": "This image cannot be used as the project cover.",
+            "coverError": "Could not set the cover.",
+            "coverRemoved": "Project cover removed.",
+            "coverRemoveError": "Could not remove the cover.",
+            "reordered": "Image order updated.",
+            "reorderError": "Could not save the image order."
+          }
+        },
+        "aiConfig": {
+          "title": "AI model & parameters",
+          "subtitle": "Inherit catalogue defaults and override only what this project needs.",
+          "editable": "Editable",
+          "readOnly": "Read-only",
+          "readOnlyNotice": "Only the project owner can change this configuration.",
+          "currentModel": "Model",
+          "provider": "Provider",
+          "operation": "Operation",
+          "effectiveParameters": "Effective parameters",
+          "noEffectiveParameters": "No parameters are configured for this model.",
+          "formHint": "Leave a value at its inherited default to avoid overriding it.",
+          "modelLabel": "AI model",
+          "automatic": "Automatic (catalogue default)",
+          "noModels": "No AI models are available in the catalogue.",
+          "save": "Save configuration",
+          "retry": "Try again",
+          "sources": {
+            "catalogue": "Catalogue",
+            "project": "Project",
+            "request": "Request"
+          },
+          "errors": {
+            "invalid": "Check the model and each parameter before saving.",
+            "forbidden": "Only the project owner can change this configuration.",
+            "notFound": "Project not found.",
+            "unavailable": "Could not load the AI configuration. Try again later."
+          },
+          "toast": {
+            "saved": "AI configuration saved."
+          }
+        },
+        "addImages": {
+          "open": "Add images",
+          "title": "Add images to project",
+          "subtitle": "Select images from your gallery. Images already in this project are hidden.",
+          "loading": "Loading your gallery…",
+          "loadError": "Could not load your gallery.",
+          "retry": "Try again",
+          "empty": "No gallery images are available to add.",
+          "selected": "{{count}} image(s) selected",
+          "limitReached": "This project can have at most 200 images.",
+          "remaining": "You can add up to {{count}} more image(s).",
+          "cancel": "Cancel",
+          "confirm": "Add selected",
+          "adding": "Adding…",
+          "toast": {
+            "added": "{{count}} image(s) added to the project.",
+            "duplicate": "Some selected images are already in the project.",
+            "limit": "This project can have at most 200 images.",
+            "forbidden": "You do not have permission to add these images.",
+            "notFound": "One or more images or the project could not be found.",
+            "invalid": "Could not add the selected images.",
+            "loadError": "Could not load your gallery."
+          }
+        }
+      }
+    },
+    "images": {
+      "list": {
+        "title": "Images",
+        "subtitle": "Manage your images, effects, and processing results.",
+        "upload": "Upload images",
+        "searchLabel": "Search images",
+        "searchPlaceholder": "Search by name",
+        "view": "View",
+        "delete": "Delete",
+        "noProject": "No project",
+        "empty": {
+          "title": "No images yet",
+          "message": "Upload images to start processing.",
+          "filtered": "No images match the filters.",
+          "searchMessage": "No images match the search term."
+        },
+        "error": {
+          "title": "Could not load images",
+          "message": "Try again in a moment.",
+          "emptyQuery": "Enter a name before searching.",
+          "retry": "Try again"
+        },
+        "projectLoadError": "Could not load projects for filtering."
+      },
+      "upload": {
+        "title": "Upload images",
+        "subtitle": "Choose a project and upload your files.",
+        "back": "Back to images",
+        "projectLabel": "Project",
+        "projectPlaceholder": "Choose a project",
+        "modelLabel": "AI model",
+        "modelHint": "PixPro chooses a model that supports the operation.",
+        "modelDefault": "Automatic ({{model}})",
+        "modelsLoading": "Loading AI models…",
+        "modelsEmpty": "No AI models are available. You can still upload images.",
+        "modelsError": "Could not load the AI model catalogue.",
+        "projectRequired": "Choose a project.",
+        "effectLabel": "Processing effect",
+        "progress": "Uploading images",
+        "upload": "Upload and process"
+      },
+      "filters": {
+        "status": "Status",
+        "project": "Project",
+        "effect": "Effect",
+        "aiStage": "AI stage",
+        "dateFrom": "Uploaded from",
+        "dateTo": "Uploaded to",
+        "sort": "Sort by",
+        "order": "Direction",
+        "allStatus": "All statuses",
+        "allProjects": "All projects",
+        "allEffects": "All effects",
+        "allAiStages": "All AI stages",
+        "orderAsc": "Ascending",
+        "orderDesc": "Descending",
+        "clearSearch": "Clear search",
+        "clear": "Clear filters"
+      },
+      "sort": {
+        "name": "Name (A–Z)",
+        "createdAt": "Upload date",
+        "size": "Size"
+      },
+      "aiStage": {
+        "not_requested": "Not requested",
+        "pending": "Pending",
+        "done": "Done",
+        "failed": "Failed"
+      },
+      "form": {
+        "editTitle": "Edit image",
+        "nameLabel": "Name",
+        "nameRequired": "Enter the image name.",
+        "nameMax": "Use at most 120 characters.",
+        "projectLabel": "Project",
+        "noProject": "No project",
+        "effectLabel": "Effect",
+        "cancel": "Cancel",
+        "save": "Save changes"
+      },
+      "detail": {
+        "back": "Back to images",
+        "notFoundTitle": "Image not found",
+        "notFoundMessage": "This image may have been removed.",
+        "forbiddenTitle": "Access denied",
+        "forbiddenMessage": "You do not have permission to view this image.",
+        "sessionExpiredTitle": "Session expired",
+        "sessionExpiredMessage": "Sign in again to view this image.",
+        "loadErrorTitle": "Could not load image",
+        "loadErrorMessage": "Try loading the image again.",
+        "projectsUnavailable": "Could not load the project list.",
+        "fileType": "File type",
+        "previewError": "Could not load the image preview.",
+        "objectDetection": "Object detection",
+        "metadata": "Metadata",
+        "fileName": "File",
+        "dimensions": "Dimensions",
+        "fileSize": "Size",
+        "project": "Project",
+        "uploadedAt": "Uploaded",
+        "edit": "Edit",
+        "delete": "Delete",
+        "downloadOriginal": "Download original",
+        "downloadProcessed": "Download processed",
+        "reprocess": "Reprocess",
+        "parameters": {
+          "title": "Processing parameters"
+        },
+        "tabs": {
+          "original": "Original",
+          "processed": "Processed",
+          "detections": "Detections"
+        },
+        "title": "Image details",
+        "subtitle": "View metadata, previews, and processing options.",
+        "viewResult": "View result"
+      },
+      "delete": {
+        "title": "Delete image",
+        "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "status": {
+        "pending": "Pending",
+        "processing": "Processing",
+        "completed": "Completed",
+        "failed": "Failed",
+        "expired": "Expired"
+      },
+      "toast": {
+        "uploaded": "Upload complete. Processing started.",
+        "uploadError": "Could not upload the images.",
+        "updated": "Image updated.",
+        "saveError": "Could not save the image.",
+        "downloadError": "Could not download the image.",
+        "deleted": "Image deleted.",
+        "deleteError": "Could not delete the image.",
+        "imageNotFound": "This image no longer exists.",
+        "deleteForbidden": "You do not have permission to delete this image.",
+        "reprocessed": "Reprocessing started.",
+        "processingStarted": "Processing started.",
+        "alreadyQueued": "This image is already queued for processing.",
+        "startError": "Could not start processing.",
+        "startValidationError": "The model or parameters are invalid. Review your choices.",
+        "startValidationErrorWithRequestId": "The model or parameters are invalid. Review your choices. (Request ID: {{requestId}})",
+        "sessionExpired": "Your session expired. Sign in again to continue.",
+        "sessionExpiredWithRequestId": "Your session expired. Sign in again to continue. (Request ID: {{requestId}})",
+        "startConflict": "This image is already queued for processing.",
+        "startConflictWithRequestId": "This image is already queued for processing. (Request ID: {{requestId}})",
+        "imageNotFoundWithRequestId": "This image no longer exists. (Request ID: {{requestId}})",
+        "startErrorWithRequestId": "Could not start processing. (Request ID: {{requestId}})"
+      }
+    },
+    "processing": {
+      "parameters": {
+        "labels": {
+          "confidence": "Confidence",
+          "alphaMatting": "Alpha matting",
+          "scale": "Scale"
+        },
+        "range": "Allowed range: {{range}}",
+        "legacy": "Legacy parameter",
+        "errors": {
+          "number": "Enter a valid number.",
+          "boolean": "Choose true or false.",
+          "required": "This parameter is required.",
+          "min": "Value is below the allowed minimum.",
+          "max": "Value exceeds the allowed maximum.",
+          "select": "Choose an allowed option.",
+          "model": "Select an AI model."
+        }
+      },
+      "list": {
+        "title": "Processing",
+        "subtitle": "Track jobs, retries, and failures.",
+        "searchLabel": "Search jobs",
+        "searchPlaceholder": "Search by image or project",
+        "details": "Details",
+        "progress": "Progress",
+        "cancel": "Cancel",
+        "retry": "Retry",
+        "delete": "Delete",
+        "retries": "Retries",
+        "failureReason": "Failure reason",
+        "noProject": "No project",
+        "empty": {
+          "title": "No jobs found",
+          "message": "Processing jobs will appear here."
+        },
+        "error": {
+          "title": "Could not load jobs",
+          "message": "Try again in a moment.",
+          "retry": "Try again"
+        }
+      },
+      "filters": {
+        "status": "Status",
+        "effect": "Effect",
+        "allStatus": "All statuses",
+        "allEffects": "All effects",
+        "clear": "Clear filters"
+      },
+      "detail": {
+        "back": "Back to processing",
+        "notFoundTitle": "Job not found",
+        "notFoundMessage": "This job may have been removed.",
+        "preparingTitle": "Job is being prepared",
+        "preparingMessage": "This job is not available yet. Try again in a moment.",
+        "preparingRetry": "Try again",
+        "jobId": "Job ID",
+        "project": "Project",
+        "openProject": "Open project",
+        "viewImage": "View image",
+        "createdAt": "Created",
+        "startedAt": "Started",
+        "finishedAt": "Finished",
+        "notStarted": "Not started yet",
+        "inProgress": "In progress",
+        "metadata": "Metadata",
+        "model": "Model",
+        "strength": "Strength",
+        "quality": "Quality",
+        "retries": "Retries",
+        "failureTitle": "Processing failed",
+        "failureMessage": "This job could not be completed.",
+        "progressTitle": "Progress",
+        "stagesTitle": "Stages",
+        "cancel": "Cancel job",
+        "retry": "Retry",
+        "advance": "Advance stage",
+        "delete": "Delete job",
+        "title": "Job details",
+        "subtitle": "Track stages, parameters, and results.",
+        "aiConfig": {
+          "title": "Effective AI configuration",
+          "modelLabel": "Model",
+          "modelId": "Model ID",
+          "provider": "Provider",
+          "parameters": "Parameters",
+          "resolvedAt": "Resolved at",
+          "empty": "No effective AI configuration is available for this job.",
+          "fallbackModel": "Requested model",
+          "noParameters": "No parameters were resolved.",
+          "sources": {
+            "catalogue": "Catalogue",
+            "project": "Project",
+            "request": "Request"
+          }
+        }
+      },
+      "status": {
+        "queued": "Queued",
+        "processing": "Processing",
+        "completed": "Completed",
+        "partial": "Partially completed",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      },
+      "stage": {
+        "queued": "Queued",
+        "preprocessing": "Preprocessing",
+        "inference": "Inference",
+        "postprocessing": "Postprocessing",
+        "completed": "Completed",
+        "failed": "Failed"
+      },
+      "stageState": {
+        "done": "Done",
+        "active": "In progress",
+        "pending": "Pending"
+      },
+      "delete": {
+        "title": "Delete job",
+        "message": "Are you sure you want to delete this job? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "toast": {
+        "cancelled": "Job cancelled.",
+        "cancelError": "Could not cancel the job.",
+        "retried": "Job queued again.",
+        "retryError": "Could not retry the job.",
+        "deleted": "Job deleted.",
+        "deleteError": "Could not delete the job.",
+        "advanceError": "Could not advance the stage."
+      }
+    },
+    "notifications": {
+      "list": {
+        "title": "Notifications",
+        "subtitle": "Track processing history from the last 30 days.",
+        "searchLabel": "Search notifications",
+        "searchPlaceholder": "Search by title or message",
+        "markAllRead": "Mark all as read",
+        "markRead": "Mark as read",
+        "markUnread": "Mark as unread",
+        "clearRead": "Clear read",
+        "open": "Open",
+        "delete": "Delete",
+        "unread": "Unread",
+        "empty": {
+          "title": "No notifications",
+          "message": "Updates will appear here."
+        },
+        "error": {
+          "title": "Could not load notifications",
+          "message": "Try again in a moment.",
+          "retry": "Try again"
+        },
+        "retention": "Notifications are kept for {{days}} days."
+      },
+      "filters": {
+        "kind": "Type",
+        "allKinds": "All types",
+        "unreadOnly": "Unread only",
+        "clear": "Clear filters"
+      },
+      "kind": {
+        "processing-started": "Processing started",
+        "processing-completed": "Processing completed",
+        "processing-failed": "Processing failed",
+        "system": "System"
+      },
+      "items": {
+        "completedTitle": "Processing completed",
+        "completedMessage": "{{name}} was processed successfully.",
+        "startedTitle": "Processing started",
+        "startedMessage": "{{name}} joined the processing queue.",
+        "failedTitle": "Processing failed",
+        "failedMessage": "Could not process {{name}}.",
+        "storageTitle": "Storage space",
+        "storageMessage": "You are using {{percent}}% of your storage.",
+        "welcomeTitle": "Welcome to PixPro",
+        "welcomeMessage": "Start by uploading your first images."
+      },
+      "toast": {
+        "allRead": "Notifications marked as read.",
+        "cleared": "Read notifications removed.",
+        "deleted": "Notification deleted.",
+        "deleteError": "Could not delete the notification.",
+        "updateError": "Could not update the notification.",
+        "started": "Processing started for {{name}}.",
+        "completed": "{{name}} finished processing.",
+        "failed": "Processing failed for {{name}}.",
+        "viewJob": "View job",
+        "connectionError": "Live updates are offline. Retrying…"
+      }
+    },
+    "settings": {
+      "loadError": "Could not load your settings.",
+      "retry": "Try again",
+      "nav": {
+        "profile": "Profile",
+        "preferences": "Preferences"
+      },
+      "profile": {
+        "title": "Profile",
+        "subtitle": "Manage your personal details and account security.",
+        "accountTitle": "Account details",
+        "nameLabel": "Name",
+        "emailLabel": "Email",
+        "companyLabel": "Company",
+        "bioLabel": "Bio",
+        "timezoneLabel": "Timezone",
+        "save": "Save profile",
+        "passwordTitle": "Change password",
+        "passwordSubtitle": "Use at least 8 characters.",
+        "currentPassword": "Current password",
+        "newPassword": "New password",
+        "confirmPassword": "Confirm new password",
+        "changePassword": "Change password",
+        "sessionTitle": "Session",
+        "sessionSubtitle": "End your session on this device.",
+        "logout": "Sign out",
+        "dangerTitle": "Delete account",
+        "dangerSubtitle": "This action is permanent and cannot be undone.",
+        "deleteAccount": "Delete my account",
+        "deleteTitle": "Delete account",
+        "deleteMessage": "Enter your password to confirm account deletion.",
+        "deletePasswordLabel": "Password",
+        "deleteCancel": "Cancel",
+        "deleteConfirm": "Delete account",
+        "validation": {
+          "nameRequired": "Enter your name.",
+          "nameMax": "Use at most 120 characters.",
+          "nameInvalid": "Enter a valid name.",
+          "emailRequired": "Enter your email.",
+          "emailInvalid": "Enter a valid email.",
+          "companyMax": "Use at most 120 characters.",
+          "companyInvalid": "Enter a valid company.",
+          "bioMax": "Use at most 280 characters.",
+          "bioInvalid": "Enter a valid bio.",
+          "timezoneInvalid": "Choose a supported timezone.",
+          "passwordRequired": "Enter your current password.",
+          "passwordMin": "Password must be at least 8 characters.",
+          "passwordPattern": "Use at least 8 characters with one letter and one number.",
+          "passwordReuse": "Choose a password different from the current one.",
+          "passwordMismatch": "Passwords do not match.",
+          "newPasswordInvalid": "Choose a valid new password.",
+          "invalidCurrentPassword": "The current password is incorrect.",
+          "invalidDeletePassword": "The password is incorrect.",
+          "emailTaken": "This email is already in use."
+        },
+        "toast": {
+          "saved": "Profile updated.",
+          "saveError": "Could not save the profile.",
+          "passwordChanged": "Password changed.",
+          "passwordError": "Could not change the password.",
+          "deleted": "Account deleted.",
+          "deleteError": "Could not delete the account."
+        }
+      },
+      "preferences": {
+        "title": "Preferences",
+        "subtitle": "Customize appearance, language, and notifications.",
+        "displayTitle": "Appearance",
+        "theme": "Theme",
+        "language": "Language",
+        "notificationsTitle": "Notifications",
+        "emailNotifications": "Email notifications",
+        "processingNotifications": "Processing updates",
+        "productUpdates": "Product updates",
+        "save": "Save preferences",
+        "reset": "Discard changes",
+        "themes": {
+          "system": "System",
+          "light": "Light",
+          "dark": "Dark"
+        },
+        "validation": {
+          "language": "Choose a supported language.",
+          "theme": "Choose a supported theme.",
+          "emailNotifications": "Choose a valid email notification option.",
+          "processingNotifications": "Choose a valid processing notification option.",
+          "productUpdates": "Choose a valid product updates option."
+        },
+        "toast": {
+          "saved": "Preferences updated.",
+          "saveError": "Could not save preferences."
+        }
+      }
+    },
+    "admin": {
+      "nav": {
+        "dashboard": "Dashboard",
+        "users": "Users",
+        "metrics": "Metrics",
+        "audit": "Audit"
+      },
+      "dashboard": {
+        "seoTitle": "Dashboard — PixPro",
+        "seoDescription": "Aggregated platform usage for the selected period.",
+        "title": "Dashboard",
+        "subtitle": "Aggregated platform usage and trends for the selected period.",
+        "loading": "Loading usage metrics...",
+        "period": {
+          "label": "Period",
+          "options": {
+            "7": "Last 7 days",
+            "30": "Last 30 days",
+            "90": "Last 90 days"
+          }
+        },
+        "previous": "Previous",
+        "cards": {
+          "users": { "label": "Users" },
+          "projects": { "label": "Projects" },
+          "images": { "label": "Images" },
+          "jobs": { "label": "Jobs" },
+          "storageBytes": { "label": "Storage" },
+          "errorRate": { "label": "Error rate" },
+          "jobFailureRate": { "label": "Job failure rate" }
+        },
+        "units": {
+          "percent": "%",
+          "gigabytes": "GB"
+        },
+        "comparison": {
+          "up": "Increase",
+          "down": "Decrease",
+          "flat": "No change",
+          "upDetail": "Up from previous period",
+          "downDetail": "Down from previous period",
+          "flatDetail": "Unchanged from previous period",
+          "noBaseline": "No previous period baseline"
+        },
+        "empty": {
+          "title": "No usage data",
+          "message": "No aggregated usage was recorded for this period.",
+          "retry": "Try again"
+        },
+        "error": {
+          "title": "Could not load the dashboard",
+          "message": "Try again in a moment.",
+          "admin_dashboard_access_denied": "Your profile cannot view platform usage.",
+          "admin_dashboard_unavailable": "The usage endpoint is unavailable.",
+          "retry": "Try again"
+        }
+      },
+      "users": {
+        "title": "Users",
+        "subtitle": "Manage accounts, permissions, and platform access.",
+        "newUser": "New user",
+        "searchLabel": "Search users",
+        "searchPlaceholder": "Search by name or email",
+        "never": "Never signed in",
+        "edit": "Edit",
+        "changeRole": "Change role",
+        "resetPassword": "Reset password",
+        "viewAudit": "Audit history",
+        "deleteUser": "Delete",
+        "selfBlocked": "You cannot change or delete your own account.",
+        "delete": {
+          "title": "Delete user",
+          "message": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+          "cancel": "Cancel",
+          "confirm": "Delete"
+        },
+        "suspend": "Suspend",
+        "activate": "Activate",
+        "filters": {
+          "role": "Role",
+          "status": "Status",
+          "allRoles": "All roles",
+          "allStatuses": "All statuses",
+          "clear": "Clear filters"
+        },
+        "table": {
+          "user": "User",
+          "role": "Role",
+          "status": "Status",
+          "usage": "Usage",
+          "usageValue": "{{images}} images · {{projects}} projects",
+          "lastLogin": "Last sign-in",
+          "created": "Created",
+          "actions": "Actions"
+        },
+        "form": {
+          "createTitle": "New user",
+          "editTitle": "Edit user",
+          "nameLabel": "Name",
+          "emailLabel": "Email",
+          "roleLabel": "Role",
+          "statusLabel": "Status",
+          "cancel": "Cancel",
+          "save": "Save changes",
+          "create": "Create user",
+          "nameRequired": "Enter the name.",
+          "nameMax": "Use at most 120 characters.",
+          "emailRequired": "Enter the email.",
+          "emailInvalid": "Enter a valid email."
+        },
+        "empty": {
+          "title": "No users found",
+          "message": "No accounts match the filters."
+        },
+        "error": {
+          "title": "Could not load users",
+          "message": "Try again in a moment.",
+          "admin_users_access_denied": "Your profile cannot manage users.",
+          "admin_users_unavailable": "The user management endpoint is unavailable.",
+          "admin_users_not_found": "The selected user no longer exists.",
+          "admin_users_self_action": "You cannot change or delete your own account.",
+          "admin_users_self_deactivation": "You cannot deactivate your own account.",
+          "retry": "Try again"
+        },
+        "roles": {
+          "user": "User",
+          "admin": "Administrator"
+        },
+        "statuses": {
+          "active": "Active",
+          "suspended": "Suspended"
+        },
+        "toast": {
+          "created": "User created.",
+          "updated": "User updated.",
+          "deleted": "User deleted.",
+          "suspended": "User suspended.",
+          "activated": "User activated.",
+          "saveError": "Could not save the user.",
+          "deleteError": "Could not delete the user.",
+          "promoted": "User promoted to administrator.",
+          "demoted": "User changed to regular user.",
+          "statusError": "Could not change the user status.",
+          "selfDeactivation": "You cannot deactivate your own account.",
+          "selfAction": "You cannot change or delete your own account.",
+          "resetSent": "Password reset email requested.",
+          "resetError": "Could not request a password reset.",
+          "roleError": "Could not change the user role."
+        },
+        "roleChange": {
+          "title": "Change user role",
+          "message": "Change {{name}} to {{role}}?",
+          "cancel": "Cancel",
+          "confirm": "Change role"
+        },
+        "statusChange": {
+          "title": "Change user status",
+          "message": "Change {{name}} to {{status}}?",
+          "cancel": "Cancel",
+          "confirm": "Change status"
+        },
+        "reset": {
+          "title": "Reset password",
+          "message": "Send a password reset email to {{name}}?",
+          "cancel": "Cancel",
+          "confirm": "Send email"
+        },
+        "audit": {
+          "title": "Audit history — {{name}}",
+          "empty": "No administrative actions recorded for this user.",
+          "when": "When",
+          "actor": "Operator",
+          "action": "Action",
+          "details": "Details",
+          "close": "Close",
+          "error": {
+            "title": "Could not load the audit history",
+            "message": "Try again in a moment.",
+            "admin_users_access_denied": "Your profile cannot view this audit history.",
+            "admin_users_unavailable": "The audit history endpoint is unavailable.",
+            "admin_users_not_found": "The selected user no longer exists.",
+            "admin_users_self_action": "You cannot change or delete your own account.",
+            "admin_users_self_deactivation": "You cannot deactivate your own account.",
+            "retry": "Try again"
+          },
+          "actions": {
+            "admin.user.role_changed": "Role changed",
+            "admin.user.deactivated": "User deactivated",
+            "admin.user.deleted": "User deleted",
+            "admin.user.reactivated": "User reactivated",
+            "admin.user.password_reset_requested": "Password reset requested",
+            "auth.login_succeeded": "Signed in",
+            "auth.login_failed": "Sign-in failed",
+            "auth.logout": "Signed out",
+            "user.created": "User created",
+            "user.updated": "User updated",
+            "user.deleted": "User deleted",
+            "project.deleted": "Project deleted",
+            "image.deleted": "Image deleted",
+            "image.downloaded": "Image downloaded",
+            "job.cancelled": "Job cancelled"
+          }
+        }
+      },
+      "metrics": {
+        "title": "Metrics",
+        "subtitle": "Platform usage and health overview.",
+        "reload": "Reload",
+        "loading": "Loading metrics…",
+        "period": {
+          "label": "Period",
+          "options": {
+            "7": "Last 7 days",
+            "30": "Last 30 days",
+            "90": "Last 90 days"
+          }
+        },
+        "totalUsers": "Total users",
+        "activeUsers": "Active users",
+        "projects": "Projects",
+        "images": "Images",
+        "storageBytes": "Storage (GB)",
+        "jobsToday": "Jobs today",
+        "failureRate": "Failure rate",
+        "averageProcessingTimeSeconds": "Average processing time (s)",
+        "empty": {
+          "title": "No metrics yet",
+          "message": "No metrics are available for this period."
+        },
+        "error": {
+          "title": "Could not load metrics",
+          "message": "Try again in a moment.",
+          "admin_metrics_access_denied": "Your profile cannot view operational metrics.",
+          "admin_metrics_unavailable": "The metrics endpoint is unavailable.",
+          "retry": "Try again"
+        }
+      },
+      "audit": {
+        "title": "Audit",
+        "subtitle": "History of sensitive platform actions.",
+        "actorLabel": "Actor",
+        "actorPlaceholder": "Search by operator id or email",
+        "targetLabel": "Target",
+        "targetPlaceholder": "Search by id, email or description",
+        "fromLabel": "From",
+        "toLabel": "To",
+        "filterAction": "Action",
+        "allActions": "All actions",
+        "clear": "Clear filters",
+        "export": "Export CSV",
+        "table": {
+          "when": "When",
+          "actor": "Actor",
+          "action": "Action",
+          "target": "Target",
+          "details": "Details",
+          "metadata": "Metadata"
+        },
+        "empty": {
+          "title": "No entries found",
+          "message": "No events match the filters."
+        },
+        "error": {
+          "title": "Could not load audit log",
+          "admin_audit_access_denied": "Your profile cannot view the audit log.",
+          "admin_audit_invalid_range": "The start date must not be after the end date.",
+          "admin_audit_unavailable": "The audit endpoint is unavailable.",
+          "retry": "Try again"
+        },
+        "actions": {
+          "admin-user-deactivated": "User deactivated",
+          "admin-user-deleted": "User deleted",
+          "admin-user-password-reset-requested": "Password reset requested",
+          "admin-user-reactivated": "User reactivated",
+          "admin-user-role-changed": "Role changed",
+          "auth-login-failed": "Sign-in failed",
+          "auth-login-succeeded": "Signed in",
+          "auth-logout": "Signed out",
+          "image-deleted": "Image deleted",
+          "image-downloaded": "Image downloaded",
+          "project-deleted": "Project deleted",
+          "user-deleted": "User deleted"
+        }
+      }
+    },
+    "users": {
+      "title": "Manage users",
+      "back": "Back to dashboard",
+      "name": "Name",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "create": "Create user",
+      "edit": "Edit",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "reload": "Refresh list",
+      "saved": "Change saved.",
+      "empty": "No users on this page.",
+      "loadError": "Unable to load the user list.",
+      "saveError": "Unable to complete the change.",
+      "confirmDelete": "Delete the account for {{email}}?",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}} of {{total}}"
+    },
+    "results": {
+      "title": "Processed result",
+      "subtitle": "Compare the original with the processed image and inspect the parameters used.",
+      "back": "Back to image",
+      "retry": "Try again",
+      "openImage": "Open image",
+      "openJob": "Open job",
+      "zoom": "Zoom",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "downloadOriginal": "Download original",
+      "downloadResult": "Download result",
+      "original": "Original",
+      "originalAlt": "Original image",
+      "originalUnavailable": "Original preview unavailable.",
+      "result": "Result",
+      "resultAlt": "Processed image",
+      "resultUnavailable": "Result preview unavailable.",
+      "status": {
+        "completed": "Completed",
+        "processing": "Processing"
+      },
+      "processing": {
+        "title": "Result in progress",
+        "message": "The job is currently at {{stage}}.",
+        "preview": "The result will appear here when processing finishes."
+      },
+      "notFound": {
+        "title": "No result yet",
+        "message": "This image has no processed result or active job."
+      },
+      "loadError": {
+        "title": "Could not load the result",
+        "message": "Try again in a moment."
+      },
+      "sessionExpired": {
+        "title": "Session expired",
+        "message": "Sign in again to view this result."
+      },
+      "metadata": {
+        "title": "Result metadata",
+        "model": "Model",
+        "effect": "Effect",
+        "attempt": "Attempt",
+        "startedAt": "Started at",
+        "completedAt": "Completed at",
+        "parameters": "Parameters",
+        "noParameters": "No parameters were recorded.",
+        "timings": "Stage timings",
+        "noTimings": "No stage timings were recorded."
+      },
+      "timings": {
+        "unknown": "Stage"
+      }
+    }
+  }
+}

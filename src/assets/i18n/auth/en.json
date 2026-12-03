@@ -1,0 +1,80 @@
+{
+  "auth": {
+    "errors": {
+      "generic": "Something went wrong. Please try again in a moment.",
+      "genericTitle": "Unable to complete",
+      "rateLimited": "Too many attempts. Please wait and try again."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "minLength2": "Use at least 2 characters.",
+      "minLength8": "Use at least 8 characters.",
+      "passwordMismatch": "Passwords don't match.",
+      "terms": "You need to accept the terms to continue.",
+      "passwordPattern": "Use at least one letter and one number.",
+      "maxLength": "The text exceeds the character limit."
+    },
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to keep managing your PixPro projects.",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "remember": "Keep me signed in",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "errorTitle": "Unable to sign in",
+      "invalidCredentials": "Incorrect email or password. Check your details and try again.",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account",
+      "registered": "Account created. Sign in with your email and password.",
+      "logoutFailed": "You signed out of this browser. The API did not confirm the logout."
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Get started for free and transform your images in seconds.",
+      "nameLabel": "Full name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "passwordHint": "Use at least 8 characters.",
+      "confirmLabel": "Confirm password",
+      "terms": "I have read and agree to the Terms of use and Privacy policy.",
+      "submit": "Create account",
+      "errorTitle": "Unable to create your account",
+      "emailTaken": "This email is already registered. Try signing in or use a different email.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter the email address for your account to request a reset link.",
+      "emailLabel": "Email",
+      "submit": "Send reset link",
+      "successTitle": "Request received",
+      "successBody": "If an account exists for {{email}}, the instructions will be delivered through the configured channel.",
+      "backToLogin": "Back to sign in"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "subtitle": "Choose a strong password to protect your account.",
+      "passwordLabel": "New password",
+      "confirmLabel": "Confirm new password",
+      "submit": "Reset password",
+      "invalidTokenTitle": "Invalid or expired link",
+      "invalidTokenBody": "This password reset link is invalid or has expired. Request a new one to continue.",
+      "requestNewLink": "Request a new link"
+    },
+    "seo": {
+      "login": "Sign in — PixPro",
+      "loginDescription": "Access your PixPro account and keep processing images with AI.",
+      "register": "Create account — PixPro",
+      "registerDescription": "Create your free PixPro account and process images with AI in seconds.",
+      "forgot": "Recover password — PixPro",
+      "forgotDescription": "Recover access to your PixPro account.",
+      "reset": "Reset password — PixPro",
+      "resetDescription": "Set a new password for your PixPro account."
+    }
+  }
+}

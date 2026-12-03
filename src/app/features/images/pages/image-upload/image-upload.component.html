@@ -1,0 +1,200 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-link to="/images" variant="muted" class="text-small">← {{ 'app.images.upload.back' | translate }}</ds-link>
+
+      <ds-stack gap="tight">
+        <ds-heading level="h1" size="h2">{{ 'app.images.upload.title' | translate }}</ds-heading>
+        <ds-text tone="muted" size="body">{{ 'app.images.upload.subtitle' | translate }}</ds-text>
+      </ds-stack>
+
+      <ds-card>
+        <ds-stack gap="base">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ds-select
+              id="upload-project"
+              [label]="'app.images.upload.projectLabel' | translate"
+              [state]="projectControl.touched && projectControl.invalid ? 'error' : 'default'"
+              [errorText]="'app.images.upload.projectRequired' | translate"
+              [formControl]="projectControl"
+            >
+              <option value="">{{ 'app.images.upload.projectPlaceholder' | translate }}</option>
+              @for (project of projects(); track project.id) {
+                <option [value]="project.id">{{ project.name }}</option>
+              }
+            </ds-select>
+
+            <ds-select
+              id="upload-effect"
+              [label]="'app.images.upload.effectLabel' | translate"
+              [formControl]="effectControl"
+            >
+              @for (effect of effects; track effect) {
+                <option [value]="effect">{{ 'app.projects.detail.effects.' + effect | translate }}</option>
+              }
+            </ds-select>
+          </div>
+          @if (projectLoadFailed()) {
+            <ds-text tone="muted">{{ 'app.images.detail.projectsUnavailable' | translate }}</ds-text>
+            <ds-button variant="secondary" (click)="loadProjects()">{{
+              'app.images.list.error.retry' | translate
+            }}</ds-button>
+          }
+          @if (operation() && modelsLoading()) {
+            <ds-text role="status">{{ 'app.images.upload.modelsLoading' | translate }}</ds-text>
+          } @else if (operation() && modelsError()) {
+            <ds-text role="alert" tone="muted">{{ 'app.images.upload.modelsError' | translate }}</ds-text>
+            <ds-button type="button" variant="secondary" (click)="loadModels()">
+              {{ 'app.images.list.error.retry' | translate }}
+            </ds-button>
+          } @else if (operation() && !compatibleModels().length) {
+            <ds-text tone="muted">{{ 'app.images.upload.modelsEmpty' | translate }}</ds-text>
+          } @else if (compatibleModels().length) {
+            <ds-select
+              id="upload-ai-model"
+              [label]="'app.images.upload.modelLabel' | translate"
+              [helperText]="'app.images.upload.modelHint' | translate"
+              [formControl]="modelControl"
+            >
+              <option value="">
+                {{ 'app.images.upload.modelDefault' | translate: { model: compatibleModels()[0].name } }}
+              </option>
+              @for (model of compatibleModels(); track model.id) {
+                <option [value]="model.id">{{ model.name }} ({{ model.provider }}) — {{ model.description }}</option>
+              }
+            </ds-select>
+          }
+
+          <div
+            class="rounded-md border-2 border-dashed p-6 text-center transition-colors"
+            [ngClass]="
+              dragActive()
+                ? 'border-brand-indigo bg-neutral-50 dark:bg-neutral-900'
+                : 'border-[color:var(--color-border)]'
+            "
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+          >
+            <ds-stack gap="tight" align="center">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-[color:var(--color-text-muted)]"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <ds-text size="small" class="font-medium">
+                {{ (dragActive() ? 'app.projects.detail.dropActive' : 'app.projects.detail.dropzone') | translate }}
+              </ds-text>
+              <ds-text size="caption" tone="muted">{{ 'app.projects.detail.limits' | translate }}</ds-text>
+
+              <input
+                #fileInput
+                type="file"
+                multiple
+                hidden
+                [disabled]="uploading()"
+                accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.psd,image/jpeg,image/png,image/webp,image/tiff"
+                (change)="onFileInput($event)"
+              />
+              <ds-button
+                type="button"
+                variant="secondary"
+                size="sm"
+                [disabled]="uploading()"
+                (click)="fileInput.click()"
+              >
+                {{ 'app.projects.detail.browse' | translate }}
+              </ds-button>
+            </ds-stack>
+          </div>
+
+          @if (selection().length > 0) {
+            <ds-stack gap="tight">
+              <ds-inline justify="between" align="center" gap="tight">
+                <ds-text size="small" tone="muted">
+                  {{ 'app.projects.detail.selected' | translate: { count: selection().length } }}
+                </ds-text>
+                <ds-button type="button" variant="text" size="sm" [disabled]="uploading()" (click)="clearSelection()">
+                  {{ 'app.projects.detail.clearSelection' | translate }}
+                </ds-button>
+              </ds-inline>
+
+              @for (item of selection(); track trackFile($index, item); let index = $index) {
+                <ds-inline
+                  justify="between"
+                  align="center"
+                  gap="tight"
+                  class="rounded-md border border-[color:var(--color-border)] p-2"
+                >
+                  <ds-inline gap="tight" align="center" class="min-w-0">
+                    <img
+                      [src]="item.previewUrl"
+                      [alt]="item.file.name"
+                      class="h-10 w-10 shrink-0 rounded object-cover"
+                    />
+                    <ds-stack gap="micro" class="min-w-0">
+                      <ds-text tag="span" size="caption" class="truncate">{{ item.file.name }}</ds-text>
+                      @if (uploading()) {
+                        <div class="w-40 max-w-full">
+                          <ds-progress [value]="fileProgress()[index] ?? 0" />
+                        </div>
+                      }
+                    </ds-stack>
+                  </ds-inline>
+                  <ds-button
+                    type="button"
+                    variant="text"
+                    size="sm"
+                    [disabled]="uploading()"
+                    [ariaLabel]="'app.projects.detail.removeFile' | translate"
+                    (click)="removeFile(index)"
+                  >
+                    {{ 'app.projects.detail.removeFile' | translate }}
+                  </ds-button>
+                </ds-inline>
+              }
+            </ds-stack>
+          }
+
+          @if (uploading() && progress(); as current) {
+            <ds-stack gap="tight">
+              <ds-inline justify="between" align="center">
+                <ds-text size="small">{{ 'app.images.upload.progress' | translate }}</ds-text>
+                <ds-text size="caption" tone="muted">{{ current.overallProgress | number: '1.0-0' }}%</ds-text>
+              </ds-inline>
+              <ds-progress [value]="current.overallProgress" />
+              <ds-text size="caption" tone="muted">
+                {{
+                  'app.projects.detail.fileProgress'
+                    | translate: { name: current.fileName, percent: (current.fileProgress | number: '1.0-0') }
+                }}
+              </ds-text>
+            </ds-stack>
+          }
+
+          <ds-inline justify="end">
+            <ds-button
+              type="button"
+              [disabled]="selection().length === 0 || uploading()"
+              [loading]="uploading()"
+              (click)="upload()"
+            >
+              {{ 'app.images.upload.upload' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-stack>
+      </ds-card>
+    </ds-stack>
+  </ds-container>
+</ds-main>

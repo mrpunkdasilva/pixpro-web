@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+out-tsc
+.angular
+playwright-report
+test-results
+tests
+.git
+.gitlab-ci.yml
+Dockerfile
+.dockerignore
+.env
+.env.*
+*.log
+.vscode
+.idea

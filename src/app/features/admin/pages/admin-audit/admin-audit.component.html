@@ -1,0 +1,185 @@
+<ds-main class="min-h-screen bg-background py-section">
+  <ds-container>
+    <ds-stack gap="group">
+      <ds-inline justify="between" align="center" gap="base" [wrap]="true">
+        <ds-stack gap="tight">
+          <ds-heading level="h1" size="h2">{{ 'app.admin.audit.title' | translate }}</ds-heading>
+          <ds-text tone="muted" size="body">{{ 'app.admin.audit.subtitle' | translate }}</ds-text>
+        </ds-stack>
+        <ds-inline gap="tight" [wrap]="true">
+          <ds-link to="/admin/dashboard" class="text-small font-medium">{{
+            'app.admin.nav.dashboard' | translate
+          }}</ds-link>
+          <ds-link to="/admin/users" class="text-small font-medium">{{ 'app.admin.nav.users' | translate }}</ds-link>
+          <ds-link to="/admin/metrics" class="text-small font-medium">{{
+            'app.admin.nav.metrics' | translate
+          }}</ds-link>
+        </ds-inline>
+      </ds-inline>
+
+      <ds-card>
+        <ds-stack gap="base">
+          <div class="grid gap-base md:grid-cols-2 xl:grid-cols-3">
+            <ds-input
+              id="audit-actor"
+              type="search"
+              [formControl]="actorControl"
+              [label]="'app.admin.audit.actorLabel' | translate"
+              [placeholder]="'app.admin.audit.actorPlaceholder' | translate"
+            />
+            <ds-input
+              id="audit-target"
+              type="search"
+              [formControl]="targetControl"
+              [label]="'app.admin.audit.targetLabel' | translate"
+              [placeholder]="'app.admin.audit.targetPlaceholder' | translate"
+            />
+            <ds-select
+              id="audit-action"
+              [label]="'app.admin.audit.filterAction' | translate"
+              [formControl]="actionControl"
+            >
+              <option value="all">{{ 'app.admin.audit.allActions' | translate }}</option>
+              @for (action of actions; track action) {
+                <option [value]="action">{{ actionKey(action) | translate }}</option>
+              }
+            </ds-select>
+            <ds-input
+              id="audit-from"
+              type="date"
+              [formControl]="fromControl"
+              [label]="'app.admin.audit.fromLabel' | translate"
+            />
+            <ds-input
+              id="audit-to"
+              type="date"
+              [formControl]="toControl"
+              [label]="'app.admin.audit.toLabel' | translate"
+            />
+          </div>
+          <ds-inline justify="between" gap="tight" [wrap]="true">
+            @if (hasFilters()) {
+              <ds-button variant="text" size="sm" (click)="clearFilters()">
+                {{ 'app.admin.audit.clear' | translate }}
+              </ds-button>
+            } @else {
+              <span></span>
+            }
+            <ds-button
+              variant="secondary"
+              size="sm"
+              [loading]="exporting()"
+              [disabled]="exporting() || loading()"
+              (click)="exportCsv()"
+            >
+              {{ 'app.admin.audit.export' | translate }}
+            </ds-button>
+          </ds-inline>
+        </ds-stack>
+      </ds-card>
+
+      @if (error()) {
+        <ds-alert variant="danger" [title]="'app.admin.audit.error.title' | translate">
+          <ds-stack gap="base">
+            <ds-text>{{ errorMessageKey() | translate }}</ds-text>
+            @if (error() !== 'admin_audit_invalid_range') {
+              <ds-button variant="secondary" size="sm" (click)="retryLoad()">
+                {{ 'app.admin.audit.error.retry' | translate }}
+              </ds-button>
+            }
+          </ds-stack>
+        </ds-alert>
+      } @else if (loading()) {
+        <ds-card>
+          <ds-stack gap="base">
+            @for (item of [1, 2, 3, 4, 5]; track item) {
+              <ds-skeleton height="2.25rem" />
+            }
+          </ds-stack>
+        </ds-card>
+      } @else if (entries().length === 0) {
+        <ds-card>
+          <ds-stack gap="base" align="center" class="py-group text-center">
+            <ds-heading level="h2" size="h4">{{ 'app.admin.audit.empty.title' | translate }}</ds-heading>
+            <ds-text tone="muted" size="body">{{ 'app.admin.audit.empty.message' | translate }}</ds-text>
+            @if (hasFilters()) {
+              <ds-button variant="secondary" (click)="clearFilters()">
+                {{ 'app.admin.audit.clear' | translate }}
+              </ds-button>
+            }
+          </ds-stack>
+        </ds-card>
+      } @else {
+        <ds-card>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[52rem] border-collapse text-left">
+              <thead>
+                <tr class="border-b border-[color:var(--color-border)]">
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.audit.table.when' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.audit.table.actor' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.audit.table.action' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.audit.table.target' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.audit.table.details' | translate }}
+                  </th>
+                  <th scope="col" class="px-3 py-2 text-caption font-medium text-[color:var(--color-text-muted)]">
+                    {{ 'app.admin.audit.table.metadata' | translate }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entry of entries(); track entry.id) {
+                  <tr class="border-b border-[color:var(--color-border)] last:border-0">
+                    <td class="px-3 py-3">
+                      <ds-text tag="span" size="caption" tone="muted">{{ entry.occurredAt | date: 'medium' }}</ds-text>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-text tag="span" size="small">{{ entry.actor }}</ds-text>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-badge [variant]="actionVariant(entry.action)">{{
+                        actionKey(entry.action) | translate
+                      }}</ds-badge>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-stack gap="micro">
+                        <ds-text tag="span" size="small">{{ entry.target }}</ds-text>
+                        <ds-text tag="span" size="caption" tone="muted">{{ entry.targetType }}</ds-text>
+                      </ds-stack>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-text tag="span" size="caption" tone="muted">{{ entry.details }}</ds-text>
+                    </td>
+                    <td class="px-3 py-3">
+                      <ds-stack gap="micro">
+                        @for (item of metadataFor(entry) | keyvalue; track item.key) {
+                          <ds-text tag="span" size="caption" tone="muted"> {{ item.key }}: {{ item.value }} </ds-text>
+                        } @empty {
+                          <ds-text tag="span" size="caption" tone="muted">—</ds-text>
+                        }
+                      </ds-stack>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </ds-card>
+
+        @if (total() > pageSize) {
+          <ds-inline justify="center" class="pt-base">
+            <ds-pagination [currentPage]="page()" [totalPages]="pages()" (pageChange)="changePage($event)" />
+          </ds-inline>
+        }
+      }
+    </ds-stack>
+  </ds-container>
+</ds-main>

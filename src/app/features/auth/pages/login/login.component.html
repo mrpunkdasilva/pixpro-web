@@ -1,0 +1,68 @@
+<app-auth-layout>
+  <ds-card>
+    <ds-stack gap="base">
+      <ds-stack gap="tight">
+        <ds-heading level="h1" class="font-semibold">{{ 'auth.login.title' | translate }}</ds-heading>
+        <ds-text tone="muted" size="body">{{ 'auth.login.subtitle' | translate }}</ds-text>
+      </ds-stack>
+
+      @if (registered) {
+        <ds-alert variant="success">{{ 'auth.login.registered' | translate }}</ds-alert>
+      }
+      @if (logoutFailed) {
+        <ds-alert variant="warning">{{ 'auth.login.logoutFailed' | translate }}</ds-alert>
+      }
+
+      @if (errorKey()) {
+        <ds-alert variant="danger" [title]="'auth.login.errorTitle' | translate">
+          <ds-text>{{ errorKey() | translate }}</ds-text>
+        </ds-alert>
+      }
+
+      <ds-form class="flex flex-col gap-4" [formGroup]="form" (ngSubmit)="submit()">
+        <ds-stack gap="base">
+          <ds-input
+            id="login-email"
+            type="email"
+            autocomplete="email"
+            [label]="'auth.login.emailLabel' | translate"
+            [showPasswordLabel]="'auth.showPassword' | translate"
+            [hidePasswordLabel]="'auth.hidePassword' | translate"
+            [state]="fieldError('email') ? 'error' : 'default'"
+            [errorText]="fieldError('email') | translate"
+            formControlName="email"
+          />
+          <ds-input
+            id="login-password"
+            type="password"
+            autocomplete="current-password"
+            [label]="'auth.login.passwordLabel' | translate"
+            [showPasswordLabel]="'auth.showPassword' | translate"
+            [hidePasswordLabel]="'auth.hidePassword' | translate"
+            [state]="fieldError('password') ? 'error' : 'default'"
+            [errorText]="fieldError('password') | translate"
+            formControlName="password"
+          />
+
+          <ds-inline justify="between" align="center" gap="tight" [wrap]="true">
+            <ds-checkbox id="login-remember" [label]="'auth.login.remember' | translate" formControlName="remember" />
+            <ds-link to="/forgot-password">
+              {{ 'auth.login.forgotPassword' | translate }}
+            </ds-link>
+          </ds-inline>
+
+          <ds-button type="submit" [loading]="pending()" [fullWidth]="true">
+            {{ 'auth.login.submit' | translate }}
+          </ds-button>
+        </ds-stack>
+      </ds-form>
+
+      <ds-inline justify="center" align="center" gap="tight" [wrap]="true">
+        <ds-text tag="span" tone="muted" size="small">{{ 'auth.login.noAccount' | translate }}</ds-text>
+        <ds-link to="/register">
+          {{ 'auth.login.createAccount' | translate }}
+        </ds-link>
+      </ds-inline>
+    </ds-stack>
+  </ds-card>
+</app-auth-layout>
